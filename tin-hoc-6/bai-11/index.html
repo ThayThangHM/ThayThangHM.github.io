@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Format Your Text · Tin học 6 — Bài 11</title>
+<meta name="description" content="Bài giảng tương tác Tin học 6, Bài 11: Định dạng văn bản (Kết nối tri thức với cuộc sống).">
+<link rel="stylesheet" href="../../assets/lesson/styles.css">
+<link rel="stylesheet" href="../../assets/lesson/interact.css">
+</head>
+<body>
+<!--
+  TIN HỌC 6 · BÀI 11 — ĐỊNH DẠNG VĂN BẢN
+  PPCT (KHDH 2026–2027): 1 tiết (1 TH) · tiết 23 · tuần 23
+  Nguồn: KHBD Tin học 6 trong KHDH-2026 (SGK Kết nối tri thức với cuộc sống).
+  Trang này là BẢN GỐC, sửa trực tiếp tại đây. Giao diện và bộ tương tác dùng chung: assets/lesson/.
+  Mỗi hoạt động là một khối JSON trong <div class="ix">: sửa câu hỏi, đáp án ngay trong khối đó.
+  Phím: → PageDown Space = tiếp · ← PageUp = lùi · F toàn màn hình · + − 0 zoom · Z ghim zoom · M tắt/bật tiếng.
+-->
+
+<div id="viewport">
+  <div id="stage">
+
+    <!-- 01 -->
+    <section class="slide" data-part="Bài 11">
+      <div class="slide-z split wide-left">
+        <div>
+          <div class="kicker">Tin học 6 · Chủ đề 5 · Ứng dụng tin học</div>
+          <h1 style="font-size:80px">FORMAT YOUR TEXT</h1>
+          <p class="sub" style="font-size:36px;font-style:normal;font-weight:800;color:var(--blue-deep)">Bài 11 — Định dạng văn bản</p>
+          <p class="lead-vi vi mt">1 tiết thực hành · Căn lề, giãn dòng,<br>hướng trang, lề trang và in văn bản</p>
+        </div>
+        <div class="viz" style="font-size:150px;line-height:1.15;text-align:center">📝</div>
+      </div>
+    </section>
+
+    <!-- 02 -->
+    <section class="slide" data-part="Mục tiêu">
+      <div class="slide-z">
+        <div class="kicker">Goals · Sau bài học, em có thể</div>
+        <h2>WHAT YOU WILL BE ABLE TO DO</h2>
+        <div class="bd">
+        <div class="cards xl g1">
+          <div class="card blue"><div class="num">1</div><div><div class="en">Format paragraphs</div><span class="vi">Căn lề, thụt lề, giãn dòng cho đoạn văn bản.</span></div></div>
+          <div class="card amber"><div class="num">2</div><div><div class="en">Set up the page</div><span class="vi">Chọn hướng trang, lề trang, khổ giấy phù hợp.</span></div></div>
+          <div class="card green"><div class="num">3</div><div><div class="en">Preview and print</div><span class="vi">Xem trước và in được văn bản.</span></div></div>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 -->
+    <section class="slide" data-part="Khởi động">
+      <div class="slide-z">
+        <div class="kicker">Warm-up · Cùng một nội dung</div>
+        <h2>WHICH PAGE WOULD YOU READ?</h2>
+        <div class="bd">
+        <div class="ba"><figure class="bad"><div style="text-align:left;font:17px/1.05 'Courier New',monospace;padding:6px;height:200px">CẢM NGHĨ VỀ BẠN BÈ lớp em có 35 bạn mỗi bạn một tính cách nhưng ai cũng vui vẻ Minh hay cười Khoa thích lập trình An học giỏi văn em nhớ nhất lần cả lớp đi dã ngoại trời mưa to mà vẫn hát vang</div><figcaption>A</figcaption></figure><figure class="good"><div style="text-align:justify;font:19px/1.4 'Times New Roman',serif;padding:6px 26px;height:200px"><p style="text-align:center;font-weight:800;font-size:22px;margin-bottom:6px">CẢM NGHĨ VỀ BẠN BÈ</p><p style="text-indent:26px">Lớp em có 35 bạn, mỗi bạn một tính cách nhưng ai cũng vui vẻ.</p><p style="text-indent:26px">Em nhớ nhất lần cả lớp đi dã ngoại: trời mưa to mà vẫn hát vang.</p></div><figcaption>B</figcaption></figure></div>
+        <div class="callout amber step"><div class="ico">👀</div><div><div class="en">Trang B đã được định dạng những gì? Hãy kể ít nhất 3 điểm.</div><span class="vi">Tiêu đề căn giữa, chữ đậm · thụt đầu dòng · giãn dòng · chia đoạn · căn đều hai bên</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 -->
+    <section class="slide" data-part="1. Phần mềm soạn thảo">
+      <div class="slide-z">
+        <div class="kicker">Recall · Phần mềm soạn thảo văn bản làm được gì?</div>
+        <h2>WHAT CAN A WORD PROCESSOR DO?</h2>
+        <div class="bd">
+        <div class="ix" data-ix="tf"><script type="application/json">{"rows":[["Tạo và định dạng văn bản",true],["Biên tập, chỉnh sửa nội dung",true],["Lưu trữ và in văn bản",true],["Tự nghĩ ra cảm xúc thay em",false,"Nội dung và cảm xúc là của em; phần mềm chỉ giúp trình bày."]]}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 -->
+    <section class="slide" data-part="2. Định dạng">
+      <div class="slide-z">
+        <div class="kicker">Explore · Định dạng đoạn (thẻ Home, nhóm Paragraph)</div>
+        <h2>FOUR WAYS TO ALIGN</h2>
+        <div class="bd">
+        <div class="ix" data-ix="flip"><script type="application/json">{"cards":[["⬅️","Align Left","Căn thẳng \u003cb>lề trái\u003c/b>\u003cbr>Ctrl + L"],["↔️","Center","Căn \u003cb>giữa\u003c/b>, hợp với tiêu đề\u003cbr>Ctrl + E"],["➡️","Align Right","Căn thẳng \u003cb>lề phải\u003c/b>, hợp với ngày tháng, chữ kí\u003cbr>Ctrl + R"],["🟰","Justify","Căn thẳng \u003cb>cả hai lề\u003c/b>, hợp với đoạn văn dài\u003cbr>Ctrl + J"]]}</script></div>
+        <div class="callout green step"><div class="ico">📏</div><div><div class="en">Ngoài ra: tăng/giảm mức thụt lề và khoảng cách giữa các dòng, các đoạn.</div><span class="vi">Chỉ cần đặt con trỏ trong đoạn, không phải bôi đen cả đoạn.</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 -->
+    <section class="slide" data-part="2. Định dạng">
+      <div class="slide-z">
+        <div class="kicker">Explore · Định dạng trang (thẻ Page Layout, nhóm Page Setup)</div>
+        <h2>MATCH THE COMMAND</h2>
+        <div class="bd">
+        <div class="ix" data-ix="match"><script type="application/json">{"pairs":[["Orientation","Chọn hướng trang đứng hoặc ngang"],["Margins","Đặt lề trên, dưới, trái, phải"],["Size","Chọn khổ giấy, ví dụ A4"],["File → Print","Xem trước và in văn bản"]]}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 -->
+    <section class="slide" data-part="2. Định dạng">
+      <div class="slide-z">
+        <div class="kicker">Lab · Phòng định dạng</div>
+        <h2>MAKE THIS PAGE BEAUTIFUL</h2>
+        <p class="sub" style="font-size:25px">Bấm công cụ và quan sát trang thay đổi ngay lập tức.</p>
+        <div class="bd">
+        <div class="ix" data-ix="panel"><script type="application/json">{"kind":"doc","ctl":["talign","balign","indent","space","orient","margin"],"init":{"margin":"n"},"title":"CẢM NGHĨ VỀ BẠN BÈ","paras":["Lớp em có 35 bạn, mỗi bạn một tính cách nhưng ai cũng vui vẻ và sẵn sàng giúp đỡ nhau.","Em nhớ nhất lần cả lớp đi dã ngoại. Trời mưa to nhưng chúng em vẫn nắm tay nhau hát vang suốt đường về."],"goals":[["talign","center","Tiêu đề căn giữa"],["balign","justify","Đoạn văn căn đều hai bên"],["indent","1","Thụt đầu dòng"],["space","1.35","Giãn dòng vừa phải (1.35)"],["margin",["m","w"],"Lề trang không quá hẹp"]],"why":"So với lúc đầu, trang giờ dễ đọc hơn nhiều!"}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 08 -->
+    <section class="slide" data-part="2. Định dạng">
+      <div class="slide-z">
+        <div class="kicker">Decide · Chọn hướng trang</div>
+        <h2>PORTRAIT OR LANDSCAPE?</h2>
+        <div class="bd">
+        <div class="ix" data-ix="sort"><script type="application/json">{"bins":[["📄 Đứng (Portrait)",""],["🖼️ Ngang (Landscape)",""]],"items":[["Đơn xin nghỉ học",0],["Báo cáo tổng kết năm học của lớp",0],["Bảng thời khoá biểu có rất nhiều cột",1],["Ảnh toàn cảnh núi non trải rộng",1],["Bài văn viết tay đánh máy lại",0]]}</script></div>
+        <p class="simnote" style="font-size:22px;color:var(--ink-soft)">Sổ lưu niệm, sách ảnh có thể dùng hướng đứng <b>hoặc</b> ngang tuỳ ảnh em chọn.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 09 -->
+    <section class="slide notes" data-part="Ghi nhớ">
+      <div class="slide-z">
+        <div class="notes-head"><div class="icon">📓</div><div><div class="t-en">CORE NOTES</div><div class="t-vi">Ghi nhớ cốt lõi — Định dạng và in văn bản</div></div><div class="pg">1/1</div></div>
+        <ol class="core"><li><span class="rn">1</span><div class="en"><span class="k">Định dạng đoạn</span>: căn lề (trái, giữa, phải, đều hai bên), thụt lề, khoảng cách dòng và đoạn. Thẻ <span class="k">Home</span>, nhóm <span class="k">Paragraph</span>.</div></li><li><span class="rn">2</span><div class="en"><span class="k">Định dạng trang</span>: hướng trang, lề trang, khổ giấy. Thẻ <span class="k">Page Layout</span>, nhóm <span class="k">Page Setup</span>.</div></li><li><span class="rn">3</span><div class="en"><span class="k">In</span>: File → Print. Luôn xem trước khi in.</div></li></ol>
+      </div>
+    </section>
+
+    <!-- 10 -->
+    <section class="slide" data-part="3. Thực hành">
+      <div class="slide-z">
+        <div class="kicker">On the computer · Trang cảm nghĩ cho sổ lưu niệm</div>
+        <h2>FORMAT & SAVE</h2>
+        <div class="bd">
+        <div style="display:grid;grid-template-columns:1fr 290px;gap:24px;align-items:center"><ol class="todo"><li><div><div class="en">Nhập nội dung và chèn ảnh</div><span class="vi">5–7 câu cảm nghĩ về bạn bè.</span></div></li><li><div><div class="en">Căn lề các đoạn, chỉnh giãn dòng</div></div></li><li><div><div class="en">Chọn hướng trang và lề trang</div></div></li><li><div><div class="en">Xem trước khi in, chỉnh lại nếu cần</div><span class="vi">File → Print</span></div></li><li><div><div class="en">Lưu tệp <b>camnghiveban</b></div><span class="vi">File → Save → chọn thư mục → gõ tên → Save</span></div></li></ol><div class="timer step" data-min="18"><div class="t" style="font-size:86px">18:00</div><div class="l">Bấm để dừng</div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11 -->
+    <section class="slide" data-part="3. Thực hành">
+      <div class="slide-z">
+        <div class="kicker">Practice · Điền từ</div>
+        <h2>FILL IN THE BLANKS</h2>
+        <div class="bd">
+        <div class="ix" data-ix="fill"><script type="application/json">{"lines":["Trang văn bản có hai hướng: đứng và [[ngang]].","Lề của trang gồm lề trên, [[lề dưới]], lề trái, lề phải.","Lệnh Margins dùng để đặt [[lề trang]].","Đặt lề trang có tác dụng đến [[tất cả]] các trang của văn bản."],"extra":["bốn","lề đoạn"],"why":"Trong tệp chỉ có một phần (section), lề trang áp dụng cho mọi trang."}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 12 -->
+    <section class="slide" data-part="Đấu trường">
+      <div class="slide-z">
+        <div class="kicker">Game · Đấu trường hai đội</div>
+        <h2>OPEN THE DOORS!</h2>
+        <p class="sub" style="font-size:25px">Hai đội lần lượt mở ô. Đúng ngay: 10 điểm · đúng sau khi thử lại: 5 điểm.</p>
+        <div class="bd">
+        <div class="ix" data-ix="arena"><script type="application/json">{"qs":[{"q":"Lệnh nào đặt hướng trang?","ok":"Orientation","no":["Size","Margins","Columns"],"why":""},{"q":"Tiêu đề bài thường được căn…","ok":"Giữa","no":["Trái","Phải","Đều hai bên"],"why":""},{"q":"Phím tắt căn giữa là…","ok":"Ctrl + E","no":["Ctrl + C","Ctrl + J","Ctrl + P"],"why":"Ctrl + C là sao chép nhé!"},{"q":"Lệnh nào là định dạng TRANG?","ok":"Đặt lề trên 2 cm","no":["Căn đều hai bên một đoạn","Tô đậm tiêu đề","Thụt đầu dòng"],"why":""},{"q":"Trước khi in nên làm gì?","ok":"Xem trước khi in","no":["Xoá tệp","Tắt máy tính","In thử 10 bản"],"why":"Tiết kiệm giấy cũng là bảo vệ môi trường."},{"q":"Justify nghĩa là…","ok":"Căn thẳng cả hai lề","no":["Căn giữa","Tăng cỡ chữ","Xoay trang"],"why":""},{"q":"Bảng 12 cột bị tràn trang đứng. Em nên…","ok":"Chuyển trang sang hướng ngang","no":["Xoá bớt dữ liệu","Tăng cỡ chữ","Tăng lề trang"],"why":""},{"q":"Khoảng cách dòng quá hẹp làm cho…","ok":"Chữ dày đặc, khó đọc","no":["Trang đẹp hơn","Tệp nhẹ hơn","Máy in nhanh hơn"],"why":""}]}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 13 -->
+    <section class="slide" data-part="Tổng kết">
+      <div class="slide-z">
+        <div class="kicker">Wrap-up · Hôm nay em đã học</div>
+        <h2>TODAY I LEARNED…</h2>
+        <div class="bd">
+        <div class="cards g2">
+          <div class="card blue"><div class="num">1</div><div><div class="en">Paragraph</div><span class="vi">Căn lề, thụt lề, giãn dòng</span></div></div>
+          <div class="card blue"><div class="num">2</div><div><div class="en">Page</div><span class="vi">Hướng trang, lề trang, khổ giấy</span></div></div>
+          <div class="card blue"><div class="num">3</div><div><div class="en">Preview → Print</div><span class="vi">Xem trước rồi mới in</span></div></div>
+          <div class="card blue"><div class="num">4</div><div><div class="en">Format = respect</div><span class="vi">Trình bày đẹp là tôn trọng người đọc</span></div></div>
+        </div>
+        <div class="frame step" style="margin-top:14px"><div class="en" style="font-size:26px">🗣 Kể lại cho bạn bên cạnh trong 30 giây: điều quan trọng nhất hôm nay là gì?</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 14 -->
+    <section class="slide" data-part="Về nhà">
+      <div class="slide-z">
+        <div class="kicker">Homework · Vận dụng</div>
+        <h2>YOUR TURN</h2>
+        <div class="bd">
+        <div class="cards g2">
+          <div class="card blue"><div class="num">1</div><div><div class="en">Viết một trang giới thiệu quê em</div><span class="vi">Có tiêu đề, ảnh, căn lề, giãn dòng hợp lí.</span></div></div>
+          <div class="card amber"><div class="num">2</div><div><div class="en">Tìm một tờ thông báo của trường</div><span class="vi">Nhận xét: cách căn lề, hướng trang đã hợp lí chưa? Em sẽ sửa gì?</span></div></div>
+        </div>
+        <div class="next-up"><div class="en">Next: Lesson 12 — Tables 📊</div><span class="vi">Bài 12: Trình bày thông tin ở dạng bảng.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HUD -->
+    <div id="hud">
+      <span id="part-label">Bài 11</span>
+      <div id="ticks"></div>
+      <span id="more-hint" hidden>▼ more</span>
+      <span id="reveal-hint" hidden></span>
+      <span id="counter">01 / 14</span>
+    </div>
+    <div id="help">← → chuyển slide · F toàn màn hình<br>+ − 0 zoom · M âm thanh</div>
+
+  </div>
+</div>
+
+<div id="zoombar">
+  <button id="fsBtn" title="Toàn màn hình (F)">⛶</button>
+  <span class="zsep"></span>
+  <button id="zMinus" title="Thu nhỏ (−)">A−</button>
+  <input type="range" id="zRange" min="80" max="170" step="10" value="100" aria-label="Zoom">
+  <button id="zPlus" title="Phóng to (+)">A+</button>
+  <span id="zVal">100%</span>
+  <button id="zReset" title="Về 100% (phím 0)">100%</button>
+  <button id="zPin" title="Ghim thanh zoom (Z)">📌</button>
+</div>
+<div id="ztoast"></div>
+
+<script src="../../assets/lesson/interact.js"></script>
+<script src="../../assets/lesson/sims.js"></script>
+<script src="../../assets/lesson/slides.js"></script>
+<script src="../../assets/js/promo-banner.js" defer></script>
+</body>
+</html>

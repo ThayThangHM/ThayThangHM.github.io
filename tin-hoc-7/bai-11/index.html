@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Make a Presentation · Tin học 7 — Bài 11</title>
+<meta name="description" content="Bài giảng tương tác Tin học 7, Bài 11: Tạo bài trình chiếu (Kết nối tri thức với cuộc sống).">
+<link rel="stylesheet" href="../../assets/lesson/styles.css">
+<link rel="stylesheet" href="../../assets/lesson/interact.css">
+</head>
+<body>
+<!--
+  TIN HỌC 7 · BÀI 11 — TẠO BÀI TRÌNH CHIẾU
+  PPCT (KHDH 2026–2027): 2 tiết (1 LT, 1 TH) · tiết 20, 21 · tuần 20, 21
+  Nguồn: KHBD Tin học 7 trong KHDH-2026 (SGK Kết nối tri thức với cuộc sống).
+  Trang này là BẢN GỐC, sửa trực tiếp tại đây. Giao diện và bộ tương tác dùng chung: assets/lesson/.
+  Mỗi hoạt động là một khối JSON trong <div class="ix">: sửa câu hỏi, đáp án ngay trong khối đó.
+  Phím: → PageDown Space = tiếp · ← PageUp = lùi · F toàn màn hình · + − 0 zoom · Z ghim zoom · M tắt/bật tiếng.
+-->
+
+<div id="viewport">
+  <div id="stage">
+
+    <!-- 01 -->
+    <section class="slide" data-part="Bài 11">
+      <div class="slide-z split wide-left">
+        <div>
+          <div class="kicker">Tin học 7 · Chủ đề 4 · Ứng dụng tin học</div>
+          <h1 style="font-size:80px">MAKE A PRESENTATION</h1>
+          <p class="sub" style="font-size:36px;font-style:normal;font-weight:800;color:var(--blue-deep)">Bài 11 — Tạo bài trình chiếu</p>
+          <p class="lead-vi vi mt">2 tiết · Phần mềm trình chiếu, trang tiêu đề,<br>cấu trúc phân cấp</p>
+        </div>
+        <div class="viz" style="font-size:150px;line-height:1.15;text-align:center">📽️</div>
+      </div>
+    </section>
+
+    <!-- 02 -->
+    <section class="slide" data-part="Mục tiêu">
+      <div class="slide-z">
+        <div class="kicker">Goals · Sau bài học, em có thể</div>
+        <h2>WHAT YOU WILL BE ABLE TO DO</h2>
+        <div class="bd">
+        <div class="cards xl g1">
+          <div class="card blue"><div class="num">1</div><div><div class="en">Know the software</div><span class="vi">Nêu được một số chức năng cơ bản của phần mềm trình chiếu.</span></div></div>
+          <div class="card amber"><div class="num">2</div><div><div class="en">Use titles and levels</div><span class="vi">Sử dụng được tiêu đề trang và cấu trúc phân cấp.</span></div></div>
+          <div class="card green"><div class="num">3</div><div><div class="en">Create slides</div><span class="vi">Tạo được bài trình chiếu có trang tiêu đề và trang nội dung.</span></div></div>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 -->
+    <section class="slide" data-part="Khởi động">
+      <div class="slide-z">
+        <div class="kicker">Warm-up · Báo cáo dự án Trường học xanh</div>
+        <h2>WORD OR SLIDES?</h2>
+        <div class="bd">
+        <div class="chat"><div class="say "><div class="who">An</div><div class="bub">Mai nhóm mình báo cáo trước toàn trường. Tớ in bài viết 6 trang rồi đọc nhé?</div></div><div class="say b step"><div class="who">Minh</div><div class="bub">Ngồi xa thì ai nhìn thấy chữ?</div></div><div class="say c step"><div class="who">Khoa</div><div class="bub">Mình làm <b>bài trình chiếu</b> đi: ít chữ, nhiều hình, cả sân trường cùng xem!</div></div></div>
+        <div class="callout amber step"><div class="ico">💬</div><div><div class="en">Em đã từng xem một bài trình chiếu nào thật hay chưa? Điều gì làm em nhớ?</div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 -->
+    <section class="slide" data-part="1. Phần mềm trình chiếu">
+      <div class="slide-z">
+        <div class="kicker">Explore · Lật thẻ</div>
+        <h2>WHAT CAN IT DO?</h2>
+        <div class="bd">
+        <div class="ix" data-ix="flip"><script type="application/json">{"cards":[["🛠️","Create\u003cbr>Tạo bài trình chiếu","Tạo và lưu tệp gồm nhiều \u003cb>trang chiếu (slide)\u003c/b>."],["📺","Present\u003cbr>Trình chiếu","Hiển thị các trang \u003cb>toàn màn hình\u003c/b> cho nhiều người xem."],["✨","Effects\u003cbr>Hiệu ứng","Làm bài sinh động, thu hút."],["🖼️","Media\u003cbr>Đa phương tiện","Chèn ảnh, âm thanh, video, biểu đồ."]]}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 -->
+    <section class="slide" data-part="1. Phần mềm trình chiếu">
+      <div class="slide-z">
+        <div class="kicker">Sort · Việc nào hợp với phần mềm trình chiếu?</div>
+        <h2>THE RIGHT TOOL</h2>
+        <div class="bd">
+        <div class="ix" data-ix="sort"><script type="application/json">{"bins":[["📽️ Trình chiếu",""],["🛠️ Phần mềm khác",""]],"items":[["Giới thiệu sản phẩm ở hội chợ",0],["Tính tổng điểm của 40 bạn",1,"Bảng tính."],["Bài giảng trên lớp",0],["Viết bài văn dài 5 trang",1,"Phần mềm soạn thảo."],["Album ảnh kỉ niệm chiếu cuối năm",0],["Báo cáo trong hội thảo",0]]}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 -->
+    <section class="slide" data-part="2. Tiêu đề và cấu trúc">
+      <div class="slide-z">
+        <div class="kicker">Look · Các thành phần của bài trình chiếu</div>
+        <h2>PARTS OF A SLIDE DECK</h2>
+        <div class="bd">
+        <div class="ba"><figure><div class="sl" style="background:#12455a;color:#fff;width:100%;height:168px;display:flex;flex-direction:column;justify-content:center"><div class="tt" style="font-size:34px;text-align:center">TRƯỜNG HỌC XANH</div><div style="text-align:center;font-size:20px">Nhóm 1 – Lớp 7A</div></div><figcaption>Trang tiêu đề</figcaption></figure><figure><div class="sl" style="background:#fff;width:100%;height:168px"><div class="tt" style="font-size:24px">MỤC TIÊU DỰ ÁN</div><ul style="font-size:18px"><li>Trồng thêm cây<ul><li>Cây hoa</li><li>Cây bóng mát</li></ul></li><li>Giữ trường sạch</li></ul></div><figcaption>Trang nội dung</figcaption></figure></div>
+        <div class="ix" data-ix="tf"><script type="application/json">{"rows":[["Trang tiêu đề cho biết chủ đề của bài trình chiếu",true],["Tiêu đề trang làm nổi bật nội dung chính của trang đó",true],["Mọi trang chiếu phải có cùng một tiêu đề",false,"Mỗi trang có nội dung riêng nên cần tiêu đề riêng."]]}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 -->
+    <section class="slide" data-part="2. Tiêu đề và cấu trúc">
+      <div class="slide-z">
+        <div class="kicker">Lab · Cấu trúc phân cấp</div>
+        <h2>FLAT OR TREE?</h2>
+        <p class="sub" style="font-size:25px">Đổi giữa “Ngang cấp” và “Phân cấp”. Cách nào giúp em thấy ý lớn, ý nhỏ?</p>
+        <div class="bd">
+        <div class="ix" data-ix="panel"><script type="application/json">{"kind":"slide","ctl":["text","level","size"],"init":{"level":"flat","size":"12"},"title":"MỤC TIÊU DỰ ÁN","long":"Dự án Trường học xanh có mục tiêu trồng thêm cây hoa và cây bóng mát trong sân trường, đồng thời giữ cho trường học luôn sạch sẽ bằng cách phân loại rác và trực nhật thường xuyên.","short":[["Trồng thêm cây","Cây hoa","Cây bóng mát"],["Giữ trường sạch","Phân loại rác","Trực nhật"]],"goals":[["text","short","Dùng từ khoá, không chép cả đoạn"],["level","tree","Có ý lớn, ý nhỏ (phân cấp)"],["size",["20","28"],"Chữ đủ lớn để cuối lớp đọc được"]],"why":"Cấu trúc phân cấp giúp truyền tải thông tin rõ ràng."}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 08 -->
+    <section class="slide" data-part="2. Tiêu đề và cấu trúc">
+      <div class="slide-z">
+        <div class="kicker">Practice · Xếp ý vào đúng cấp</div>
+        <h2>BIG IDEA OR DETAIL?</h2>
+        <div class="bd">
+        <div class="ix" data-ix="sort"><script type="application/json">{"bins":[["🌳 Ý lớn (cấp 1)",""],["🍃 Ý nhỏ (cấp 2)",""]],"items":[["Lợi ích của cây xanh",0],["Cho bóng mát",1],["Làm sạch không khí",1],["Các công việc cần làm",0],["Chọn loại cây",1],["Phân công tưới cây",1]]}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 09 -->
+    <section class="slide notes" data-part="Ghi nhớ">
+      <div class="slide-z">
+        <div class="notes-head"><div class="icon">📓</div><div><div class="t-en">CORE NOTES</div><div class="t-vi">Ghi nhớ cốt lõi — Bài trình chiếu</div></div><div class="pg">1/1</div></div>
+        <ol class="core"><li><span class="rn">1</span><div class="en">Hai chức năng cơ bản của phần mềm trình chiếu: <span class="k">tạo bài trình chiếu</span> và <span class="k">trình chiếu</span>.</div></li><li><span class="rn">2</span><div class="en"><span class="k">Trang tiêu đề</span> cho biết chủ đề của bài; <span class="k">tiêu đề trang</span> làm nổi bật nội dung của trang.</div></li><li><span class="rn">3</span><div class="en"><span class="k">Cấu trúc phân cấp</span> giúp truyền tải thông tin rõ ràng. <span class="k">Mẫu bố trí (layout)</span> giúp trình bày thống nhất.</div></li></ol>
+      </div>
+    </section>
+
+    <!-- 10 -->
+    <section class="slide" data-part="3. Thực hành">
+      <div class="slide-z">
+        <div class="kicker">Steps · Tạo bài trình chiếu mới</div>
+        <h2>FROM BLANK TO DECK</h2>
+        <div class="bd">
+        <div class="ix" data-ix="order"><script type="application/json">{"items":["Mở phần mềm, tạo bài trình chiếu trống","Nhập tiêu đề, tên nhóm vào trang đầu","Home → New Slide, chọn mẫu bố trí","Nhập tiêu đề trang và nội dung phân cấp","Lưu tệp Truonghocxanh.pptx"],"why":"Dùng Tab để hạ cấp, Shift + Tab để nâng cấp một ý."}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11 -->
+    <section class="slide" data-part="3. Thực hành">
+      <div class="slide-z">
+        <div class="kicker">On the computer · Dự án Trường học xanh</div>
+        <h2>BUILD 4 SLIDES</h2>
+        <div class="bd">
+        <div style="display:grid;grid-template-columns:1fr 290px;gap:24px;align-items:center"><ol class="todo"><li><div><div class="en">Trang 1: tiêu đề + tên nhóm</div></div></li><li><div><div class="en">Trang 2: mục tiêu dự án</div><span class="vi">Có 2 cấp</span></div></li><li><div><div class="en">Trang 3: các loại cây sẽ trồng</div></div></li><li><div><div class="en">Trang 4: kế hoạch, phân công</div><span class="vi">Đọc to: có câu nào quá dài không?</span></div></li><li><div><div class="en">Trình chiếu thử (F5), lưu tệp</div></div></li></ol><div class="timer step" data-min="20"><div class="t" style="font-size:86px">20:00</div><div class="l">Bấm để dừng</div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 12 -->
+    <section class="slide" data-part="3. Thực hành">
+      <div class="slide-z">
+        <div class="kicker">Speak up · Ai cũng run khi nói trước đám đông</div>
+        <h2>CALM YOUR NERVES</h2>
+        <div class="bd">
+        <div class="ix" data-ix="quiz"><script type="application/json">{"q":"Bạn em rất run trước khi lên trình bày. Em nên làm gì?","ok":"Mỉm cười, cùng bạn tập trước và khen một điểm tốt","no":["Nói “có thế mà cũng run”","Đọc hộ hết phần của bạn","Quay video lúc bạn run"],"why":"Mẹo: hít sâu 3 nhịp, nhìn vào một người bạn thân, bắt đầu bằng câu đã thuộc."}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 13 -->
+    <section class="slide" data-part="Đấu trường">
+      <div class="slide-z">
+        <div class="kicker">Game · Đấu trường hai đội</div>
+        <h2>OPEN THE DOORS!</h2>
+        <p class="sub" style="font-size:25px">Hai đội lần lượt mở ô. Đúng ngay: 10 điểm · đúng sau khi thử lại: 5 điểm.</p>
+        <div class="bd">
+        <div class="ix" data-ix="arena"><script type="application/json">{"qs":[{"q":"Trang đầu tiên của bài trình chiếu gọi là…","ok":"Trang tiêu đề","no":["Trang nội dung","Trang kết thúc","Trang tính"],"why":""},{"q":"Phím nào bắt đầu trình chiếu từ trang đầu?","ok":"F5","no":["F1","Esc","Tab"],"why":""},{"q":"Phần mềm trình chiếu KHÔNG dùng chủ yếu để…","ok":"Tính toán tự động trên bảng dữ liệu","no":["Báo cáo hội thảo","Dạy học","Quảng cáo sản phẩm"],"why":""},{"q":"Layout là gì?","ok":"Mẫu bố trí nội dung trên trang chiếu","no":["Màu nền","Hiệu ứng","Tên tệp"],"why":""},{"q":"Cấu trúc phân cấp giúp…","ok":"Thấy rõ ý lớn, ý nhỏ","no":["Tệp nhẹ hơn","Chữ đậm hơn","Không cần tiêu đề"],"why":""},{"q":"Thêm một trang chiếu mới dùng lệnh…","ok":"New Slide","no":["New Folder","Insert Row","Print"],"why":""},{"q":"Nên viết gì trên trang chiếu?","ok":"Từ khoá, ý chính","no":["Toàn bộ lời sẽ nói","Chỉ hình ảnh, không chữ","Thật nhiều đoạn văn"],"why":""},{"q":"Phần mở rộng của tệp PowerPoint là…","ok":".pptx","no":[".xlsx",".docx",".sb3"],"why":""}]}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 14 -->
+    <section class="slide" data-part="Tổng kết">
+      <div class="slide-z">
+        <div class="kicker">Wrap-up · Hôm nay em đã học</div>
+        <h2>TODAY I LEARNED…</h2>
+        <div class="bd">
+        <div class="cards g2">
+          <div class="card blue"><div class="num">1</div><div><div class="en">Create + Present</div><span class="vi">Hai chức năng cơ bản</span></div></div>
+          <div class="card blue"><div class="num">2</div><div><div class="en">Title</div><span class="vi">Mỗi trang một tiêu đề riêng</span></div></div>
+          <div class="card blue"><div class="num">3</div><div><div class="en">Levels</div><span class="vi">Ý lớn → ý nhỏ</span></div></div>
+          <div class="card blue"><div class="num">4</div><div><div class="en">Keywords</div><span class="vi">Ít chữ, chữ to</span></div></div>
+        </div>
+        <div class="frame step" style="margin-top:14px"><div class="en" style="font-size:26px">🗣 Kể lại cho bạn bên cạnh trong 30 giây: điều quan trọng nhất hôm nay là gì?</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 15 -->
+    <section class="slide" data-part="Về nhà">
+      <div class="slide-z">
+        <div class="kicker">Homework · Vận dụng</div>
+        <h2>YOUR TURN</h2>
+        <div class="bd">
+        <div class="cards g2">
+          <div class="card blue"><div class="num">1</div><div><div class="en">Baitaptinhoc7.pptx</div><span class="vi">Tạo bài giới thiệu một bài học Tin học 7 em thích: 1 trang tiêu đề + 3 trang nội dung.</span></div></div>
+          <div class="card amber"><div class="num">2</div><div><div class="en">Tập nói 1 phút</div><span class="vi">Trình bày cho người thân nghe và xin một lời góp ý.</span></div></div>
+        </div>
+        <div class="next-up"><div class="en">Next: Lesson 12 — Design Your Slides 🎨</div><span class="vi">Bài 12: Định dạng đối tượng trên trang chiếu.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HUD -->
+    <div id="hud">
+      <span id="part-label">Bài 11</span>
+      <div id="ticks"></div>
+      <span id="more-hint" hidden>▼ more</span>
+      <span id="reveal-hint" hidden></span>
+      <span id="counter">01 / 15</span>
+    </div>
+    <div id="help">← → chuyển slide · F toàn màn hình<br>+ − 0 zoom · M âm thanh</div>
+
+  </div>
+</div>
+
+<div id="zoombar">
+  <button id="fsBtn" title="Toàn màn hình (F)">⛶</button>
+  <span class="zsep"></span>
+  <button id="zMinus" title="Thu nhỏ (−)">A−</button>
+  <input type="range" id="zRange" min="80" max="170" step="10" value="100" aria-label="Zoom">
+  <button id="zPlus" title="Phóng to (+)">A+</button>
+  <span id="zVal">100%</span>
+  <button id="zReset" title="Về 100% (phím 0)">100%</button>
+  <button id="zPin" title="Ghim thanh zoom (Z)">📌</button>
+</div>
+<div id="ztoast"></div>
+
+<script src="../../assets/lesson/interact.js"></script>
+<script src="../../assets/lesson/sims.js"></script>
+<script src="../../assets/lesson/slides.js"></script>
+<script src="../../assets/js/promo-banner.js" defer></script>
+</body>
+</html>

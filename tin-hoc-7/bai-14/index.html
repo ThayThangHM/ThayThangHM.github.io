@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Linear Search · Tin học 7 — Bài 14</title>
+<meta name="description" content="Bài giảng tương tác Tin học 7, Bài 14: Thuật toán tìm kiếm tuần tự (Kết nối tri thức với cuộc sống).">
+<link rel="stylesheet" href="../../assets/lesson/styles.css">
+<link rel="stylesheet" href="../../assets/lesson/interact.css">
+</head>
+<body>
+<!--
+  TIN HỌC 7 · BÀI 14 — THUẬT TOÁN TÌM KIẾM TUẦN TỰ
+  PPCT (KHDH 2026–2027): 2 tiết (1 LT, 1 TH) · tiết 27, 28 · tuần 27, 28
+  Nguồn: KHBD Tin học 7 trong KHDH-2026 (SGK Kết nối tri thức với cuộc sống).
+  Trang này là BẢN GỐC, sửa trực tiếp tại đây. Giao diện và bộ tương tác dùng chung: assets/lesson/.
+  Mỗi hoạt động là một khối JSON trong <div class="ix">: sửa câu hỏi, đáp án ngay trong khối đó.
+  Phím: → PageDown Space = tiếp · ← PageUp = lùi · F toàn màn hình · + − 0 zoom · Z ghim zoom · M tắt/bật tiếng.
+-->
+
+<div id="viewport">
+  <div id="stage">
+
+    <!-- 01 -->
+    <section class="slide" data-part="Bài 14">
+      <div class="slide-z split wide-left">
+        <div>
+          <div class="kicker">Tin học 7 · Chủ đề 5 · Giải quyết vấn đề với sự trợ giúp của máy tính</div>
+          <h1 style="font-size:80px">LINEAR SEARCH</h1>
+          <p class="sub" style="font-size:36px;font-style:normal;font-weight:800;color:var(--blue-deep)">Bài 14 — Thuật toán tìm kiếm tuần tự</p>
+          <p class="lead-vi vi mt">2 tiết · Tìm lần lượt từ đầu đến cuối danh sách</p>
+        </div>
+        <div class="viz" style="font-size:150px;line-height:1.15;text-align:center">🔦</div>
+      </div>
+    </section>
+
+    <!-- 02 -->
+    <section class="slide" data-part="Mục tiêu">
+      <div class="slide-z">
+        <div class="kicker">Goals · Sau bài học, em có thể</div>
+        <h2>WHAT YOU WILL BE ABLE TO DO</h2>
+        <div class="bd">
+        <div class="cards xl g1">
+          <div class="card blue"><div class="num">1</div><div><div class="en">Explain linear search</div><span class="vi">Giải thích được thuật toán tìm kiếm tuần tự.</span></div></div>
+          <div class="card amber"><div class="num">2</div><div><div class="en">Simulate it</div><span class="vi">Mô phỏng thuật toán bằng thẻ, bằng bảng các bước.</span></div></div>
+          <div class="card green"><div class="num">3</div><div><div class="en">Know when it stops</div><span class="vi">Nêu được hai điều kiện dừng của vòng lặp.</span></div></div>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 -->
+    <section class="slide" data-part="Khởi động">
+      <div class="slide-z">
+        <div class="kicker">Warm-up · Cửa hàng giao gạo</div>
+        <h2>FIND THANH TRÚC’S ADDRESS</h2>
+        <p class="sub" style="font-size:25px">Cô chủ cửa hàng cần địa chỉ của khách Thanh Trúc. Em sẽ dò thế nào?</p>
+        <div class="bd">
+        <table class="big"><tr><th>STT</th><th>Tên khách hàng</th><th>Địa chỉ</th></tr><tr><td>1</td><td>Nguyễn An</td><td>Số 12, đường Hoa Mai</td></tr><tr><td>2</td><td>Trần Bình</td><td>Số 5, đường Bàng</td></tr><tr><td>3</td><td>Hoàng Mai</td><td>Số 8, đường Phượng</td></tr><tr><td>4</td><td>Thanh Trúc</td><td>Số 27, đường Sen</td></tr><tr><td>5</td><td>Lê Hoà</td><td>Số 9, đường Tre</td></tr></table>
+        <div class="callout amber step"><div class="ico">👁️</div><div><div class="en">Mắt em vừa làm gì? Có phải nhìn từ trên xuống, từng dòng một?</div><span class="vi">Đó chính là tìm kiếm tuần tự!</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 -->
+    <section class="slide" data-part="1. Thuật toán">
+      <div class="slide-z">
+        <div class="kicker">Lab · Lật thẻ tìm khách hàng</div>
+        <h2>OPEN CARDS ONE BY ONE</h2>
+        <p class="sub" style="font-size:25px">Máy tính không “liếc” được cả danh sách. Nó phải mở từng thẻ.</p>
+        <div class="bd">
+        <div class="ix" data-ix="search"><script type="application/json">{"mode":"lin","list":["Nguyễn An","Trần Bình","Hoàng Mai","Thanh Trúc","Lê Hoà","Mai Vi"],"target":"Thanh Trúc","targets":["Nguyễn An","Thanh Trúc","Mai Vi","Đỗ Khoa"]}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 -->
+    <section class="slide" data-part="1. Thuật toán">
+      <div class="slide-z">
+        <div class="kicker">Think · Khi nào thì dừng?</div>
+        <h2>TWO WAYS TO STOP</h2>
+        <div class="bd">
+        <div class="ix" data-ix="quiz"><script type="application/json">{"q":"Vòng lặp tìm kiếm tuần tự dừng lại khi nào? ","ok":["Khi đã tìm thấy","Khi đã hết danh sách"],"no":["Khi đã mở đúng 3 thẻ","Khi gặp tên dài nhất"],"why":"Chừng nào CHƯA tìm thấy VÀ CHƯA hết danh sách thì còn tìm tiếp."}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 -->
+    <section class="slide" data-part="1. Thuật toán">
+      <div class="slide-z">
+        <div class="kicker">Build · Lắp thuật toán</div>
+        <h2>PUT THE STEPS IN ORDER</h2>
+        <div class="bd">
+        <div class="ix" data-ix="order"><script type="application/json">{"items":["Xét vị trí đầu tiên của danh sách","So sánh giá trị ở vị trí đang xét với giá trị cần tìm","Nếu bằng nhau: thông báo tìm thấy và kết thúc","Nếu khác nhau: chuyển sang vị trí tiếp theo, nếu còn thì so sánh tiếp","Nếu đã hết danh sách: thông báo không tìm thấy và kết thúc"]}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 -->
+    <section class="slide" data-part="1. Thuật toán">
+      <div class="slide-z">
+        <div class="kicker">Table · Bảng các bước tìm “Thanh Trúc”</div>
+        <h2>TRACE THE LOOP</h2>
+        <div class="bd">
+        <table class="big"><tr><th>Lần lặp</th><th>Tên khách hàng</th><th>Đúng tên cần tìm?</th><th>Đã hết danh sách?</th><th>Đầu ra</th></tr><tr class="step"><td>1</td><td>Nguyễn An</td><td>Sai</td><td>Sai</td><td></td></tr><tr class="step"><td>2</td><td>Trần Bình</td><td>Sai</td><td>Sai</td><td></td></tr><tr class="step"><td>3</td><td>Hoàng Mai</td><td>Sai</td><td>Sai</td><td></td></tr><tr class="step"><td>4</td><td><b>Thanh Trúc</b></td><td><b>Đúng</b></td><td></td><td>Số 27, đường Sen</td></tr></table>
+        <div class="callout  step"><div class="ico">🔁</div><div><div class="en">4 lần lặp. Cấu trúc điều khiển được dùng: lặp, và rẽ nhánh khi so sánh.</div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 08 -->
+    <section class="slide notes" data-part="Ghi nhớ">
+      <div class="slide-z">
+        <div class="notes-head"><div class="icon">📓</div><div><div class="t-en">CORE NOTES</div><div class="t-vi">Ghi nhớ cốt lõi — Tìm kiếm tuần tự</div></div><div class="pg">1/1</div></div>
+        <ol class="core"><li><span class="rn">1</span><div class="en"><span class="k">Tìm kiếm tuần tự (linear search)</span> thực hiện tìm <span class="k">lần lượt từ đầu đến cuối</span> danh sách.</div></li><li><span class="rn">2</span><div class="en"><span class="k">Chừng nào chưa tìm thấy và chưa hết danh sách</span> thì còn tìm tiếp.</div></li><li><span class="rn">3</span><div class="en">Input: danh sách và giá trị cần tìm. Output: vị trí (thông tin) tìm được hoặc thông báo <span class="k">không tìm thấy</span>.</div></li></ol>
+      </div>
+    </section>
+
+    <!-- 09 -->
+    <section class="slide" data-part="2. Luyện tập">
+      <div class="slide-z">
+        <div class="kicker">Lab · Tủ sách lớp em</div>
+        <h2>FIND THE CHEMISTRY BOOK</h2>
+        <p class="sub" style="font-size:25px">Đếm số lần so sánh cho Toán học, Hóa học và Địa lí (không có trong tủ).</p>
+        <div class="bd">
+        <div class="ix" data-ix="search"><script type="application/json">{"mode":"lin","list":["Toán học","Văn học","Âm nhạc","Mỹ thuật","Tin học","Vật lý","Hóa học"],"target":"Hóa học","targets":["Hóa học","Toán học","Tin học","Địa lí"]}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10 -->
+    <section class="slide" data-part="2. Luyện tập">
+      <div class="slide-z">
+        <div class="kicker">Think · Tốt nhất và tệ nhất</div>
+        <h2>BEST CASE, WORST CASE</h2>
+        <div class="bd">
+        <div class="ix" data-ix="quiz"><script type="application/json">{"q":"Danh sách có 1 000 tên. Trường hợp xấu nhất phải so sánh bao nhiêu lần?","ok":"1 000 lần","no":["1 lần","10 lần","500 lần"],"why":"Khi giá trị ở cuối hoặc không có trong danh sách. Bài sau ta sẽ gặp một cách nhanh hơn nhiều!"}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11 -->
+    <section class="slide" data-part="2. Luyện tập">
+      <div class="slide-z">
+        <div class="kicker">Decide · Đúng hay sai?</div>
+        <h2>LINEAR SEARCH FACTS</h2>
+        <div class="bd">
+        <div class="ix" data-ix="tf"><script type="application/json">{"rows":[["Tìm kiếm tuần tự dùng được cho danh sách chưa sắp xếp",true],["Giá trị cần tìm ở đầu danh sách thì chỉ cần 1 lần so sánh",true],["Phải xem hết danh sách ngay cả khi đã tìm thấy",false,"Tìm thấy là dừng."],["Thuật toán có thể kết luận “không tìm thấy”",true]]}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 12 -->
+    <section class="slide" data-part="2. Luyện tập">
+      <div class="slide-z">
+        <div class="kicker">Unplugged · Trò chơi tiếp sức</div>
+        <h2>RELAY: FILL THE TABLE</h2>
+        <div class="bd">
+        <div style="display:grid;grid-template-columns:1fr 290px;gap:24px;align-items:center"><ol class="todo"><li><div><div class="en">Chia 2 đội, mỗi đội 7 bạn xếp hàng</div><span class="vi">Đề bài: tìm một tên bất kì trong danh sách 7 bạn.</span></div></li><li><div><div class="en">Mỗi bạn lên bảng điền đúng một lần lặp</div><span class="vi">Tên · đúng? · hết danh sách?</span></div></li><li><div><div class="en">Đội xong trước và đúng thì thắng</div><span class="vi">Dừng đúng lúc mới được điểm!</span></div></li></ol><div class="timer step" data-min="8"><div class="t" style="font-size:86px">8:00</div><div class="l">Bấm để dừng</div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 13 -->
+    <section class="slide" data-part="Đấu trường">
+      <div class="slide-z">
+        <div class="kicker">Game · Đấu trường hai đội</div>
+        <h2>OPEN THE DOORS!</h2>
+        <p class="sub" style="font-size:25px">Hai đội lần lượt mở ô. Đúng ngay: 10 điểm · đúng sau khi thử lại: 5 điểm.</p>
+        <div class="bd">
+        <div class="ix" data-ix="arena"><script type="application/json">{"qs":[{"q":"Tìm kiếm tuần tự bắt đầu từ đâu?","ok":"Phần tử đầu tiên","no":["Phần tử ở giữa","Phần tử lớn nhất","Vị trí bất kì"],"why":""},{"q":"Tìm số 9 trong [4, 7, 9, 2]: mấy lần so sánh?","ok":"3","no":["1","2","4"],"why":""},{"q":"Tìm số 5 trong [4, 7, 9, 2]: kết quả là…","ok":"Không tìm thấy sau 4 lần so sánh","no":["Tìm thấy ở vị trí 5","Lặp mãi mãi","Báo lỗi máy"],"why":""},{"q":"Danh sách có cần sắp xếp trước không?","ok":"Không cần","no":["Bắt buộc tăng dần","Bắt buộc giảm dần","Phải xếp theo ABC"],"why":""},{"q":"Tìm bạn sinh tháng 6 trong danh sách lớp dùng…","ok":"Tìm kiếm tuần tự","no":["Sắp xếp nổi bọt","Tính trung bình","Sơ đồ tư duy"],"why":""},{"q":"Cấu trúc điều khiển chính của thuật toán là…","ok":"Lặp","no":["Tuần tự","Không có","Vẽ hình"],"why":""},{"q":"Tình huống nào giống tìm kiếm tuần tự nhất?","ok":"Thử lần lượt từng chìa trong chùm chìa khoá","no":["Mở từ điển ở giữa quyển","Hỏi bạn đáp án","Đoán bừa"],"why":""},{"q":"Danh sách 20 phần tử, tìm phần tử cuối cần…","ok":"20 lần so sánh","no":["1 lần","10 lần","5 lần"],"why":""}]}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 14 -->
+    <section class="slide" data-part="Tổng kết">
+      <div class="slide-z">
+        <div class="kicker">Wrap-up · Hôm nay em đã học</div>
+        <h2>TODAY I LEARNED…</h2>
+        <div class="bd">
+        <div class="cards g2">
+          <div class="card blue"><div class="num">1</div><div><div class="en">One by one</div><span class="vi">Từ đầu đến cuối</span></div></div>
+          <div class="card blue"><div class="num">2</div><div><div class="en">Two stops</div><span class="vi">Tìm thấy hoặc hết danh sách</span></div></div>
+          <div class="card blue"><div class="num">3</div><div><div class="en">Any list</div><span class="vi">Không cần sắp xếp trước</span></div></div>
+          <div class="card blue"><div class="num">4</div><div><div class="en">Slow for big data</div><span class="vi">n phần tử: nhiều nhất n lần</span></div></div>
+        </div>
+        <div class="frame step" style="margin-top:14px"><div class="en" style="font-size:26px">🗣 Kể lại cho bạn bên cạnh trong 30 giây: điều quan trọng nhất hôm nay là gì?</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 15 -->
+    <section class="slide" data-part="Về nhà">
+      <div class="slide-z">
+        <div class="kicker">Homework · Vận dụng</div>
+        <h2>YOUR TURN</h2>
+        <div class="bd">
+        <div class="cards g2">
+          <div class="card blue"><div class="num">1</div><div><div class="en">Bảng mô phỏng tủ sách</div><span class="vi">Lập danh sách ít nhất 7 cuốn sách nhà em, mô phỏng tìm một cuốn bằng bảng các lần lặp.</span></div></div>
+          <div class="card amber"><div class="num">2</div><div><div class="en">Săn tìm kiếm tuần tự</div><span class="vi">Ghi 3 tình huống ở nhà em có dùng cách tìm này.</span></div></div>
+        </div>
+        <div class="next-up"><div class="en">Next: Lesson 15 — Binary Search ⚡</div><span class="vi">Bài 15: Thuật toán tìm kiếm nhị phân.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HUD -->
+    <div id="hud">
+      <span id="part-label">Bài 14</span>
+      <div id="ticks"></div>
+      <span id="more-hint" hidden>▼ more</span>
+      <span id="reveal-hint" hidden></span>
+      <span id="counter">01 / 15</span>
+    </div>
+    <div id="help">← → chuyển slide · F toàn màn hình<br>+ − 0 zoom · M âm thanh</div>
+
+  </div>
+</div>
+
+<div id="zoombar">
+  <button id="fsBtn" title="Toàn màn hình (F)">⛶</button>
+  <span class="zsep"></span>
+  <button id="zMinus" title="Thu nhỏ (−)">A−</button>
+  <input type="range" id="zRange" min="80" max="170" step="10" value="100" aria-label="Zoom">
+  <button id="zPlus" title="Phóng to (+)">A+</button>
+  <span id="zVal">100%</span>
+  <button id="zReset" title="Về 100% (phím 0)">100%</button>
+  <button id="zPin" title="Ghim thanh zoom (Z)">📌</button>
+</div>
+<div id="ztoast"></div>
+
+<script src="../../assets/lesson/interact.js"></script>
+<script src="../../assets/lesson/sims.js"></script>
+<script src="../../assets/lesson/slides.js"></script>
+<script src="../../assets/js/promo-banner.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Functions at Work · Tin học 7 — Bài 8</title>
+<meta name="description" content="Bài giảng tương tác Tin học 7, Bài 8: Công cụ hỗ trợ tính toán (Kết nối tri thức với cuộc sống).">
+<link rel="stylesheet" href="../../assets/lesson/styles.css">
+<link rel="stylesheet" href="../../assets/lesson/interact.css">
+</head>
+<body>
+<!--
+  TIN HỌC 7 · BÀI 8 — CÔNG CỤ HỖ TRỢ TÍNH TOÁN
+  PPCT (KHDH 2026–2027): 1 tiết (1 TH) · tiết 14 · tuần 14
+  Nguồn: KHBD Tin học 7 trong KHDH-2026 (SGK Kết nối tri thức với cuộc sống).
+  Trang này là BẢN GỐC, sửa trực tiếp tại đây. Giao diện và bộ tương tác dùng chung: assets/lesson/.
+  Mỗi hoạt động là một khối JSON trong <div class="ix">: sửa câu hỏi, đáp án ngay trong khối đó.
+  Phím: → PageDown Space = tiếp · ← PageUp = lùi · F toàn màn hình · + − 0 zoom · Z ghim zoom · M tắt/bật tiếng.
+-->
+
+<div id="viewport">
+  <div id="stage">
+
+    <!-- 01 -->
+    <section class="slide" data-part="Bài 8">
+      <div class="slide-z split wide-left">
+        <div>
+          <div class="kicker">Tin học 7 · Chủ đề 4 · Ứng dụng tin học</div>
+          <h1 style="font-size:80px">FUNCTIONS AT WORK</h1>
+          <p class="sub" style="font-size:36px;font-style:normal;font-weight:800;color:var(--blue-deep)">Bài 8 — Công cụ hỗ trợ tính toán</p>
+          <p class="lead-vi vi mt">1 tiết thực hành · SUM, AVERAGE, MAX, MIN, COUNT:<br>năm trợ lí tính toán của em</p>
+        </div>
+        <div class="viz" style="font-size:150px;line-height:1.15;text-align:center">🧮</div>
+      </div>
+    </section>
+
+    <!-- 02 -->
+    <section class="slide" data-part="Mục tiêu">
+      <div class="slide-z">
+        <div class="kicker">Goals · Sau bài học, em có thể</div>
+        <h2>WHAT YOU WILL BE ABLE TO DO</h2>
+        <div class="bd">
+        <div class="cards xl g1">
+          <div class="card blue"><div class="num">1</div><div><div class="en">Know what a function is</div><span class="vi">Giải thích được hàm, tên hàm và tham số của hàm.</span></div></div>
+          <div class="card amber"><div class="num">2</div><div><div class="en">Use five functions</div><span class="vi">Dùng được SUM, AVERAGE, MAX, MIN, COUNT.</span></div></div>
+          <div class="card green"><div class="num">3</div><div><div class="en">Apply to a real project</div><span class="vi">Tính toán trên dữ liệu trồng cây của dự án Trường học xanh.</span></div></div>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 -->
+    <section class="slide" data-part="Khởi động">
+      <div class="slide-z">
+        <div class="kicker">Warm-up · Thử thách tính nhanh</div>
+        <h2>ADD THEM UP!</h2>
+        <p class="sub" style="font-size:25px">Lớp 7A dự kiến trồng 7 loại hoa. Tổng số cây là bao nhiêu? Cả lớp có 10 giây!</p>
+        <div class="bd">
+        <table class="big"><tr><th>Mười giờ</th><th>Cúc</th><th>Hồng</th><th>Lan</th><th>Sen đá</th><th>Hướng dương</th><th>Ngọc thảo</th></tr><tr><td>12</td><td>8</td><td>15</td><td>20</td><td>9</td><td>11</td><td>14</td></tr></table>
+        <div class="step" style="margin-top:20px">        <div class="callout amber"><div class="ico">⚡</div><div><div class="en">Máy tính chỉ cần: =SUM(A2:G2) → 89</div><span class="vi">Nếu có 1 000 số thì công thức vẫn ngắn như vậy.</span></div></div></div>
+        <div class="callout  step"><div class="ico">🤔</div><div><div class="en">Viết =A2+B2+C2+D2+E2+F2+G2 cũng đúng. Vậy hàm có lợi gì?</div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 -->
+    <section class="slide" data-part="1. Hàm">
+      <div class="slide-z">
+        <div class="kicker">Explore · Giải phẫu một hàm</div>
+        <h2>ANATOMY OF A FUNCTION</h2>
+        <div class="bd">
+        <div class="addr-line mt" style="font-size:52px"><span class="p">=</span><span class="d">SUM</span><span class="p">(</span><span class="path">B5:D7</span><span class="p">)</span></div>
+        <div class="cards g3">
+          <div class="card  step"><div class="ico">=</div><div><div class="en">Dấu bằng</div><span class="vi">Báo cho máy: đây là công thức</span></div></div>
+          <div class="card blue step"><div class="ico">🏷️</div><div><div class="en">Tên hàm</div><span class="vi">Cho biết phép tính; viết hoa hay thường đều được</span></div></div>
+          <div class="card amber step"><div class="ico">📦</div><div><div class="en">Tham số</div><span class="vi">Nằm trong ngoặc đơn: số, địa chỉ ô, vùng dữ liệu; cách nhau bởi dấu phẩy</span></div></div>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 -->
+    <section class="slide" data-part="1. Hàm">
+      <div class="slide-z">
+        <div class="kicker">Meet the team · Lật thẻ để gặp năm hàm</div>
+        <h2>FIVE HELPERS</h2>
+        <p class="sub" style="font-size:25px">Ví dụ với bốn số 4, 6, 10, 8.</p>
+        <div class="bd">
+        <div class="ix" data-ix="flip"><script type="application/json">{"cards":[["➕","SUM","Tính \u003cb>tổng\u003c/b>\u003cbr>→ 28"],["⚖️","AVERAGE","Tính \u003cb>trung bình cộng\u003c/b>\u003cbr>→ 7"],["🔝","MAX","Tìm số \u003cb>lớn nhất\u003c/b>\u003cbr>→ 10"],["🔻","MIN","Tìm số \u003cb>nhỏ nhất\u003c/b>\u003cbr>→ 4"],["🔢","COUNT","\u003cb>Đếm\u003c/b> số ô chứa số\u003cbr>→ 4"]],"cols":5}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 -->
+    <section class="slide" data-part="1. Hàm">
+      <div class="slide-z">
+        <div class="kicker">Match · Câu hỏi nào, hàm đó</div>
+        <h2>ASK THE RIGHT HELPER</h2>
+        <div class="bd">
+        <div class="ix" data-ix="match"><script type="application/json">{"pairs":[["Cả khối trồng bao nhiêu cây?","=SUM(C3:C9)"],["Trung bình mỗi lớp trồng mấy cây?","=AVERAGE(C3:C9)"],["Lớp trồng nhiều nhất được mấy cây?","=MAX(C3:C9)"],["Lớp trồng ít nhất được mấy cây?","=MIN(C3:C9)"],["Có bao nhiêu lớp đã nhập số liệu?","=COUNT(C3:C9)"]]}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 -->
+    <section class="slide notes" data-part="Ghi nhớ">
+      <div class="slide-z">
+        <div class="notes-head"><div class="icon">📓</div><div><div class="t-en">CORE NOTES</div><div class="t-vi">Ghi nhớ cốt lõi — Hàm trong bảng tính</div></div><div class="pg">1/1</div></div>
+        <ol class="core"><li><span class="rn">1</span><div class="en"><span class="k">Hàm (function)</span> là công thức được định nghĩa từ trước. Mỗi hàm có <span class="k">tên</span>, ý nghĩa và các <span class="k">tham số</span>.</div></li><li><span class="rn">2</span><div class="en">Cách nhập: <span class="k">=&lt;tên hàm&gt;(&lt;các tham số&gt;)</span>. Tham số có thể là số, địa chỉ ô, vùng dữ liệu, cách nhau bởi dấu phẩy.</div></li><li><span class="rn">3</span><div class="en">Các hàm SUM, AVERAGE, MAX, MIN, COUNT chỉ tính với <span class="k">dữ liệu kiểu số</span>.</div></li></ol>
+      </div>
+    </section>
+
+    <!-- 08 -->
+    <section class="slide" data-part="2. Nhập hàm">
+      <div class="slide-z">
+        <div class="kicker">Bug hunt · Công thức nào chạy được?</div>
+        <h2>WILL IT WORK?</h2>
+        <p class="sub" style="font-size:25px">Dữ liệu số nằm trong vùng A1:A5.</p>
+        <div class="bd">
+        <div class="ix" data-ix="tf"><script type="application/json">{"rows":[["=SUM(A1:A5)",true],["SUM(A1:A5)",false,"Thiếu dấu = nên máy coi là văn bản."],["=sum(A1:A5)",true,"Tên hàm viết thường vẫn đúng."],["=SUM A1:A5",false,"Thiếu cặp ngoặc đơn."],["=MAX(A1, A3, 20)",true,"Tham số có thể là ô và số, cách nhau bởi dấu phẩy."]],"labels":["✅ Chạy","❌ Lỗi"]}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 09 -->
+    <section class="slide" data-part="2. Nhập hàm">
+      <div class="slide-z">
+        <div class="kicker">Lab · Bảng tính thật, chạy ngay tại đây</div>
+        <h2>GREEN SCHOOL SPREADSHEET</h2>
+        <p class="sub" style="font-size:25px">Số cây hoa phân bổ cho các lớp khối 7.</p>
+        <div class="bd">
+        <div class="ix" data-ix="sheet"><script type="application/json">{"cols":5,"rows":8,"start":"E2","bold":[1],"cells":{"A1":"Loại hoa","B1":"7A","C1":"7B","D1":"7C","E1":"Tổng","A2":"Mười giờ","B2":12,"C2":10,"D2":14,"A3":"Cúc","B3":20,"C3":18,"D3":22,"A4":"Hoa hồng","B4":8,"C4":9,"D4":7,"A5":"Sen đá","B5":15,"C5":12,"D5":18,"A6":"Lớn nhất","A7":"Trung bình","A8":"Số loại hoa"},"tasks":[{"c":"E2","t":"\u003cb>E2\u003c/b>: tổng số cây mười giờ","ans":"=SUM(B2:D2)"},{"c":"B6","t":"\u003cb>B6\u003c/b>: số lớn nhất của lớp 7A","ans":"=MAX(B2:B5)","fn":"MAX"},{"c":"B7","t":"\u003cb>B7\u003c/b>: trung bình của lớp 7A","ans":"=AVERAGE(B2:B5)"},{"c":"B8","t":"\u003cb>B8\u003c/b>: đếm số loại hoa lớp 7A trồng","ans":"=COUNT(B2:B5)","fn":"COUNT"}],"why":"Đổi thử số ở B2: mọi kết quả tự cập nhật!"}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10 -->
+    <section class="slide" data-part="2. Nhập hàm">
+      <div class="slide-z">
+        <div class="kicker">Think · Nhiều cách, một kết quả</div>
+        <h2>SAME RESULT?</h2>
+        <div class="bd">
+        <div class="ix" data-ix="quiz"><script type="application/json">{"q":"Công thức nào KHÔNG cho cùng kết quả với =SUM(C3:K3)?","ok":"=SUM(C3,K3)","no":["=SUM(C3:E3,F3:K3)","=SUM(C3:H3)+SUM(I3:K3)","=C3+SUM(D3:K3)"],"why":"Dấu hai chấm : là cả vùng từ C3 đến K3; dấu phẩy chỉ lấy đúng hai ô C3 và K3."}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11 -->
+    <section class="slide" data-part="3. Thực hành">
+      <div class="slide-z">
+        <div class="kicker">On the computer · Tệp THXanh.xlsx</div>
+        <h2>PLAN THE GREEN SCHOOL</h2>
+        <div class="bd">
+        <div style="display:grid;grid-template-columns:1fr 290px;gap:24px;align-items:center"><ol class="todo"><li><div><div class="en">Tạo trang tính “4. Dự kiến kết quả”</div><span class="vi">Bảng 4: Dự kiến phân bổ cây cho các lớp</span></div></li><li><div><div class="en">Nhập số cây của từng loài cho mỗi lớp</div></div></li><li><div><div class="en">Tính tổng số cây của mỗi lớp</div><span class="vi">Dùng SUM, rồi sao chép công thức</span></div></li><li><div><div class="en">Thêm hàng Trung bình, Lớn nhất, Nhỏ nhất</div><span class="vi">AVERAGE, MAX, MIN</span></div></li><li><div><div class="en">Lưu tệp</div></div></li></ol><div class="timer step" data-min="18"><div class="t" style="font-size:86px">18:00</div><div class="l">Bấm để dừng</div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 12 -->
+    <section class="slide" data-part="Đấu trường">
+      <div class="slide-z">
+        <div class="kicker">Game · Đấu trường hai đội</div>
+        <h2>OPEN THE DOORS!</h2>
+        <p class="sub" style="font-size:25px">Hai đội lần lượt mở ô. Đúng ngay: 10 điểm · đúng sau khi thử lại: 5 điểm.</p>
+        <div class="bd">
+        <div class="ix" data-ix="arena"><script type="application/json">{"qs":[{"q":"Hàm nào đếm số ô chứa dữ liệu số?","ok":"COUNT","no":["SUM","MAX","AVERAGE"],"why":""},{"q":"=AVERAGE(4,6,8) cho kết quả…","ok":"6","no":["18","8","3"],"why":""},{"q":"=MAX(3,9,5) − MIN(3,9,5) bằng…","ok":"6","no":["9","17","3"],"why":"9 − 3 = 6."},{"q":"Phát biểu nào đúng về tên hàm?","ok":"Viết hoa hay viết thường đều được","no":["Bắt buộc viết hoa","Phải viết bằng tiếng Việt","Phải có dấu cách sau dấu ="],"why":""},{"q":"Vùng B2:D3 có bao nhiêu ô?","ok":"6","no":["2","4","5"],"why":"3 cột × 2 hàng."},{"q":"=SUM(A1:A3) với A1 = 5, A2 = “Không”, A3 = 7 cho…","ok":"12","no":["Báo lỗi","5","0"],"why":"Hàm bỏ qua ô chứa văn bản."},{"q":"Muốn tính điểm trung bình của tổ, em dùng…","ok":"AVERAGE","no":["COUNT","MIN","MAX"],"why":""},{"q":"Dùng hàm lợi hơn cộng từng ô ở chỗ…","ok":"Ngắn, ít sai, tính được vùng rất lớn","no":["Màu sắc đẹp hơn","Không cần dữ liệu","Không cần dấu ="],"why":""}]}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 13 -->
+    <section class="slide" data-part="Tổng kết">
+      <div class="slide-z">
+        <div class="kicker">Wrap-up · Hôm nay em đã học</div>
+        <h2>TODAY I LEARNED…</h2>
+        <div class="bd">
+        <div class="cards g2">
+          <div class="card blue"><div class="num">1</div><div><div class="en">Function</div><span class="vi">=tên hàm(các tham số)</span></div></div>
+          <div class="card blue"><div class="num">2</div><div><div class="en">Five helpers</div><span class="vi">SUM, AVERAGE, MAX, MIN, COUNT</span></div></div>
+          <div class="card blue"><div class="num">3</div><div><div class="en">Range</div><span class="vi">B2:D7 là cả vùng, dấu phẩy là từng phần</span></div></div>
+          <div class="card blue"><div class="num">4</div><div><div class="en">Numbers only</div><span class="vi">Chỉ tính trên dữ liệu số</span></div></div>
+        </div>
+        <div class="frame step" style="margin-top:14px"><div class="en" style="font-size:26px">🗣 Kể lại cho bạn bên cạnh trong 30 giây: điều quan trọng nhất hôm nay là gì?</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 14 -->
+    <section class="slide" data-part="Về nhà">
+      <div class="slide-z">
+        <div class="kicker">Homework · Vận dụng</div>
+        <h2>YOUR TURN</h2>
+        <div class="bd">
+        <div class="cards g2">
+          <div class="card blue"><div class="num">1</div><div><div class="en">Chi tiêu một tuần của em</div><span class="vi">Lập bảng, tính tổng, trung bình, ngày tiêu nhiều nhất.</span></div></div>
+          <div class="card amber"><div class="num">2</div><div><div class="en">Đố bố mẹ</div><span class="vi">Hỏi bố mẹ dùng bảng tính trong công việc thế nào. Có dùng SUM không?</span></div></div>
+        </div>
+        <div class="next-up"><div class="en">Next: Lesson 9 — Style Your Sheet 🎨</div><span class="vi">Bài 9: Trình bày bảng tính.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HUD -->
+    <div id="hud">
+      <span id="part-label">Bài 8</span>
+      <div id="ticks"></div>
+      <span id="more-hint" hidden>▼ more</span>
+      <span id="reveal-hint" hidden></span>
+      <span id="counter">01 / 14</span>
+    </div>
+    <div id="help">← → chuyển slide · F toàn màn hình<br>+ − 0 zoom · M âm thanh</div>
+
+  </div>
+</div>
+
+<div id="zoombar">
+  <button id="fsBtn" title="Toàn màn hình (F)">⛶</button>
+  <span class="zsep"></span>
+  <button id="zMinus" title="Thu nhỏ (−)">A−</button>
+  <input type="range" id="zRange" min="80" max="170" step="10" value="100" aria-label="Zoom">
+  <button id="zPlus" title="Phóng to (+)">A+</button>
+  <span id="zVal">100%</span>
+  <button id="zReset" title="Về 100% (phím 0)">100%</button>
+  <button id="zPin" title="Ghim thanh zoom (Z)">📌</button>
+</div>
+<div id="ztoast"></div>
+
+<script src="../../assets/lesson/interact.js"></script>
+<script src="../../assets/lesson/sims.js"></script>
+<script src="../../assets/lesson/slides.js"></script>
+<script src="../../assets/js/promo-banner.js" defer></script>
+</body>
+</html>

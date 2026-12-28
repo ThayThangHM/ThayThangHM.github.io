@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Finish the Yearbook · Tin học 6 — Bài 14</title>
+<meta name="description" content="Bài giảng tương tác Tin học 6, Bài 14: Thực hành tổng hợp: Hoàn thiện sổ lưu niệm (Kết nối tri thức với cuộc sống).">
+<link rel="stylesheet" href="../../assets/lesson/styles.css">
+<link rel="stylesheet" href="../../assets/lesson/interact.css">
+</head>
+<body>
+<!--
+  TIN HỌC 6 · BÀI 14 — THỰC HÀNH TỔNG HỢP: HOÀN THIỆN SỔ LƯU NIỆM
+  PPCT (KHDH 2026–2027): 1 tiết (1 TH) · tiết 28 · tuần 28
+  Nguồn: KHBD Tin học 6 trong KHDH-2026 (SGK Kết nối tri thức với cuộc sống).
+  Trang này là BẢN GỐC, sửa trực tiếp tại đây. Giao diện và bộ tương tác dùng chung: assets/lesson/.
+  Mỗi hoạt động là một khối JSON trong <div class="ix">: sửa câu hỏi, đáp án ngay trong khối đó.
+  Phím: → PageDown Space = tiếp · ← PageUp = lùi · F toàn màn hình · + − 0 zoom · Z ghim zoom · M tắt/bật tiếng.
+-->
+
+<div id="viewport">
+  <div id="stage">
+
+    <!-- 01 -->
+    <section class="slide" data-part="Bài 14">
+      <div class="slide-z split wide-left">
+        <div>
+          <div class="kicker">Tin học 6 · Chủ đề 5 · Ứng dụng tin học</div>
+          <h1 style="font-size:80px">FINISH THE YEARBOOK</h1>
+          <p class="sub" style="font-size:36px;font-style:normal;font-weight:800;color:var(--blue-deep)">Bài 14 — Thực hành tổng hợp: Hoàn thiện sổ lưu niệm</p>
+          <p class="lead-vi vi mt">1 tiết thực hành · Ghép mọi kĩ năng thành một sản phẩm<br>cả lớp cùng tự hào</p>
+        </div>
+        <div class="viz" style="font-size:150px;line-height:1.15;text-align:center">📒</div>
+      </div>
+    </section>
+
+    <!-- 02 -->
+    <section class="slide" data-part="Mục tiêu">
+      <div class="slide-z">
+        <div class="kicker">Goals · Sau bài học, em có thể</div>
+        <h2>WHAT YOU WILL BE ABLE TO DO</h2>
+        <div class="bd">
+        <div class="cards xl g1">
+          <div class="card blue"><div class="num">1</div><div><div class="en">Combine your skills</div><span class="vi">Vận dụng sơ đồ tư duy, định dạng, bảng, tìm kiếm và thay thế.</span></div></div>
+          <div class="card amber"><div class="num">2</div><div><div class="en">Build a complete product</div><span class="vi">Ghép các phần thành cuốn sổ lưu niệm hoàn chỉnh, có trang bìa.</span></div></div>
+          <div class="card green"><div class="num">3</div><div><div class="en">Review like an editor</div><span class="vi">Góp ý và sửa sản phẩm một cách lịch sự, có căn cứ.</span></div></div>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 -->
+    <section class="slide" data-part="Khởi động">
+      <div class="slide-z">
+        <div class="kicker">Warm-up · Hộp dụng cụ của em</div>
+        <h2>WHICH TOOL FOR WHICH JOB?</h2>
+        <p class="sub" style="font-size:25px">Ôn nhanh Bài 10 – 13.</p>
+        <div class="bd">
+        <div class="ix" data-ix="match"><script type="application/json">{"pairs":[["Lên ý tưởng nội dung","Sơ đồ tư duy"],["Danh sách thành viên","Bảng (Insert → Table)"],["Trang cảm nghĩ dễ đọc","Căn lề, giãn dòng"],["Đổi “lớp 6B” thành “lớp 6A” ở mọi nơi","Find and Replace"],["Trang ảnh toàn cảnh rộng","Hướng trang ngang"]]}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 -->
+    <section class="slide" data-part="Kế hoạch">
+      <div class="slide-z">
+        <div class="kicker">Plan · Thứ tự làm việc</div>
+        <h2>WHAT COMES FIRST?</h2>
+        <div class="bd">
+        <div class="ix" data-ix="order"><script type="application/json">{"items":["Xem lại sơ đồ tư duy để chốt nội dung","Mỗi nhóm hoàn thiện một phần","Gộp các phần vào một tệp","Thêm trang bìa","Thống nhất phông chữ, căn lề, lề trang","Xem trước khi in và sửa lần cuối"],"why":"Có kế hoạch thì làm nhóm không bị giẫm chân nhau."}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 -->
+    <section class="slide" data-part="Kế hoạch">
+      <div class="slide-z">
+        <div class="kicker">Teamwork · Ai làm gì?</div>
+        <h2>PICK A ROLE</h2>
+        <div class="bd">
+        <div class="ix" data-ix="flip"><script type="application/json">{"cards":[["🧭","Trưởng nhóm","Giữ kế hoạch, nhắc thời gian, hỏi ý kiến \u003cb>mọi người\u003c/b>."],["✍️","Biên tập","Viết, sửa chính tả bằng \u003cb>Find\u003c/b> và \u003cb>Replace\u003c/b>."],["🎨","Thiết kế","Lo phông chữ, màu, ảnh, trang bìa."],["🔍","Kiểm tra","Soát theo bảng tiêu chí, góp ý lịch sự."]]}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 -->
+    <section class="slide" data-part="Luyện mắt">
+      <div class="slide-z">
+        <div class="kicker">Spot it · Trang này sai gì?</div>
+        <h2>BE THE EDITOR</h2>
+        <p class="sub" style="font-size:25px">Một bạn nộp trang “Thành viên”. Lỗi nào có thật?</p>
+        <div class="bd">
+        <div class="ba" style="grid-template-columns:.9fr 1.1fr"><figure class="bad" style="font:17px/1.15 'Times New Roman',serif;text-align:left"><p style="text-align:right;font-weight:800">Thành viên lớp 6B</p><table class="ttab"><tr><td>STT</td><td>Tên</td><td>Sở thích</td></tr><tr><td>1</td><td>Khoa</td><td>lập trình</td></tr><tr><td>2</td><td>An</td><td></td></tr><tr><td>3</td><td>Minh</td><td>đá bóng</td></tr></table><figcaption>Trang của lớp 6A</figcaption></figure>        <div class="ix" data-ix="tf"><script type="application/json">{"rows":[["Ghi nhầm tên lớp",true,"Sổ của lớp 6A mà ghi 6B."],["Tiêu đề nên căn giữa",true],["Thiếu dữ liệu ở một ô",true,"Sở thích của An."],["Không nên dùng bảng",false,"Danh sách rất hợp với bảng."]]}</script></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 -->
+    <section class="slide" data-part="Luyện mắt">
+      <div class="slide-z">
+        <div class="kicker">EQ · Góp ý sao cho bạn muốn sửa?</div>
+        <h2>GIVE KIND FEEDBACK</h2>
+        <div class="bd">
+        <div class="ix" data-ix="quiz"><script type="application/json">{"q":"Trang của bạn dùng 6 phông chữ, rất rối. Câu góp ý nào tốt nhất?","ok":"“Tớ thích ảnh bạn chọn. Nếu dùng 1–2 phông chữ thì trang sẽ dễ đọc hơn.”","no":["“Xấu quá, làm lại đi!”","“Ừ, sao cũng được.”","Tự ý sửa hết mà không nói với bạn"],"why":"Công thức: một điều tốt + một gợi ý cụ thể."}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 08 -->
+    <section class="slide" data-part="Thực hành">
+      <div class="slide-z">
+        <div class="kicker">On the computer · Hoàn thiện sổ lưu niệm</div>
+        <h2>LET’S BUILD IT!</h2>
+        <div class="bd">
+        <div style="display:grid;grid-template-columns:1fr 290px;gap:24px;align-items:center"><ol class="todo"><li><div><div class="en">Mở các tệp đã làm: sơ đồ, cảm nghĩ, danh sách lớp</div></div></li><li><div><div class="en">Gộp vào một tệp SoLuuNiem_6…</div><span class="vi">Insert → Object → Text from File, hoặc sao chép – dán</span></div></li><li><div><div class="en">Thêm trang bìa</div><span class="vi">Insert → Cover Page, hoặc tự thiết kế</span></div></li><li><div><div class="en">Soát lỗi, thống nhất định dạng, xem trước</div><span class="vi">File → Print</span></div></li></ol><div class="timer step" data-min="22"><div class="t" style="font-size:86px">22:00</div><div class="l">Bấm để dừng</div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 09 -->
+    <section class="slide" data-part="Thực hành">
+      <div class="slide-z">
+        <div class="kicker">Checklist · Tự đánh giá</div>
+        <h2>IS IT READY?</h2>
+        <div class="bd">
+        <table class="big"><tr><th>Tiêu chí</th><th>Điểm</th><th>Gợi ý kiểm tra</th></tr><tr><td>Nội dung đủ 4 phần theo sơ đồ tư duy</td><td>3</td><td>Bìa, thành viên, hoạt động, cảm nghĩ</td></tr><tr><td>Định dạng thống nhất, dễ đọc</td><td>3</td><td>Tối đa 2 phông chữ, căn lề đều</td></tr><tr><td>Có bảng và hình ảnh phù hợp</td><td>2</td><td>Ảnh đã xin phép bạn</td></tr><tr><td>Không lỗi chính tả, đúng tên lớp</td><td>2</td><td>Dùng Find để soát</td></tr></table>
+        <div class="callout green step"><div class="ico">🚶</div><div><div class="en">Gallery walk: đi xem sản phẩm nhóm khác, dán một lời khen và một gợi ý.</div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10 -->
+    <section class="slide" data-part="Đấu trường">
+      <div class="slide-z">
+        <div class="kicker">Game · Đấu trường hai đội</div>
+        <h2>OPEN THE DOORS!</h2>
+        <p class="sub" style="font-size:25px">Hai đội lần lượt mở ô. Đúng ngay: 10 điểm · đúng sau khi thử lại: 5 điểm.</p>
+        <div class="bd">
+        <div class="ix" data-ix="arena"><script type="application/json">{"qs":[{"q":"Muốn lập kế hoạch nội dung, em nên bắt đầu bằng…","ok":"Sơ đồ tư duy","no":["In thử","Chọn màu bìa","Tải nhạc"],"why":""},{"q":"Muốn gộp tiêu đề qua 4 cột, em dùng…","ok":"Merge Cells","no":["Split Cells","Margins","Find"],"why":""},{"q":"Trang bìa nên có gì?","ok":"Tên sổ, tên lớp, năm học","no":["Toàn bộ danh sách lớp","Mật khẩu tệp","Bảng điểm"],"why":""},{"q":"Để cả cuốn sổ nhìn thống nhất, em nên…","ok":"Dùng chung kiểu chữ và căn lề","no":["Mỗi trang một phông","Mỗi dòng một màu","Bỏ hết ảnh"],"why":""},{"q":"Đổi tên lớp ở mọi trang nhanh nhất bằng…","ok":"Replace All","no":["Gõ lại từng chỗ","Xoá trang","Đổi tên tệp"],"why":""},{"q":"Trước khi in cả cuốn, cần…","ok":"Xem trước khi in","no":["Tăng cỡ chữ","Tắt máy in","Đổi khổ giấy"],"why":""},{"q":"Dùng ảnh của bạn trong sổ thì cần…","ok":"Xin phép bạn","no":["Không cần gì","Chỉnh sửa cho buồn cười","Đăng mạng trước"],"why":""},{"q":"Làm nhóm hiệu quả nhất khi…","ok":"Mỗi người có việc rõ ràng và cùng góp ý","no":["Một người làm hết","Ai cũng sửa một chỗ cùng lúc","Không trao đổi"],"why":""}]}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11 -->
+    <section class="slide" data-part="Tổng kết">
+      <div class="slide-z">
+        <div class="kicker">Wrap-up · Hôm nay em đã học</div>
+        <h2>TODAY I LEARNED…</h2>
+        <div class="bd">
+        <div class="cards g2">
+          <div class="card blue"><div class="num">1</div><div><div class="en">Plan</div><span class="vi">Sơ đồ tư duy → phân công</span></div></div>
+          <div class="card blue"><div class="num">2</div><div><div class="en">Create</div><span class="vi">Văn bản, bảng, hình ảnh</span></div></div>
+          <div class="card blue"><div class="num">3</div><div><div class="en">Check</div><span class="vi">Find, xem trước, bảng tiêu chí</span></div></div>
+          <div class="card blue"><div class="num">4</div><div><div class="en">Care</div><span class="vi">Góp ý tử tế, tôn trọng thông tin của bạn</span></div></div>
+        </div>
+        <div class="frame step" style="margin-top:14px"><div class="en" style="font-size:26px">🗣 Kể lại cho bạn bên cạnh trong 30 giây: điều quan trọng nhất hôm nay là gì?</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 12 -->
+    <section class="slide" data-part="Về nhà">
+      <div class="slide-z">
+        <div class="kicker">Homework · Vận dụng</div>
+        <h2>YOUR TURN</h2>
+        <div class="bd">
+        <div class="cards g2">
+          <div class="card blue"><div class="num">1</div><div><div class="en">Dự án 2 tuần: “Quê hương em”</div><span class="vi">Chọn một đề tài (bảo vệ môi trường, lễ hội, ẩm thực…): sơ đồ tư duy + bài viết + một bảng dữ liệu + trang bìa.</span></div></div>
+          <div class="card amber"><div class="num">2</div><div><div class="en">Tặng sổ lưu niệm</div><span class="vi">Cho gia đình xem, ghi lại một câu nhận xét em nhớ nhất.</span></div></div>
+        </div>
+        <div class="next-up"><div class="en">Next: Lesson 15 — Algorithms 🧩</div><span class="vi">Bài 15: Thuật toán.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HUD -->
+    <div id="hud">
+      <span id="part-label">Bài 14</span>
+      <div id="ticks"></div>
+      <span id="more-hint" hidden>▼ more</span>
+      <span id="reveal-hint" hidden></span>
+      <span id="counter">01 / 12</span>
+    </div>
+    <div id="help">← → chuyển slide · F toàn màn hình<br>+ − 0 zoom · M âm thanh</div>
+
+  </div>
+</div>
+
+<div id="zoombar">
+  <button id="fsBtn" title="Toàn màn hình (F)">⛶</button>
+  <span class="zsep"></span>
+  <button id="zMinus" title="Thu nhỏ (−)">A−</button>
+  <input type="range" id="zRange" min="80" max="170" step="10" value="100" aria-label="Zoom">
+  <button id="zPlus" title="Phóng to (+)">A+</button>
+  <span id="zVal">100%</span>
+  <button id="zReset" title="Về 100% (phím 0)">100%</button>
+  <button id="zPin" title="Ghim thanh zoom (Z)">📌</button>
+</div>
+<div id="ztoast"></div>
+
+<script src="../../assets/lesson/interact.js"></script>
+<script src="../../assets/lesson/sims.js"></script>
+<script src="../../assets/lesson/slides.js"></script>
+<script src="../../assets/js/promo-banner.js" defer></script>
+</body>
+</html>

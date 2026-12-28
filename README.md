@@ -10,6 +10,7 @@ HTML/CSS/JS thuần, không build.
 /
 ├── index.html                Trang chủ
 ├── assets/                   CSS/JS/ảnh dùng chung của website
+│   └── lesson/               Giao diện + bộ tương tác dùng chung của các bài từ Bài 8
 ├── tin-hoc-6/
 │   ├── index.html            Trang mục lục Tin học 6
 │   ├── bai-1/                Slide Bài 1 (index.html, styles.css, slides.js, assets/)
@@ -35,8 +36,11 @@ HTML/CSS/JS thuần, không build.
 
 ## Đăng slide bài giảng
 
-Slide **gốc** nằm ở project `GiaoTrinh-GiaoAn-PP` (cùng thư mục cha với repo này):
-`Tin-Hoc-{6,7,8}/SlideHTML/Bai-XX/`. Không sửa slide trong repo này — sửa ở nguồn rồi chạy lại script.
+**Bài 1–7** đồng bộ từ project nguồn (mục này). **Bài 8 trở đi** soạn trực tiếp trong repo — xem
+"Bài giảng tương tác" bên dưới.
+
+Slide **gốc** của Bài 1–7 nằm ở project `GiaoTrinh-GiaoAn-PP` (cùng thư mục cha với repo này):
+`Tin-Hoc-{6,7,8}/SlideHTML/Bai-XX/`. Không sửa các slide đó trong repo này — sửa ở nguồn rồi chạy lại script.
 
 ```sh
 python scripts/publish-slides.py --dry-run   # xem trước
@@ -51,12 +55,31 @@ Script:
 - bỏ qua bài có đường dẫn tuyệt đối/local, URL Internet hoặc thiếu file (in lý do);
 - lấy tên bài từ chính slide (`<title>` hoặc dòng "Bài N — …" trên slide bìa);
 - tạo lại danh sách bài trong `tin-hoc-N/index.html` giữa `<!-- LESSONS:BEGIN -->` và `<!-- LESSONS:END -->`;
-- không xoá bài đã publish nếu nguồn không còn (chỉ cảnh báo), không commit, không push.
+- bài có trên website mà không có trong nguồn (vd. Bài 8 trở đi): giữ nguyên cả bài lẫn card trong mục lục;
+- không ghi đè bài soạn trực tiếp trong repo; không commit, không push.
 
 Nguồn ở chỗ khác: `python scripts/publish-slides.py --source "D:/duong/dan/GiaoTrinh-GiaoAn-PP"`.
 
 **Thầy Thắng AI** (AI giảng bài: lời giảng tự động, MP3 tạo sẵn bằng Edge TTS — Tin học 6 Bài 4, 5):
 xem [docs/AI-NARRATION.md](docs/AI-NARRATION.md). Tạo audio: `python scripts/generate-narration.py 6/4`.
+
+## Bài giảng tương tác (từ Bài 8)
+
+Mỗi bài chỉ có một file `tin-hoc-N/bai-X/index.html`; giao diện và tương tác nằm chung ở `assets/lesson/`
+(sửa một chỗ, mọi bài đổi theo):
+
+| File | Vai trò |
+|------|---------|
+| `styles.css`, `slides.js` | Giao diện và điều khiển slide (như Bài 7) |
+| `interact.js`, `interact.css` | Trắc nghiệm, đúng/sai, phân loại, ghép đôi, sắp thứ tự, điền khuyết, lật thẻ, đấu trường hai đội |
+| `sims.js` | Phòng mô phỏng: thư điện tử, mật khẩu, sơ đồ tư duy, định dạng trang, bảng, tìm và thay thế, bảng tính, chạy thuật toán từng bước, tìm kiếm, sắp xếp, vẽ hình, đoán số… |
+
+Sửa câu hỏi: mở `index.html` của bài, tìm khối `<div class="ix" data-ix="…">`, sửa phần JSON bên trong.
+`quiz`: `ok` là đáp án đúng, `no` là các đáp án sai (thứ tự tự xáo trộn), `why` là lời giải thích.
+Trong JSON, dấu `<` viết là `\u003c`. Kiểm tra tràn khung: thêm `?qa=1` vào địa chỉ bài.
+
+Phím khi trình chiếu: `→`/`Space` tiếp, `←` lùi, `F` toàn màn hình, `+ − 0` zoom, `M` tắt/bật âm thanh.
+Mọi mô phỏng chạy trong trình duyệt, không gửi hay lưu dữ liệu học sinh.
 
 ## Hoạt động ngoài giờ
 

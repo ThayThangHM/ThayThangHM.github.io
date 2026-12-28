@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mind Maps · Tin học 6 — Bài 10</title>
+<meta name="description" content="Bài giảng tương tác Tin học 6, Bài 10: Sơ đồ tư duy (Kết nối tri thức với cuộc sống).">
+<link rel="stylesheet" href="../../assets/lesson/styles.css">
+<link rel="stylesheet" href="../../assets/lesson/interact.css">
+</head>
+<body>
+<!--
+  TIN HỌC 6 · BÀI 10 — SƠ ĐỒ TƯ DUY
+  PPCT (KHDH 2026–2027): 2 tiết (2 TH) · tiết 21, 22 · tuần 21, 22
+  Nguồn: SGK Tin học 6 KNTT tr.42–46 và KHBD Tin học 6.
+  Trang này là BẢN GỐC, sửa trực tiếp tại đây. Giao diện và bộ tương tác dùng chung: assets/lesson/.
+  Mỗi hoạt động là một khối JSON trong <div class="ix">: sửa câu hỏi, đáp án ngay trong khối đó.
+  Phím: → PageDown Space = tiếp · ← PageUp = lùi · F toàn màn hình · + − 0 zoom · Z ghim zoom · M tắt/bật tiếng.
+-->
+
+<div id="viewport">
+  <div id="stage">
+
+    <!-- 01 -->
+    <section class="slide" data-part="Bài 10">
+      <div class="slide-z split wide-left">
+        <div>
+          <div class="kicker">Tin học 6 · Chủ đề 5 · Ứng dụng tin học</div>
+          <h1 style="font-size:80px">MIND MAPS</h1>
+          <p class="sub" style="font-size:36px;font-style:normal;font-weight:800;color:var(--blue-deep)">Bài 10 — Sơ đồ tư duy</p>
+          <p class="lead-vi vi mt">2 tiết thực hành · Sắp xếp ý tưởng cho sổ lưu niệm của lớp<br>bằng sơ đồ tư duy</p>
+        </div>
+        <div class="viz" style="font-size:150px;line-height:1.15;text-align:center">🧠</div>
+      </div>
+    </section>
+
+    <!-- 02 -->
+    <section class="slide" data-part="Mục tiêu">
+      <div class="slide-z">
+        <div class="kicker">Goals · Sau bài học, em có thể</div>
+        <h2>WHAT YOU WILL BE ABLE TO DO</h2>
+        <div class="bd">
+        <div class="cards xl g1">
+          <div class="card blue"><div class="num">1</div><div><div class="en">Organise ideas</div><span class="vi">Sắp xếp logic và trình bày được ý tưởng dưới dạng sơ đồ tư duy.</span></div></div>
+          <div class="card amber"><div class="num">2</div><div><div class="en">Explain why it helps</div><span class="vi">Giải thích được lợi ích của sơ đồ tư duy và của phần mềm.</span></div></div>
+          <div class="card green"><div class="num">3</div><div><div class="en">Make one on the computer</div><span class="vi">Tạo được sơ đồ tư duy đơn giản bằng phần mềm.</span></div></div>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 -->
+    <section class="slide" data-part="Khởi động">
+      <div class="slide-z">
+        <div class="kicker">Warm-up · Cỗ máy thời gian: ba bạn đã 50 tuổi</div>
+        <h2>WHAT IF WE HAD A CLASS YEARBOOK?</h2>
+        <div class="bd">
+        <div class="chat"><div class="say b"><div class="who">Minh</div><div class="bub">Ngày xưa lớp mình cũng hăng hái tham gia nhiều hoạt động nhỉ.</div></div><div class="say  step"><div class="who">An</div><div class="bub">Ừ, vì thế mà chúng mình có rất nhiều kỉ niệm.</div></div><div class="say c step"><div class="who">Khoa</div><div class="bub">Tớ tìm tư liệu mà chẳng lưu giữ được gì. Giá hồi đó lớp mình làm một <b>cuốn sổ lưu niệm</b>!</div></div></div>
+        <div class="callout amber step"><div class="ico">✍️</div><div><div class="en">Viết nhanh trong 1 phút: 3 điều em muốn thấy trong sổ lưu niệm lớp mình.</div><span class="vi">Giữ lại tờ giấy, lát nữa ta dùng.</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 -->
+    <section class="slide" data-part="1. Sơ đồ tư duy">
+      <div class="slide-z">
+        <div class="kicker">Experiment · 20 giây ghi nhớ</div>
+        <h2>WHICH ONE DO YOU REMEMBER?</h2>
+        <p class="sub" style="font-size:25px">Cùng một nội dung, hai cách trình bày.</p>
+        <div class="bd">
+        <div class="ba"><figure class="bad" style="text-align:left"><p style="font-size:21px;line-height:1.4">Tony Buzan (sinh năm 1942 tại Luân Đôn, Anh) là người sáng tạo ra sơ đồ tư duy. Sơ đồ tư duy là một phương pháp ghi nhớ, sắp xếp và lưu trữ thông tin. Sơ đồ dùng từ khoá, hình ảnh và đường nối để biểu diễn thông tin, giúp ghi nhớ, làm nảy sinh ý tưởng mới và tăng khả năng sáng tạo.</p><figcaption>Đoạn văn</figcaption></figure><figure class="good"><svg viewBox="0 0 460 250" role="img" aria-label="Sơ đồ tư duy gồm bốn nhánh"><g fill="none" stroke-width="6" stroke-linecap="round"><path d="M230 125C180 125 180 50 142 50" stroke="#1f6f8b"/><path d="M230 125C180 125 180 200 148 200" stroke="#3f8f6b"/><path d="M230 125C290 125 290 50 334 50" stroke="#d9604f"/><path d="M230 125C290 125 290 200 322 200" stroke="#6a4c9c"/></g><ellipse cx="230" cy="125" rx="76" ry="38" fill="#e8963c"/><g font-family="sans-serif" font-weight="800" font-size="18" text-anchor="middle" fill="#12233b"><text x="230" y="121" fill="#fff">SƠ ĐỒ</text><text x="230" y="142" fill="#fff">TƯ DUY</text><text x="68" y="44">👤 Tony Buzan</text><text x="68" y="68" font-size="15">Anh · 1942</text><text x="66" y="194">🧩 Thành phần</text><text x="70" y="218" font-size="15">từ khoá · ảnh · nối</text><text x="396" y="44">💡 Lợi ích</text><text x="392" y="68" font-size="15">nhớ · sáng tạo</text><text x="394" y="194">📌 Công dụng</text><text x="392" y="218" font-size="15">sắp xếp · lưu trữ</text></g></svg><figcaption>Sơ đồ tư duy</figcaption></figure></div>
+        <div class="callout  step"><div class="ico">🤔</div><div><div class="en">Che màn hình lại: em nhớ được mấy ý? Cách nào giúp em nhớ nhiều hơn?</div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 -->
+    <section class="slide" data-part="1. Sơ đồ tư duy">
+      <div class="slide-z">
+        <div class="kicker">Explore · Các phần của sơ đồ tư duy</div>
+        <h2>LABEL THE PARTS</h2>
+        <div class="bd">
+        <div class="ix" data-ix="match"><script type="application/json">{"pairs":[["Chủ đề chính","Nằm ở giữa, có hình bao quanh"],["Chủ đề nhánh","Các ý lớn toả ra từ trung tâm"],["Nhánh con","Chi tiết, viết bằng từ khoá"],["Đường nối","Cho thấy quan hệ giữa các ý"],["Hình ảnh, màu sắc","Gợi nhớ, giúp dễ phân biệt"]]}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 -->
+    <section class="slide notes" data-part="Ghi nhớ">
+      <div class="slide-z">
+        <div class="notes-head"><div class="icon">📓</div><div><div class="t-en">CORE NOTES</div><div class="t-vi">Ghi nhớ cốt lõi — Sơ đồ tư duy</div></div><div class="pg">1/1</div></div>
+        <ol class="core"><li><span class="rn">1</span><div class="en"><span class="k">Sơ đồ tư duy (mind map)</span> là cách trình bày thông tin trực quan bằng <span class="k">văn bản, hình ảnh và các đường nối</span>.</div></li><li><span class="rn">2</span><div class="en">Lợi ích: dễ <span class="k">ghi nhớ</span>, dễ <span class="k">tổng hợp, phân tích</span> vấn đề, dễ nảy sinh ý tưởng mới.</div></li></ol>
+      </div>
+    </section>
+
+    <!-- 07 -->
+    <section class="slide" data-part="2. Cách tạo">
+      <div class="slide-z">
+        <div class="kicker">Steps · Vẽ sơ đồ tư duy trên giấy</div>
+        <h2>FROM THE CENTRE OUTWARDS</h2>
+        <div class="bd">
+        <div class="ix" data-ix="order"><script type="application/json">{"items":["Viết chủ đề chính ở giữa tờ giấy, vẽ hình bao quanh","Từ chủ đề chính, vẽ các chủ đề nhánh","Thêm chi tiết cho mỗi nhánh bằng từ khoá, hình ảnh","Tạo thêm nhánh con khi có ý mới"],"why":"Sơ đồ tư duy có thể mở rộng về mọi phía."}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 08 -->
+    <section class="slide" data-part="2. Cách tạo">
+      <div class="slide-z">
+        <div class="kicker">Fix it · Viết sao cho gọn?</div>
+        <h2>SENTENCE → KEYWORD</h2>
+        <p class="sub" style="font-size:25px">Trên nhánh chỉ nên ghi từ khoá.</p>
+        <div class="bd">
+        <div class="ix" data-ix="match"><script type="application/json">{"pairs":[["Lớp mình đã giành giải Nhất kéo co toàn trường","🏆 Nhất kéo co"],["Mỗi bạn viết cảm nhận về thầy cô và bạn bè","💬 Cảm nhận"],["Danh sách các bạn trong lớp kèm ảnh chân dung","📸 Thành viên"],["Những chuyến đi dã ngoại cả lớp cùng tham gia","🏕️ Dã ngoại"]]}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 09 -->
+    <section class="slide" data-part="2. Cách tạo">
+      <div class="slide-z">
+        <div class="kicker">Lab · Sổ lưu niệm lớp em</div>
+        <h2>BUILD THE YEARBOOK MAP</h2>
+        <p class="sub" style="font-size:25px">Chọn gợi ý hoặc tự gõ từ khoá. Bấm một nhánh để chọn, rồi thêm nhánh con.</p>
+        <div class="bd">
+        <div class="ix" data-ix="mind"><script type="application/json">{"center":"📒\u003cbr>Sổ lưu niệm lớp 6A","need":[4,6],"ideas":["Thành viên","Hoạt động","Cảm nhận","Thành tích","Thầy cô","Bạn bè","Thể thao","Văn nghệ","Dã ngoại","Học tập"]}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10 -->
+    <section class="slide" data-part="2. Cách tạo">
+      <div class="slide-z">
+        <div class="kicker">Compare · Giấy hay phần mềm?</div>
+        <h2>PAPER OR SOFTWARE?</h2>
+        <div class="bd">
+        <div class="ix" data-ix="sort"><script type="application/json">{"bins":[["✏️ Vẽ trên giấy",""],["💻 Dùng phần mềm",""]],"items":[["Làm được ở mọi nơi, không cần máy",0],["Dễ sửa, thêm, bớt, di chuyển nhánh",1],["Khó sửa khi thiếu chỗ",0],["Chia sẻ cho cả lớp trong vài giây",1],["Đổi màu, chèn ảnh chỉ bằng vài lần nháy chuột",1],["Tự do vẽ theo ý thích bằng tay",0]]}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11 -->
+    <section class="slide" data-part="3. Thực hành">
+      <div class="slide-z">
+        <div class="kicker">Software · Các bước trong phần mềm</div>
+        <h2>MINDMAPLE IN FOUR MOVES</h2>
+        <div class="bd">
+        <div class="cards g2">
+          <div class="card  step"><div class="num">1</div><div><div class="en">New → chọn mẫu → Create</div><span class="vi">Tạo sơ đồ mới</span></div></div>
+          <div class="card  step"><div class="num">2</div><div><div class="en">Nháy Central Topic</div><span class="vi">Gõ tên chủ đề chính: SỔ LƯU NIỆM LỚP 6A</span></div></div>
+          <div class="card  step"><div class="num">3</div><div><div class="en">Insert → Subtopic</div><span class="vi">Tạo chủ đề nhánh và nhánh con, gõ từ khoá</span></div></div>
+          <div class="card  step"><div class="num">4</div><div><div class="en">Format · Picture · Icon Marker</div><span class="vi">Đổi màu, kiểu đường nối, thêm ảnh và biểu tượng</span></div></div>
+        </div>
+        <div class="callout green step"><div class="ico">💡</div><div><div class="en">Phần mềm khác (MindMeister, XMind, SimpleMind…) có tên nút khác nhưng cách làm giống nhau.</div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 12 -->
+    <section class="slide" data-part="3. Thực hành">
+      <div class="slide-z">
+        <div class="kicker">On the computer · Làm việc nhóm</div>
+        <h2>MAKE YOUR CLASS MAP</h2>
+        <div class="bd">
+        <div style="display:grid;grid-template-columns:1fr 290px;gap:24px;align-items:center"><ol class="todo"><li><div><div class="en">Thống nhất ít nhất 4 chủ đề nhánh</div><span class="vi">Dùng tờ giấy 3 điều đã viết đầu giờ.</span></div></li><li><div><div class="en">Tạo sơ đồ trên phần mềm</div><span class="vi">Mỗi bạn phụ trách một nhánh.</span></div></li><li><div><div class="en">Trang trí có mục đích</div><span class="vi">Mỗi nhánh một màu, ít nhất 2 hình ảnh.</span></div></li><li><div><div class="en">Lưu và chia sẻ</div><span class="vi">Đặt tên: SoLuuNiem_Nhom…</span></div></li></ol><div class="timer step" data-min="20"><div class="t" style="font-size:86px">20:00</div><div class="l">Bấm để dừng</div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 13 -->
+    <section class="slide" data-part="3. Thực hành">
+      <div class="slide-z">
+        <div class="kicker">EQ · Khi nhóm không thống nhất</div>
+        <h2>TWO IDEAS, ONE MAP</h2>
+        <div class="bd">
+        <div class="ix" data-ix="quiz"><script type="application/json">{"q":"Hai bạn trong nhóm đều muốn nhánh của mình đứng đầu và bắt đầu cãi nhau. Em nên làm gì?","ok":"Mời từng bạn nêu lí do, rồi cả nhóm tìm cách ghép hai ý","no":["Chọn ý của bạn thân em","Bỏ cả hai ý cho công bằng","Tự làm một mình cho nhanh"],"why":"Lắng nghe trước, quyết định sau. Sơ đồ tư duy có nhiều nhánh, nên có chỗ cho nhiều ý tưởng!"}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 14 -->
+    <section class="slide" data-part="Đấu trường">
+      <div class="slide-z">
+        <div class="kicker">Game · Đấu trường hai đội</div>
+        <h2>OPEN THE DOORS!</h2>
+        <p class="sub" style="font-size:25px">Hai đội lần lượt mở ô. Đúng ngay: 10 điểm · đúng sau khi thử lại: 5 điểm.</p>
+        <div class="bd">
+        <div class="ix" data-ix="arena"><script type="application/json">{"qs":[{"q":"Chủ đề chính thường đặt ở đâu?","ok":"Ở giữa","no":["Góc trên bên trái","Cuối trang","Sau tờ giấy"],"why":""},{"q":"Nhánh nên ghi gì?","ok":"Từ khoá ngắn gọn","no":["Cả đoạn văn","Không ghi gì","Chỉ số thứ tự"],"why":""},{"q":"Sơ đồ tư duy gồm những gì?","ok":"Văn bản, hình ảnh và các đường nối","no":["Chỉ hình ảnh","Chỉ bảng số liệu","Âm thanh và video"],"why":""},{"q":"Ai sáng tạo ra sơ đồ tư duy?","ok":"Tony Buzan","no":["Bill Gates","Blaise Pascal","Isaac Newton"],"why":""},{"q":"Phát biểu nào đúng?","ok":"Sơ đồ tư duy có thể mở rộng khi có ý mới","no":["Mỗi sơ đồ chỉ có 4 nhánh","Sơ đồ phải có một màu","Chỉ vẽ được bằng máy tính"],"why":""},{"q":"Lợi thế của phần mềm so với giấy là gì?","ok":"Dễ chỉnh sửa và chia sẻ","no":["Không cần suy nghĩ","Không cần máy tính","Luôn đẹp hơn vẽ tay"],"why":""},{"q":"Để tạo chủ đề nhánh trong MindMaple, em chọn…","ok":"Insert → Subtopic","no":["File → Print","Home → Delete","Format → Font"],"why":""},{"q":"Muốn ôn cả chương nhanh, em nên…","ok":"Vẽ sơ đồ tư duy các ý chính","no":["Chép lại cả chương","Chỉ đọc tiêu đề","Học thuộc từng chữ"],"why":""}]}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 15 -->
+    <section class="slide" data-part="Tổng kết">
+      <div class="slide-z">
+        <div class="kicker">Wrap-up · Hôm nay em đã học</div>
+        <h2>TODAY I LEARNED…</h2>
+        <div class="bd">
+        <div class="cards g2">
+          <div class="card blue"><div class="num">1</div><div><div class="en">Mind map</div><span class="vi">Chủ đề chính → nhánh → nhánh con</span></div></div>
+          <div class="card blue"><div class="num">2</div><div><div class="en">Keywords + pictures</div><span class="vi">Ngắn gọn, nhiều màu, dễ nhớ</span></div></div>
+          <div class="card blue"><div class="num">3</div><div><div class="en">Start from the centre</div><span class="vi">Mở rộng về mọi phía</span></div></div>
+          <div class="card blue"><div class="num">4</div><div><div class="en">Software helps</div><span class="vi">Dễ sửa, dễ chia sẻ</span></div></div>
+        </div>
+        <div class="frame step" style="margin-top:14px"><div class="en" style="font-size:26px">🗣 Kể lại cho bạn bên cạnh trong 30 giây: điều quan trọng nhất hôm nay là gì?</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 16 -->
+    <section class="slide" data-part="Về nhà">
+      <div class="slide-z">
+        <div class="kicker">Homework · Vận dụng</div>
+        <h2>YOUR TURN</h2>
+        <div class="bd">
+        <div class="cards g2">
+          <div class="card blue"><div class="num">1</div><div><div class="en">Sơ đồ tư duy “Bản thân em”</div><span class="vi">Sở thích, điểm mạnh, ước mơ, gia đình. Vẽ giấy hoặc phần mềm.</span></div></div>
+          <div class="card amber"><div class="num">2</div><div><div class="en">Tóm tắt Bài 9 bằng sơ đồ tư duy</div><span class="vi">Tập dùng sơ đồ để ôn bài.</span></div></div>
+        </div>
+        <div class="next-up"><div class="en">Next: Lesson 11 — Format Your Text 📝</div><span class="vi">Bài 11: Định dạng văn bản.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HUD -->
+    <div id="hud">
+      <span id="part-label">Bài 10</span>
+      <div id="ticks"></div>
+      <span id="more-hint" hidden>▼ more</span>
+      <span id="reveal-hint" hidden></span>
+      <span id="counter">01 / 16</span>
+    </div>
+    <div id="help">← → chuyển slide · F toàn màn hình<br>+ − 0 zoom · M âm thanh</div>
+
+  </div>
+</div>
+
+<div id="zoombar">
+  <button id="fsBtn" title="Toàn màn hình (F)">⛶</button>
+  <span class="zsep"></span>
+  <button id="zMinus" title="Thu nhỏ (−)">A−</button>
+  <input type="range" id="zRange" min="80" max="170" step="10" value="100" aria-label="Zoom">
+  <button id="zPlus" title="Phóng to (+)">A+</button>
+  <span id="zVal">100%</span>
+  <button id="zReset" title="Về 100% (phím 0)">100%</button>
+  <button id="zPin" title="Ghim thanh zoom (Z)">📌</button>
+</div>
+<div id="ztoast"></div>
+
+<script src="../../assets/lesson/interact.js"></script>
+<script src="../../assets/lesson/sims.js"></script>
+<script src="../../assets/lesson/slides.js"></script>
+<script src="../../assets/js/promo-banner.js" defer></script>
+</body>
+</html>

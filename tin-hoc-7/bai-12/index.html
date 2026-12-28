@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design Your Slides · Tin học 7 — Bài 12</title>
+<meta name="description" content="Bài giảng tương tác Tin học 7, Bài 12: Định dạng đối tượng trên trang chiếu (Kết nối tri thức với cuộc sống).">
+<link rel="stylesheet" href="../../assets/lesson/styles.css">
+<link rel="stylesheet" href="../../assets/lesson/interact.css">
+</head>
+<body>
+<!--
+  TIN HỌC 7 · BÀI 12 — ĐỊNH DẠNG ĐỐI TƯỢNG TRÊN TRANG CHIẾU
+  PPCT (KHDH 2026–2027): 2 tiết (1 LT, 1 TH) · tiết 22, 23 · tuần 22, 23
+  Nguồn: KHBD Tin học 7 trong KHDH-2026 (SGK Kết nối tri thức với cuộc sống).
+  Trang này là BẢN GỐC, sửa trực tiếp tại đây. Giao diện và bộ tương tác dùng chung: assets/lesson/.
+  Mỗi hoạt động là một khối JSON trong <div class="ix">: sửa câu hỏi, đáp án ngay trong khối đó.
+  Phím: → PageDown Space = tiếp · ← PageUp = lùi · F toàn màn hình · + − 0 zoom · Z ghim zoom · M tắt/bật tiếng.
+-->
+
+<div id="viewport">
+  <div id="stage">
+
+    <!-- 01 -->
+    <section class="slide" data-part="Bài 12">
+      <div class="slide-z split wide-left">
+        <div>
+          <div class="kicker">Tin học 7 · Chủ đề 4 · Ứng dụng tin học</div>
+          <h1 style="font-size:80px">DESIGN YOUR SLIDES</h1>
+          <p class="sub" style="font-size:36px;font-style:normal;font-weight:800;color:var(--blue-deep)">Bài 12 — Định dạng đối tượng trên trang chiếu</p>
+          <p class="lead-vi vi mt">2 tiết · Hình ảnh minh hoạ, định dạng văn bản và hình ảnh<br>sao cho hợp lí</p>
+        </div>
+        <div class="viz" style="font-size:150px;line-height:1.15;text-align:center">🖼️</div>
+      </div>
+    </section>
+
+    <!-- 02 -->
+    <section class="slide" data-part="Mục tiêu">
+      <div class="slide-z">
+        <div class="kicker">Goals · Sau bài học, em có thể</div>
+        <h2>WHAT YOU WILL BE ABLE TO DO</h2>
+        <div class="bd">
+        <div class="cards xl g1">
+          <div class="card blue"><div class="num">1</div><div><div class="en">Choose the right picture</div><span class="vi">Biết đưa hình ảnh minh hoạ phù hợp, có tính thẩm mĩ.</span></div></div>
+          <div class="card amber"><div class="num">2</div><div><div class="en">Format wisely</div><span class="vi">Định dạng văn bản, hình ảnh hợp lí, thống nhất.</span></div></div>
+          <div class="card green"><div class="num">3</div><div><div class="en">Copy between files</div><span class="vi">Sao chép được dữ liệu từ tệp văn bản sang trang chiếu.</span></div></div>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 -->
+    <section class="slide" data-part="Khởi động">
+      <div class="slide-z">
+        <div class="kicker">Warm-up · Bình chọn trang chiếu</div>
+        <h2>A OR B?</h2>
+        <p class="sub" style="font-size:25px">Giơ tay: em muốn xem trang nào từ cuối lớp?</p>
+        <div class="bd">
+        <div class="ba"><figure class="bad"><div class="sl" style="background:#ffe066;color:#3f8f6b;width:100%;height:270px"><div class="tt" style="font-size:19px;color:#d9604f">lợi ích của cây xanh</div><p style="font-size:14px">Cây xanh có rất nhiều lợi ích đối với con người và môi trường sống của chúng ta. Cây hấp thụ khí cacbonic và nhả khí ôxy, giúp không khí trong lành, ngoài ra cây còn cho bóng mát, giảm tiếng ồn, giảm bụi và làm đẹp cảnh quan trường học, giúp học sinh thư giãn sau giờ học căng thẳng.</p><div class="im">🎮</div></div><figcaption>A</figcaption></figure><figure class="good"><div class="sl" style="background:#fff;width:100%;height:270px"><div class="tt" style="font-size:32px">LỢI ÍCH CỦA CÂY XANH</div><ul style="font-size:25px"><li>Không khí trong lành</li><li>Bóng mát</li><li>Cảnh quan đẹp</li></ul><div class="im">🌳</div></div><figcaption>B</figcaption></figure></div>
+        <div class="callout  step"><div class="ico">🔍</div><div><div class="en">Hãy chỉ ra ít nhất 4 điểm khác nhau.</div><span class="vi">Màu tương phản · số chữ · cỡ chữ · hình đúng chủ đề</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 -->
+    <section class="slide" data-part="1. Hình ảnh">
+      <div class="slide-z">
+        <div class="kicker">Think · Ảnh nào hợp với “Lợi ích của cây xanh”?</div>
+        <h2>PICK THE PICTURE</h2>
+        <div class="bd">
+        <div class="ix" data-ix="sort"><script type="application/json">{"bins":[["✅ Nên dùng",""],["🚫 Không nên",""]],"items":[["Ảnh sân trường rợp bóng cây",0],["Ảnh nhân vật game đang nổi tiếng",1,"Không liên quan đến chủ đề."],["Ảnh học sinh lớp em đang tưới cây",0],["Ảnh mờ, bị vỡ hạt khi phóng to",1],["Ảnh có dòng chữ quảng cáo che kín",1],["Hình vẽ minh hoạ cây hút CO₂, nhả O₂",0]]}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 -->
+    <section class="slide notes" data-part="Ghi nhớ">
+      <div class="slide-z">
+        <div class="notes-head"><div class="icon">📓</div><div><div class="t-en">CORE NOTES</div><div class="t-vi">Ghi nhớ cốt lõi — Hình ảnh minh hoạ</div></div><div class="pg">1/2</div></div>
+        <ol class="core"><li><span class="rn">1</span><div class="en">Hình ảnh cần <span class="k">phù hợp với nội dung</span>, có <span class="k">tính thẩm mĩ</span>.</div></li><li><span class="rn">2</span><div class="en"><span class="k">Kích thước, vị trí</span> của ảnh phải hợp lí, không che chữ. Khi dùng ảnh của người khác cần <span class="k">ghi nguồn</span>.</div></li></ol>
+      </div>
+    </section>
+
+    <!-- 06 -->
+    <section class="slide" data-part="2. Định dạng">
+      <div class="slide-z">
+        <div class="kicker">Lab · Phòng thiết kế trang chiếu</div>
+        <h2>SAVE THIS SLIDE!</h2>
+        <div class="bd">
+        <div class="ix" data-ix="panel"><script type="application/json">{"kind":"slide","ctl":["bg","fg","size","text","img"],"init":{"bg":"#ffe066","fg":"#3f8f6b","size":"12","text":"long","img":"off"},"title":"LỢI ÍCH CỦA CÂY XANH","long":"Cây xanh có rất nhiều lợi ích đối với con người và môi trường. Cây hấp thụ khí cacbonic, nhả khí ôxy, cho bóng mát, giảm tiếng ồn, giảm bụi và làm đẹp cảnh quan trường học.","short":[["Không khí trong lành"],["Bóng mát"],["Cảnh quan đẹp"]],"goals":[["contrast","","Màu chữ và màu nền tương phản tốt"],["size",["20","28"],"Chữ đủ lớn"],["text","short","Nội dung cô đọng"],["img","ok","Hình đúng chủ đề"]],"why":"Máy đo độ tương phản giống cách nhà thiết kế web dùng thật."}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 -->
+    <section class="slide" data-part="2. Định dạng">
+      <div class="slide-z">
+        <div class="kicker">Match · Yếu tố và cách làm hợp lí</div>
+        <h2>GOOD DESIGN RULES</h2>
+        <div class="bd">
+        <div class="ix" data-ix="match"><script type="application/json">{"pairs":[["Phông chữ","Dùng ít phông, dễ đọc, thống nhất"],["Cỡ chữ","Tiêu đề lớn hơn nội dung"],["Màu chữ","Tương phản với màu nền"],["Nội dung","Cô đọng, mỗi trang một ý chính"]]}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 08 -->
+    <section class="slide" data-part="2. Định dạng">
+      <div class="slide-z">
+        <div class="kicker">Tools · Làm việc với ảnh</div>
+        <h2>PICTURE TOOLS</h2>
+        <div class="bd">
+        <div class="ix" data-ix="match"><script type="application/json">{"pairs":[["Chèn ảnh","Insert → Pictures"],["Đổi kích thước mà không méo","Kéo nút ở góc của ảnh"],["Ảnh che mất chữ","Send Backward (đưa xuống dưới)"],["Ảnh bị hình khác che","Bring Forward (đưa lên trên)"],["Thêm khung cho ảnh","Picture Border"]]}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 09 -->
+    <section class="slide" data-part="2. Định dạng">
+      <div class="slide-z">
+        <div class="kicker">Copy · Lấy nội dung từ tệp Word</div>
+        <h2>FROM WORD TO SLIDES</h2>
+        <div class="bd">
+        <div class="ix" data-ix="order"><script type="application/json">{"items":["Mở tệp Truonghocxanh.docx, chọn phần văn bản","Nhấn Ctrl + C","Chuyển sang trang chiếu, đặt con trỏ vào khung nội dung","Nhấn Ctrl + V","Rút gọn thành từ khoá, định dạng lại"],"why":"Bước cuối hay bị quên nhất: chép nguyên đoạn văn làm trang chiếu quá tải!"}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10 -->
+    <section class="slide notes" data-part="Ghi nhớ">
+      <div class="slide-z">
+        <div class="notes-head"><div class="icon">📓</div><div><div class="t-en">CORE NOTES</div><div class="t-vi">Ghi nhớ cốt lõi — Định dạng trang chiếu</div></div><div class="pg">2/2</div></div>
+        <ol class="core"><li><span class="rn">1</span><div class="en">Định dạng cần <span class="k">thống nhất</span>: ít phông chữ, ít màu, chữ <span class="k">tương phản</span> với nền.</div></li><li><span class="rn">2</span><div class="en">Nội dung <span class="k">cô đọng</span>; mỗi trang chỉ nên trình bày <span class="k">một ý chính</span>.</div></li><li><span class="rn">3</span><div class="en">Có thể <span class="k">sao chép</span> dữ liệu từ tệp văn bản, bảng tính sang trang chiếu.</div></li></ol>
+      </div>
+    </section>
+
+    <!-- 11 -->
+    <section class="slide" data-part="3. Thực hành">
+      <div class="slide-z">
+        <div class="kicker">On the computer · Làm đẹp dự án</div>
+        <h2>DESIGN TIME</h2>
+        <div class="bd">
+        <div style="display:grid;grid-template-columns:1fr 290px;gap:24px;align-items:center"><ol class="todo"><li><div><div class="en">Mở Truonghocxanh.pptx, chọn Design → Themes</div><span class="vi">Một chủ đề cho cả bài</span></div></li><li><div><div class="en">Chép nội dung từ Truonghocxanh.docx, rút gọn</div></div></li><li><div><div class="en">Chèn 2–3 ảnh đúng chủ đề, ghi nguồn</div></div></li><li><div><div class="en">Chỉnh thứ tự lớp, khung ảnh, căn chỉnh</div><span class="vi">Format → Arrange</span></div></li><li><div><div class="en">Lùi 5 bước nhìn màn hình: đọc được không?</div></div></li></ol><div class="timer step" data-min="20"><div class="t" style="font-size:86px">20:00</div><div class="l">Bấm để dừng</div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 12 -->
+    <section class="slide" data-part="3. Thực hành">
+      <div class="slide-z">
+        <div class="kicker">Peer review · Nhận xét bạn</div>
+        <h2>STAR AND WISH</h2>
+        <div class="bd">
+        <div class="cards g2">
+          <div class="card amber"><div class="ico">⭐</div><div><div class="en">Một ngôi sao</div><span class="vi">Điều em thích nhất ở trang của bạn</span></div></div>
+          <div class="card violet"><div class="ico">🌠</div><div><div class="en">Một điều ước</div><span class="vi">“Ước gì trang này có…” (một gợi ý cụ thể)</span></div></div>
+        </div>
+        <div class="callout green step"><div class="ico">🤝</div><div><div class="en">Đổi chỗ với nhóm bên cạnh trong 3 phút.</div><span class="vi">Ghi nhận xét ra giấy dán, kí tên người góp ý.</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 13 -->
+    <section class="slide" data-part="Đấu trường">
+      <div class="slide-z">
+        <div class="kicker">Game · Đấu trường hai đội</div>
+        <h2>OPEN THE DOORS!</h2>
+        <p class="sub" style="font-size:25px">Hai đội lần lượt mở ô. Đúng ngay: 10 điểm · đúng sau khi thử lại: 5 điểm.</p>
+        <div class="bd">
+        <div class="ix" data-ix="arena"><script type="application/json">{"qs":[{"q":"Chữ vàng trên nền trắng thì…","ok":"Khó đọc vì tương phản thấp","no":["Rất dễ đọc","Tiết kiệm mực","Bắt buộc dùng"],"why":""},{"q":"Kéo nút nào để ảnh không bị méo?","ok":"Nút ở góc","no":["Nút ở cạnh trên","Nút ở cạnh trái","Nút xoay"],"why":""},{"q":"Mỗi trang chiếu nên có…","ok":"Một ý chính","no":["Mười ý chính","Không có tiêu đề","Ba đoạn văn"],"why":""},{"q":"Themes nằm ở thẻ nào?","ok":"Design","no":["Insert","Review","Transitions"],"why":""},{"q":"Ảnh che mất chữ, em chọn…","ok":"Send Backward","no":["Bring Forward","Delete slide","Rotate"],"why":""},{"q":"Nên dùng bao nhiêu phông chữ trong một bài?","ok":"1 đến 2","no":["5 đến 6","Mỗi trang một phông","Càng nhiều càng tốt"],"why":""},{"q":"Dùng ảnh trên Internet cần…","ok":"Kiểm tra quyền sử dụng và ghi nguồn","no":["Xoá tên tác giả","Nói là em chụp","Không cần gì"],"why":""},{"q":"Tiêu đề so với nội dung nên…","ok":"Có cỡ chữ lớn hơn","no":["Có cỡ chữ nhỏ hơn","Trùng màu nền","Viết thật dài"],"why":""}]}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 14 -->
+    <section class="slide" data-part="Tổng kết">
+      <div class="slide-z">
+        <div class="kicker">Wrap-up · Hôm nay em đã học</div>
+        <h2>TODAY I LEARNED…</h2>
+        <div class="bd">
+        <div class="cards g2">
+          <div class="card blue"><div class="num">1</div><div><div class="en">Pictures</div><span class="vi">Đúng chủ đề, rõ, có nguồn</span></div></div>
+          <div class="card blue"><div class="num">2</div><div><div class="en">Contrast</div><span class="vi">Chữ nổi trên nền</span></div></div>
+          <div class="card blue"><div class="num">3</div><div><div class="en">Consistency</div><span class="vi">Ít phông, ít màu, thống nhất</span></div></div>
+          <div class="card blue"><div class="num">4</div><div><div class="en">One idea per slide</div><span class="vi">Cô đọng</span></div></div>
+        </div>
+        <div class="frame step" style="margin-top:14px"><div class="en" style="font-size:26px">🗣 Kể lại cho bạn bên cạnh trong 30 giây: điều quan trọng nhất hôm nay là gì?</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 15 -->
+    <section class="slide" data-part="Về nhà">
+      <div class="slide-z">
+        <div class="kicker">Homework · Vận dụng</div>
+        <h2>YOUR TURN</h2>
+        <div class="bd">
+        <div class="cards g2">
+          <div class="card blue"><div class="num">1</div><div><div class="en">Thiết kế lại một trang chiếu “xấu”</div><span class="vi">Tìm hoặc tự tạo một trang nhiều lỗi, sửa lại và viết 3 điều em đã thay đổi.</span></div></div>
+          <div class="card amber"><div class="num">2</div><div><div class="en">Chuẩn bị nội dung cho Bài 13</div><span class="vi">Hoàn thành đủ các trang của Truonghocxanh.pptx.</span></div></div>
+        </div>
+        <div class="next-up"><div class="en">Next: Lesson 13 — Bring It to Life ✨</div><span class="vi">Bài 13: Thực hành tổng hợp: Hoàn thiện bài trình chiếu.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HUD -->
+    <div id="hud">
+      <span id="part-label">Bài 12</span>
+      <div id="ticks"></div>
+      <span id="more-hint" hidden>▼ more</span>
+      <span id="reveal-hint" hidden></span>
+      <span id="counter">01 / 15</span>
+    </div>
+    <div id="help">← → chuyển slide · F toàn màn hình<br>+ − 0 zoom · M âm thanh</div>
+
+  </div>
+</div>
+
+<div id="zoombar">
+  <button id="fsBtn" title="Toàn màn hình (F)">⛶</button>
+  <span class="zsep"></span>
+  <button id="zMinus" title="Thu nhỏ (−)">A−</button>
+  <input type="range" id="zRange" min="80" max="170" step="10" value="100" aria-label="Zoom">
+  <button id="zPlus" title="Phóng to (+)">A+</button>
+  <span id="zVal">100%</span>
+  <button id="zReset" title="Về 100% (phím 0)">100%</button>
+  <button id="zPin" title="Ghim thanh zoom (Z)">📌</button>
+</div>
+<div id="ztoast"></div>
+
+<script src="../../assets/lesson/interact.js"></script>
+<script src="../../assets/lesson/sims.js"></script>
+<script src="../../assets/lesson/slides.js"></script>
+<script src="../../assets/js/promo-banner.js" defer></script>
+</body>
+</html>

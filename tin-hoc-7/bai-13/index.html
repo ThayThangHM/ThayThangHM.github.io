@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bring It to Life · Tin học 7 — Bài 13</title>
+<meta name="description" content="Bài giảng tương tác Tin học 7, Bài 13: Thực hành tổng hợp: Hoàn thiện bài trình chiếu (Kết nối tri thức với cuộc sống).">
+<link rel="stylesheet" href="../../assets/lesson/styles.css">
+<link rel="stylesheet" href="../../assets/lesson/interact.css">
+</head>
+<body>
+<!--
+  TIN HỌC 7 · BÀI 13 — THỰC HÀNH TỔNG HỢP: HOÀN THIỆN BÀI TRÌNH CHIẾU
+  PPCT (KHDH 2026–2027): 1 tiết (1 TH) · tiết 26 · tuần 26
+  Nguồn: KHBD Tin học 7 trong KHDH-2026 (SGK Kết nối tri thức với cuộc sống).
+  Trang này là BẢN GỐC, sửa trực tiếp tại đây. Giao diện và bộ tương tác dùng chung: assets/lesson/.
+  Mỗi hoạt động là một khối JSON trong <div class="ix">: sửa câu hỏi, đáp án ngay trong khối đó.
+  Phím: → PageDown Space = tiếp · ← PageUp = lùi · F toàn màn hình · + − 0 zoom · Z ghim zoom · M tắt/bật tiếng.
+-->
+
+<div id="viewport">
+  <div id="stage">
+
+    <!-- 01 -->
+    <section class="slide" data-part="Bài 13">
+      <div class="slide-z split wide-left">
+        <div>
+          <div class="kicker">Tin học 7 · Chủ đề 4 · Ứng dụng tin học</div>
+          <h1 style="font-size:80px">BRING IT TO LIFE</h1>
+          <p class="sub" style="font-size:36px;font-style:normal;font-weight:800;color:var(--blue-deep)">Bài 13 — Thực hành tổng hợp: Hoàn thiện bài trình chiếu</p>
+          <p class="lead-vi vi mt">1 tiết thực hành · Hiệu ứng động có chừng mực,<br>trình chiếu tự tin</p>
+        </div>
+        <div class="viz" style="font-size:150px;line-height:1.15;text-align:center">✨</div>
+      </div>
+    </section>
+
+    <!-- 02 -->
+    <section class="slide" data-part="Mục tiêu">
+      <div class="slide-z">
+        <div class="kicker">Goals · Sau bài học, em có thể</div>
+        <h2>WHAT YOU WILL BE ABLE TO DO</h2>
+        <div class="bd">
+        <div class="cards xl g1">
+          <div class="card blue"><div class="num">1</div><div><div class="en">Add animations</div><span class="vi">Tạo được hiệu ứng cho đối tượng và chuyển trang chiếu.</span></div></div>
+          <div class="card amber"><div class="num">2</div><div><div class="en">Use them wisely</div><span class="vi">Dùng hiệu ứng có chọn lọc, đúng mục đích.</span></div></div>
+          <div class="card green"><div class="num">3</div><div><div class="en">Finish and present</div><span class="vi">Hoàn thiện, kiểm tra và trình bày bài trình chiếu.</span></div></div>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 -->
+    <section class="slide" data-part="Khởi động">
+      <div class="slide-z">
+        <div class="kicker">Warm-up · Hiệu ứng nào giúp, hiệu ứng nào phá?</div>
+        <h2>TOO MUCH MAGIC?</h2>
+        <p class="sub" style="font-size:25px">Thử lần lượt các hiệu ứng. Cái nào làm em chóng mặt?</p>
+        <div class="bd">
+        <div class="ix" data-ix="panel"><script type="application/json">{"kind":"slide","ctl":["anim","dur"],"init":{"anim":"spin","dur":"4s"},"title":"TRƯỜNG HỌC XANH","short":[["Trồng 623 cây"],["7 lớp cùng tham gia"],["Phân loại rác mỗi ngày"]],"goals":[["anim",["fade","fly"],"Hiệu ứng nhẹ nhàng, dễ đọc"],["dur",["0.5s","1s"],"Thời lượng ngắn gọn"]],"why":"Hiệu ứng nên giúp người xem tập trung, không phải để khoe."}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 -->
+    <section class="slide" data-part="1. Hiệu ứng động">
+      <div class="slide-z">
+        <div class="kicker">Explore · Hai loại hiệu ứng</div>
+        <h2>ANIMATIONS VS TRANSITIONS</h2>
+        <div class="bd">
+        <div class="cards g2">
+          <div class="card blue step"><div class="ico">🎬</div><div><div class="en">Animations</div><span class="vi">Hiệu ứng cho <b>đối tượng</b>: chữ, ảnh xuất hiện lúc nào, theo cách nào</span></div></div>
+          <div class="card amber step"><div class="ico">🔄</div><div><div class="en">Transitions</div><span class="vi">Hiệu ứng <b>chuyển trang</b>: từ trang này sang trang kế tiếp</span></div></div>
+        </div>
+        <div class="ix" data-ix="sort"><script type="application/json">{"bins":[["🎬 Animations",""],["🔄 Transitions",""]],"items":[["Dòng chữ bay vào khi nháy chuột",0],["Trang mới trượt từ phải sang",1],["Ảnh cây hiện dần",0],["Trang cũ mờ đi rồi trang mới hiện",1]]}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 -->
+    <section class="slide" data-part="1. Hiệu ứng động">
+      <div class="slide-z">
+        <div class="kicker">Steps · Thêm hiệu ứng cho đối tượng</div>
+        <h2>FOUR CLICKS</h2>
+        <div class="bd">
+        <div class="ix" data-ix="order"><script type="application/json">{"items":["Chọn đối tượng (chữ hoặc ảnh)","Mở thẻ Animations, chọn hiệu ứng","Chọn thời điểm (Start) và thời lượng (Duration)","Nháy Preview để xem thử"],"why":"Chuyển trang làm tương tự với thẻ Transitions; Apply To All để áp dụng cho mọi trang."}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 -->
+    <section class="slide" data-part="1. Hiệu ứng động">
+      <div class="slide-z">
+        <div class="kicker">Judge · Dùng hiệu ứng đúng cách</div>
+        <h2>YES OR NO?</h2>
+        <div class="bd">
+        <div class="ix" data-ix="tf"><script type="application/json">{"rows":[["Dùng hiệu ứng để từng ý hiện ra theo lời nói",true,"Người xem không đọc trước cả trang."],["Mỗi dòng một hiệu ứng khác nhau cho vui",false,"Gây rối mắt, mất tập trung."],["Xem thử toàn bộ trước khi trình bày",true],["Hiệu ứng thay thế được cho nội dung tốt",false]]}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 -->
+    <section class="slide notes" data-part="Ghi nhớ">
+      <div class="slide-z">
+        <div class="notes-head"><div class="icon">📓</div><div><div class="t-en">CORE NOTES</div><div class="t-vi">Ghi nhớ cốt lõi — Hiệu ứng động</div></div><div class="pg">1/1</div></div>
+        <ol class="core"><li><span class="rn">1</span><div class="en"><span class="k">Hiệu ứng động</span> là cách thức và thời điểm xuất hiện của trang chiếu hoặc các đối tượng trên trang.</div></li><li><span class="rn">2</span><div class="en">Có hai loại: hiệu ứng cho <span class="k">đối tượng</span> (Animations) và hiệu ứng <span class="k">chuyển trang</span> (Transitions).</div></li><li><span class="rn">3</span><div class="en">Dùng hiệu ứng <span class="k">có chọn lọc</span>, phù hợp với nội dung và mục đích.</div></li></ol>
+      </div>
+    </section>
+
+    <!-- 08 -->
+    <section class="slide" data-part="2. Hoàn thiện">
+      <div class="slide-z">
+        <div class="kicker">Checklist · Bác sĩ trang chiếu</div>
+        <h2>CHECK UP</h2>
+        <div class="bd">
+        <div class="ix" data-ix="match"><script type="application/json">{"pairs":[["Chữ quá nhỏ","Tăng cỡ chữ, bớt nội dung"],["Sai chính tả","Đọc to, nhờ bạn soát lại"],["Mỗi trang một kiểu","Chọn một Theme cho cả bài"],["Hiệu ứng rối","Giữ 1–2 kiểu nhẹ nhàng"],["Ảnh không rõ nguồn","Ghi nguồn ở góc hoặc trang cuối"]]}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 09 -->
+    <section class="slide" data-part="2. Hoàn thiện">
+      <div class="slide-z">
+        <div class="kicker">On the computer · Hoàn thiện sản phẩm</div>
+        <h2>FINAL CUT</h2>
+        <div class="bd">
+        <div style="display:grid;grid-template-columns:1fr 290px;gap:24px;align-items:center"><ol class="todo"><li><div><div class="en">Thêm hiệu ứng cho 2–3 đối tượng quan trọng</div><span class="vi">Animations</span></div></li><li><div><div class="en">Chọn một kiểu chuyển trang cho cả bài</div><span class="vi">Transitions → Apply To All</span></div></li><li><div><div class="en">Kiểm tra theo bảng “bác sĩ trang chiếu”</div></div></li><li><div><div class="en">Trình chiếu thử (F5), bấm giờ, lưu tệp</div></div></li></ol><div class="timer step" data-min="15"><div class="t" style="font-size:86px">15:00</div><div class="l">Bấm để dừng</div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10 -->
+    <section class="slide" data-part="2. Hoàn thiện">
+      <div class="slide-z">
+        <div class="kicker">Show time · Trình bày 2 phút mỗi nhóm</div>
+        <h2>PRESENT LIKE A PRO</h2>
+        <div class="bd">
+        <div class="cards g3">
+          <div class="card  step"><div class="ico">👀</div><div><div class="en">Nhìn khán giả</div><span class="vi">Không quay lưng đọc màn hình</span></div></div>
+          <div class="card  step"><div class="ico">🗣️</div><div><div class="en">Nói rõ, chậm</div><span class="vi">Mỗi trang 20–30 giây</span></div></div>
+          <div class="card  step"><div class="ico">👏</div><div><div class="en">Khán giả lịch sự</div><span class="vi">Lắng nghe, vỗ tay, hỏi một câu</span></div></div>
+        </div>
+        <table class="big"><tr><th>Tiêu chí</th><th>Điểm</th></tr><tr><td>Nội dung đúng, cô đọng</td><td>4</td></tr><tr><td>Thiết kế thống nhất, hình phù hợp</td><td>3</td></tr><tr><td>Hiệu ứng có chọn lọc</td><td>1</td></tr><tr><td>Trình bày tự tin, phối hợp tốt</td><td>2</td></tr></table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11 -->
+    <section class="slide" data-part="Đấu trường">
+      <div class="slide-z">
+        <div class="kicker">Game · Đấu trường hai đội</div>
+        <h2>OPEN THE DOORS!</h2>
+        <p class="sub" style="font-size:25px">Hai đội lần lượt mở ô. Đúng ngay: 10 điểm · đúng sau khi thử lại: 5 điểm.</p>
+        <div class="bd">
+        <div class="ix" data-ix="arena"><script type="application/json">{"qs":[{"q":"Hiệu ứng cho đối tượng nằm ở thẻ…","ok":"Animations","no":["Transitions","Design","Review"],"why":""},{"q":"Áp dụng một kiểu chuyển trang cho cả bài: chọn…","ok":"Apply To All","no":["Preview","Undo","New Slide"],"why":""},{"q":"Duration là gì?","ok":"Thời lượng của hiệu ứng","no":["Số trang chiếu","Cỡ chữ","Âm lượng"],"why":""},{"q":"Nút Preview dùng để…","ok":"Xem thử hiệu ứng","no":["Xoá hiệu ứng","In bài","Lưu tệp"],"why":""},{"q":"Quá nhiều hiệu ứng khiến người xem…","ok":"Mất tập trung","no":["Nhớ lâu hơn","Hiểu nhanh hơn","Đọc được chữ nhỏ"],"why":""},{"q":"Phím nào thoát khỏi chế độ trình chiếu?","ok":"Esc","no":["F5","Enter","Shift"],"why":""},{"q":"Khi trình bày, em nên…","ok":"Nhìn khán giả và diễn giải từ khoá","no":["Đọc nguyên văn màn hình","Nói thật nhanh","Đứng che màn hình"],"why":""},{"q":"Trước buổi báo cáo nên…","ok":"Chạy thử trên máy sẽ dùng","no":["Đổi phông vào phút chót","Xoá bản lưu","Không cần chuẩn bị"],"why":""}]}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 12 -->
+    <section class="slide" data-part="Tổng kết">
+      <div class="slide-z">
+        <div class="kicker">Wrap-up · Hôm nay em đã học</div>
+        <h2>TODAY I LEARNED…</h2>
+        <div class="bd">
+        <div class="cards g2">
+          <div class="card blue"><div class="num">1</div><div><div class="en">Animations</div><span class="vi">Chữ, ảnh xuất hiện</span></div></div>
+          <div class="card blue"><div class="num">2</div><div><div class="en">Transitions</div><span class="vi">Chuyển giữa các trang</span></div></div>
+          <div class="card blue"><div class="num">3</div><div><div class="en">Less is more</div><span class="vi">Ít mà đúng chỗ</span></div></div>
+          <div class="card blue"><div class="num">4</div><div><div class="en">Practise</div><span class="vi">Tập trước, nhìn khán giả</span></div></div>
+        </div>
+        <div class="frame step" style="margin-top:14px"><div class="en" style="font-size:26px">🗣 Kể lại cho bạn bên cạnh trong 30 giây: điều quan trọng nhất hôm nay là gì?</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 13 -->
+    <section class="slide" data-part="Về nhà">
+      <div class="slide-z">
+        <div class="kicker">Homework · Vận dụng</div>
+        <h2>YOUR TURN</h2>
+        <div class="bd">
+        <div class="cards g2">
+          <div class="card blue"><div class="num">1</div><div><div class="en">Bài trình chiếu “Một chuyến đi đáng nhớ”</div><span class="vi">5 trang, có hiệu ứng chọn lọc, ảnh em tự chụp.</span></div></div>
+          <div class="card amber"><div class="num">2</div><div><div class="en">Khán giả gia đình</div><span class="vi">Trình bày ở nhà, xin mỗi người một ngôi sao và một điều ước.</span></div></div>
+        </div>
+        <div class="next-up"><div class="en">Next: Lesson 14 — Linear Search 🔦</div><span class="vi">Bài 14: Thuật toán tìm kiếm tuần tự.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HUD -->
+    <div id="hud">
+      <span id="part-label">Bài 13</span>
+      <div id="ticks"></div>
+      <span id="more-hint" hidden>▼ more</span>
+      <span id="reveal-hint" hidden></span>
+      <span id="counter">01 / 13</span>
+    </div>
+    <div id="help">← → chuyển slide · F toàn màn hình<br>+ − 0 zoom · M âm thanh</div>
+
+  </div>
+</div>
+
+<div id="zoombar">
+  <button id="fsBtn" title="Toàn màn hình (F)">⛶</button>
+  <span class="zsep"></span>
+  <button id="zMinus" title="Thu nhỏ (−)">A−</button>
+  <input type="range" id="zRange" min="80" max="170" step="10" value="100" aria-label="Zoom">
+  <button id="zPlus" title="Phóng to (+)">A+</button>
+  <span id="zVal">100%</span>
+  <button id="zReset" title="Về 100% (phím 0)">100%</button>
+  <button id="zPin" title="Ghim thanh zoom (Z)">📌</button>
+</div>
+<div id="ztoast"></div>
+
+<script src="../../assets/lesson/interact.js"></script>
+<script src="../../assets/lesson/sims.js"></script>
+<script src="../../assets/lesson/slides.js"></script>
+<script src="../../assets/js/promo-banner.js" defer></script>
+</body>
+</html>

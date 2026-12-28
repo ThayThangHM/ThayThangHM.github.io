@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guess the Number · Tin học 8 — Bài 14</title>
+<meta name="description" content="Bài giảng tương tác Tin học 8, Bài 14: Cấu trúc điều khiển (Kết nối tri thức với cuộc sống).">
+<link rel="stylesheet" href="../../assets/lesson/styles.css">
+<link rel="stylesheet" href="../../assets/lesson/interact.css">
+</head>
+<body>
+<!--
+  TIN HỌC 8 · BÀI 14 — CẤU TRÚC ĐIỀU KHIỂN
+  PPCT (KHDH 2026–2027): 2 tiết (1 LT, 1 TH) · tiết 29, 30 · tuần 29, 30
+  Nguồn: KHBD Tin học 8 trong KHDH-2026 (SGK Kết nối tri thức với cuộc sống).
+  Trang này là BẢN GỐC, sửa trực tiếp tại đây. Giao diện và bộ tương tác dùng chung: assets/lesson/.
+  Mỗi hoạt động là một khối JSON trong <div class="ix">: sửa câu hỏi, đáp án ngay trong khối đó.
+  Phím: → PageDown Space = tiếp · ← PageUp = lùi · F toàn màn hình · + − 0 zoom · Z ghim zoom · M tắt/bật tiếng.
+-->
+
+<div id="viewport">
+  <div id="stage">
+
+    <!-- 01 -->
+    <section class="slide" data-part="Bài 14">
+      <div class="slide-z split wide-left">
+        <div>
+          <div class="kicker">Tin học 8 · Chủ đề 5 · Giải quyết vấn đề với sự trợ giúp của máy tính</div>
+          <h1 style="font-size:80px">GUESS THE NUMBER</h1>
+          <p class="sub" style="font-size:36px;font-style:normal;font-weight:800;color:var(--blue-deep)">Bài 14 — Cấu trúc điều khiển</p>
+          <p class="lead-vi vi mt">2 tiết · Tuần tự, rẽ nhánh, lặp<br>trong trò chơi Đoán số</p>
+        </div>
+        <div class="viz" style="font-size:150px;line-height:1.15;text-align:center">🎲</div>
+      </div>
+    </section>
+
+    <!-- 02 -->
+    <section class="slide" data-part="Mục tiêu">
+      <div class="slide-z">
+        <div class="kicker">Goals · Sau bài học, em có thể</div>
+        <h2>WHAT YOU WILL BE ABLE TO DO</h2>
+        <div class="bd">
+        <div class="cards xl g1">
+          <div class="card blue"><div class="num">1</div><div><div class="en">Use sequence, selection, iteration</div><span class="vi">Thể hiện được ba cấu trúc điều khiển trong chương trình.</span></div></div>
+          <div class="card amber"><div class="num">2</div><div><div class="en">Choose the right loop</div><span class="vi">Phân biệt ba dạng lặp trong Scratch.</span></div></div>
+          <div class="card green"><div class="num">3</div><div><div class="en">Build a game</div><span class="vi">Tạo được trò chơi Đoán số.</span></div></div>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 -->
+    <section class="slide" data-part="Khởi động">
+      <div class="slide-z">
+        <div class="kicker">Warm-up · Chơi trước, học sau</div>
+        <h2>GUESS THE NUMBER!</h2>
+        <div class="bd">
+        <div class="ix" data-ix="guess"><script type="application/json">{"max":100}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 -->
+    <section class="slide" data-part="Khởi động">
+      <div class="slide-z">
+        <div class="kicker">Think · Bên trong trò chơi có gì?</div>
+        <h2>LOOK UNDER THE HOOD</h2>
+        <div class="bd">
+        <div class="ix" data-ix="match"><script type="application/json">{"pairs":[["Máy chọn một số từ 1 đến 100","Biến “số bí mật”"],["Em gõ số mình đoán","Biến “trả lời”"],["Máy nói quá thấp, quá cao","Cấu trúc rẽ nhánh"],["Đoán đi đoán lại đến khi đúng","Cấu trúc lặp"],["Chọn số, rồi hỏi, rồi so sánh","Cấu trúc tuần tự"]]}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 -->
+    <section class="slide" data-part="1. Tuần tự và rẽ nhánh">
+      <div class="slide-z">
+        <div class="kicker">Sequence · Từ trên xuống dưới</div>
+        <h2>TOP TO BOTTOM</h2>
+        <div class="bd">
+        <div class="ix" data-ix="order"><script type="application/json">{"items":["khi nhấn vào 🏁","đặt số bí mật là (lấy ngẫu nhiên từ 1 đến 100)","hỏi “Em đoán số mấy?” và đợi","kiểm tra câu trả lời, đưa ra gợi ý"],"why":"Cấu trúc tuần tự: lắp các khối lệnh theo đúng trình tự, thực hiện từ trên xuống dưới."}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 -->
+    <section class="slide" data-part="1. Tuần tự và rẽ nhánh">
+      <div class="slide-z">
+        <div class="kicker">Selection · Ba trường hợp, hai lần rẽ nhánh</div>
+        <h2>IF … ELSE …</h2>
+        <div class="bd">
+        <div class="fig-side" style="grid-template-columns:1fr 1fr"><div><div class="prog"><div class="pl sc ct">nếu trả lời = số bí mật thì</div><div class="pl sc lo i1">nói “Hoan hô!”</div><div class="pl sc ct">còn không thì</div><div class="pl sc ct i1">nếu trả lời &lt; số bí mật thì</div><div class="pl sc lo i2">nói “Quá thấp”</div><div class="pl sc ct i1">còn không thì</div><div class="pl sc lo i2">nói “Quá cao”</div></div></div><div>        <div class="ix" data-ix="tf"><script type="application/json">{"rows":[["Số bí mật 40, đoán 25: máy nói “Quá thấp”",true],["Số bí mật 40, đoán 60: máy nói “Hoan hô!”",false,"60 > 40 nên “Quá cao”."],["Nếu không có “còn không thì” là rẽ nhánh dạng khuyết",true]]}</script></div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 -->
+    <section class="slide notes" data-part="Ghi nhớ">
+      <div class="slide-z">
+        <div class="notes-head"><div class="icon">📓</div><div><div class="t-en">CORE NOTES</div><div class="t-vi">Ghi nhớ cốt lõi — Tuần tự và rẽ nhánh</div></div><div class="pg">1/2</div></div>
+        <ol class="core"><li><span class="rn">1</span><div class="en"><span class="k">Tuần tự</span>: lắp ghép các khối lệnh theo đúng trình tự, thực hiện <span class="k">từ trên xuống dưới</span>.</div></li><li><span class="rn">2</span><div class="en"><span class="k">Rẽ nhánh</span>: dạng khuyết <span class="k">nếu … thì …</span>; dạng đầy đủ <span class="k">nếu … thì … còn không thì …</span>.</div></li></ol>
+      </div>
+    </section>
+
+    <!-- 08 -->
+    <section class="slide" data-part="2. Cấu trúc lặp">
+      <div class="slide-z">
+        <div class="kicker">Iteration · Ba dạng lặp</div>
+        <h2>THREE KINDS OF LOOPS</h2>
+        <div class="bd">
+        <div class="ix" data-ix="flip"><script type="application/json">{"cards":[["🔢","lặp lại 10","Biết trước \u003cb>số lần\u003c/b>.\u003cbr>VD: vẽ hình vuông lặp 4 lần"],["♾️","liên tục","Lặp \u003cb>vô hạn\u003c/b> đến khi dừng chương trình.\u003cbr>VD: mèo đi qua đi lại"],["🎯","lặp lại cho đến khi …","Lặp đến khi \u003cb>điều kiện đúng\u003c/b>.\u003cbr>VD: đoán đến khi trúng"]]}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 09 -->
+    <section class="slide" data-part="2. Cấu trúc lặp">
+      <div class="slide-z">
+        <div class="kicker">Decide · Chọn vòng lặp</div>
+        <h2>WHICH LOOP?</h2>
+        <div class="bd">
+        <div class="ix" data-ix="sort"><script type="application/json">{"bins":[["lặp lại … lần",""],["liên tục",""],["lặp lại cho đến khi",""]],"items":[["Vẽ lục giác đều",0],["Đoán số đến khi trúng",2],["Cá bơi lượn mãi trong bể",1],["Hát điệp khúc 2 lần",0],["Đi đến khi chạm cạnh sân khấu",2],["Đồng hồ luôn hiện giờ hiện tại",1]]}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10 -->
+    <section class="slide notes" data-part="Ghi nhớ">
+      <div class="slide-z">
+        <div class="notes-head"><div class="icon">📓</div><div><div class="t-en">CORE NOTES</div><div class="t-vi">Ghi nhớ cốt lõi — Cấu trúc lặp</div></div><div class="pg">2/2</div></div>
+        <ol class="core"><li><span class="rn">1</span><div class="en">Có ba dạng lặp: <span class="k">số lần định trước</span>, <span class="k">vô hạn (liên tục)</span>, <span class="k">có điều kiện kết thúc</span>.</div></li><li><span class="rn">2</span><div class="en">Trong trò chơi Đoán số: hoạt động lặp là <span class="k">đoán số</span>, điều kiện kết thúc là <span class="k">trả lời = số bí mật</span>.</div></li></ol>
+      </div>
+    </section>
+
+    <!-- 11 -->
+    <section class="slide" data-part="3. Thực hành">
+      <div class="slide-z">
+        <div class="kicker">On the computer · DoanSo.sb3</div>
+        <h2>BUILD THE GAME</h2>
+        <div class="bd">
+        <div style="display:grid;grid-template-columns:1fr 290px;gap:24px;align-items:center"><ol class="todo"><li><div><div class="en">Tạo biến số bí mật, bỏ dấu tích để ẩn đi</div><span class="vi">Nếu không người chơi nhìn thấy đáp án!</span></div></li><li><div><div class="en">Hỏi lần đầu, rồi “lặp lại cho đến khi trả lời = số bí mật”</div></div></li><li><div><div class="en">Trong vòng lặp: gợi ý thấp hoặc cao, hỏi lại</div></div></li><li><div><div class="en">Sau vòng lặp: nói “Hoan hô!”</div></div></li><li><div><div class="en">Mời bạn chơi thử, đếm số lần đoán</div></div></li></ol><div class="timer step" data-min="22"><div class="t" style="font-size:86px">22:00</div><div class="l">Bấm để dừng</div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 12 -->
+    <section class="slide" data-part="3. Thực hành">
+      <div class="slide-z">
+        <div class="kicker">Apply · Ước chung lớn nhất</div>
+        <h2>ALL THREE TOGETHER</h2>
+        <p class="sub" style="font-size:25px">Chừng nào a khác b: lấy số lớn trừ số bé.</p>
+        <div class="bd">
+        <div class="ix" data-ix="flow"><script type="application/json">{"prog":"gcd"}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 13 -->
+    <section class="slide" data-part="Đấu trường">
+      <div class="slide-z">
+        <div class="kicker">Game · Đấu trường hai đội</div>
+        <h2>OPEN THE DOORS!</h2>
+        <p class="sub" style="font-size:25px">Hai đội lần lượt mở ô. Đúng ngay: 10 điểm · đúng sau khi thử lại: 5 điểm.</p>
+        <div class="bd">
+        <div class="ix" data-ix="arena"><script type="application/json">{"qs":[{"q":"Cấu trúc rẽ nhánh có mấy dạng?","ok":"2","no":["1","3","4"],"why":"Dạng khuyết và dạng đầy đủ."},{"q":"Số bí mật 70, đoán 50 thì máy nói…","ok":"Quá thấp","no":["Quá cao","Hoan hô","Không nói gì"],"why":""},{"q":"Khối “liên tục” là dạng lặp…","ok":"Vô hạn","no":["10 lần","Có điều kiện","Không lặp"],"why":""},{"q":"Trò chơi kết thúc khi…","ok":"trả lời = số bí mật","no":["Đoán đủ 3 lần","trả lời &gt; số bí mật","Hết pin"],"why":""},{"q":"ƯCLN của 18 và 12 là…","ok":"6","no":["2","3","36"],"why":""},{"q":"Vẽ tam giác đều nên dùng…","ok":"lặp lại 3 lần","no":["liên tục","lặp cho đến khi","nếu … thì"],"why":""},{"q":"Đoán số 1–100 theo cách chia đôi cần nhiều nhất…","ok":"7 lần","no":["50 lần","100 lần","3 lần"],"why":"Mỗi lần loại đi khoảng một nửa."},{"q":"“Nếu chạm cạnh thì bật lại” là…","ok":"Rẽ nhánh dạng khuyết","no":["Rẽ nhánh dạng đủ","Lặp vô hạn","Tuần tự"],"why":""}]}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 14 -->
+    <section class="slide" data-part="Tổng kết">
+      <div class="slide-z">
+        <div class="kicker">Wrap-up · Hôm nay em đã học</div>
+        <h2>TODAY I LEARNED…</h2>
+        <div class="bd">
+        <div class="cards g2">
+          <div class="card blue"><div class="num">1</div><div><div class="en">Sequence</div><span class="vi">Từ trên xuống dưới</span></div></div>
+          <div class="card blue"><div class="num">2</div><div><div class="en">Selection</div><span class="vi">Nếu … thì … còn không thì …</span></div></div>
+          <div class="card blue"><div class="num">3</div><div><div class="en">Iteration</div><span class="vi">Số lần · vô hạn · điều kiện</span></div></div>
+          <div class="card blue"><div class="num">4</div><div><div class="en">Three structures</div><span class="vi">Đủ để làm một trò chơi thật</span></div></div>
+        </div>
+        <div class="frame step" style="margin-top:14px"><div class="en" style="font-size:26px">🗣 Kể lại cho bạn bên cạnh trong 30 giây: điều quan trọng nhất hôm nay là gì?</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 15 -->
+    <section class="slide" data-part="Về nhà">
+      <div class="slide-z">
+        <div class="kicker">Homework · Vận dụng</div>
+        <h2>YOUR TURN</h2>
+        <div class="bd">
+        <div class="cards g2">
+          <div class="card blue"><div class="num">1</div><div><div class="en">Chương trình tìm ƯCLN</div><span class="vi">Viết bằng Scratch, thử với (18, 12), (7, 5), (100, 75).</span></div></div>
+          <div class="card amber"><div class="num">2</div><div><div class="en">Nâng cấp trò chơi</div><span class="vi">Thêm biến đếm số lần đoán và lời khen khác nhau theo số lần.</span></div></div>
+        </div>
+        <div class="next-up"><div class="en">Next: Lesson 15 — Debugging 🐛</div><span class="vi">Bài 15: Gỡ lỗi.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HUD -->
+    <div id="hud">
+      <span id="part-label">Bài 14</span>
+      <div id="ticks"></div>
+      <span id="more-hint" hidden>▼ more</span>
+      <span id="reveal-hint" hidden></span>
+      <span id="counter">01 / 15</span>
+    </div>
+    <div id="help">← → chuyển slide · F toàn màn hình<br>+ − 0 zoom · M âm thanh</div>
+
+  </div>
+</div>
+
+<div id="zoombar">
+  <button id="fsBtn" title="Toàn màn hình (F)">⛶</button>
+  <span class="zsep"></span>
+  <button id="zMinus" title="Thu nhỏ (−)">A−</button>
+  <input type="range" id="zRange" min="80" max="170" step="10" value="100" aria-label="Zoom">
+  <button id="zPlus" title="Phóng to (+)">A+</button>
+  <span id="zVal">100%</span>
+  <button id="zReset" title="Về 100% (phím 0)">100%</button>
+  <button id="zPin" title="Ghim thanh zoom (Z)">📌</button>
+</div>
+<div id="ztoast"></div>
+
+<script src="../../assets/lesson/interact.js"></script>
+<script src="../../assets/lesson/sims.js"></script>
+<script src="../../assets/lesson/slides.js"></script>
+<script src="../../assets/js/promo-banner.js" defer></script>
+</body>
+</html>

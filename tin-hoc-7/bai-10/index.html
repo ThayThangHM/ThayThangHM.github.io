@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Finish the Workbook · Tin học 7 — Bài 10</title>
+<meta name="description" content="Bài giảng tương tác Tin học 7, Bài 10: Hoàn thiện bảng tính (Kết nối tri thức với cuộc sống).">
+<link rel="stylesheet" href="../../assets/lesson/styles.css">
+<link rel="stylesheet" href="../../assets/lesson/interact.css">
+</head>
+<body>
+<!--
+  TIN HỌC 7 · BÀI 10 — HOÀN THIỆN BẢNG TÍNH
+  PPCT (KHDH 2026–2027): 1 tiết (1 TH) · tiết 19 · tuần 19
+  Nguồn: KHBD Tin học 7 trong KHDH-2026 (SGK Kết nối tri thức với cuộc sống).
+  Trang này là BẢN GỐC, sửa trực tiếp tại đây. Giao diện và bộ tương tác dùng chung: assets/lesson/.
+  Mỗi hoạt động là một khối JSON trong <div class="ix">: sửa câu hỏi, đáp án ngay trong khối đó.
+  Phím: → PageDown Space = tiếp · ← PageUp = lùi · F toàn màn hình · + − 0 zoom · Z ghim zoom · M tắt/bật tiếng.
+-->
+
+<div id="viewport">
+  <div id="stage">
+
+    <!-- 01 -->
+    <section class="slide" data-part="Bài 10">
+      <div class="slide-z split wide-left">
+        <div>
+          <div class="kicker">Tin học 7 · Chủ đề 4 · Ứng dụng tin học</div>
+          <h1 style="font-size:80px">FINISH THE WORKBOOK</h1>
+          <p class="sub" style="font-size:36px;font-style:normal;font-weight:800;color:var(--blue-deep)">Bài 10 — Hoàn thiện bảng tính</p>
+          <p class="lead-vi vi mt">1 tiết thực hành · Quản lí trang tính, kẻ đường viền<br>và in dữ liệu</p>
+        </div>
+        <div class="viz" style="font-size:150px;line-height:1.15;text-align:center">🖨️</div>
+      </div>
+    </section>
+
+    <!-- 02 -->
+    <section class="slide" data-part="Mục tiêu">
+      <div class="slide-z">
+        <div class="kicker">Goals · Sau bài học, em có thể</div>
+        <h2>WHAT YOU WILL BE ABLE TO DO</h2>
+        <div class="bd">
+        <div class="cards xl g1">
+          <div class="card blue"><div class="num">1</div><div><div class="en">Manage worksheets</div><span class="vi">Tạo, chèn, đổi tên, di chuyển, sao chép, xoá trang tính.</span></div></div>
+          <div class="card amber"><div class="num">2</div><div><div class="en">Draw borders</div><span class="vi">Kẻ được đường viền ô và khung bao quanh vùng dữ liệu.</span></div></div>
+          <div class="card green"><div class="num">3</div><div><div class="en">Print it right</div><span class="vi">In đúng vùng dữ liệu cần in.</span></div></div>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 -->
+    <section class="slide" data-part="Khởi động">
+      <div class="slide-z">
+        <div class="kicker">Warm-up · Bí ẩn ở phòng in</div>
+        <h2>WHERE DID THE LINES GO?</h2>
+        <div class="bd">
+        <div class="chat"><div class="say "><div class="who">An</div><div class="bub">Trên màn hình bảng có đường kẻ ngay ngắn, sao in ra giấy lại mất hết?</div></div><div class="say b step"><div class="who">Minh</div><div class="bub">Hay máy in hỏng?</div></div><div class="say c step"><div class="who">Khoa</div><div class="bub">Không đâu! Tớ đoán đường mờ trên màn hình không phải đường kẻ thật.</div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 -->
+    <section class="slide" data-part="Khởi động">
+      <div class="slide-z">
+        <div class="kicker">Think · Ai đoán đúng?</div>
+        <h2>LET’S FIND OUT</h2>
+        <div class="bd">
+        <div class="ix" data-ix="quiz"><script type="application/json">{"q":"Vì sao đường kẻ biến mất khi in?","ok":"Khoa đúng: đó là đường lưới, mặc định không được in ra","no":["Minh đúng: máy in hỏng","Vì An gõ sai dữ liệu","Vì giấy in quá mỏng"],"why":"Muốn có đường kẻ trên giấy, ta phải kẻ viền cho ô."}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 -->
+    <section class="slide" data-part="1. Trang tính">
+      <div class="slide-z">
+        <div class="kicker">Match · Thao tác với trang tính</div>
+        <h2>HOW DO I…?</h2>
+        <div class="bd">
+        <div class="ix" data-ix="match"><script type="application/json">{"pairs":[["Tạo trang tính mới","Nháy nút ⊕ cạnh các tên trang"],["Chèn trang trước trang A","Nháy phải tên A → Insert → Worksheet"],["Đổi tên","Nháy đúp tên trang, gõ tên mới"],["Thay đổi thứ tự","Kéo thả tên trang tính"],["Sao chép","Nháy phải → Move or Copy → Create a copy"]]}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 -->
+    <section class="slide" data-part="1. Trang tính">
+      <div class="slide-z">
+        <div class="kicker">Lab · Sắp xếp bảng tính dự án</div>
+        <h2>TIDY UP THE TABS</h2>
+        <div class="bd">
+        <div class="ix" data-ix="tabs"><script type="application/json">{"start":["5. Tổng kết","2. Dự kiến","Sheet3"],"sol":["2. Dự kiến","5. Tổng kết","6. Hoàn thiện"],"goals":[["Trang \u003cb>2. Dự kiến\u003c/b> đứng trước \u003cb>5. Tổng kết\u003c/b>","before","2. Dự kiến","5. Tổng kết"],["Có trang tên \u003cb>6. Hoàn thiện\u003c/b>","has","6. Hoàn thiện"],["Không còn trang tên \u003cb>Sheet3\u003c/b>","no","Sheet3"]]}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 -->
+    <section class="slide" data-part="1. Trang tính">
+      <div class="slide-z">
+        <div class="kicker">Careful · Trước khi xoá</div>
+        <h2>THINK BEFORE YOU DELETE</h2>
+        <div class="bd">
+        <div class="ix" data-ix="quiz"><script type="application/json">{"q":"Em định xoá trang “Nháp” của nhóm. Việc đầu tiên nên làm là gì?","ok":"Mở xem nội dung và hỏi cả nhóm có ai còn cần không","no":["Xoá luôn cho gọn","Đổi tên thành “Xoá”","Tắt máy"],"why":"Trang tính đã xoá không thể khôi phục bằng Undo. Cẩn thận là tôn trọng công sức của nhóm."}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 08 -->
+    <section class="slide" data-part="2. Kẻ viền và in">
+      <div class="slide-z">
+        <div class="kicker">Steps · Kẻ đường viền</div>
+        <h2>FORMAT CELLS → BORDER</h2>
+        <div class="bd">
+        <div class="ix" data-ix="order"><script type="application/json">{"items":["Chọn vùng dữ liệu cần kẻ","Mở hộp thoại Format Cells","Chọn trang Border","Chọn kiểu nét, màu; Outline (khung), Inside (bên trong)","Nháy OK"],"why":"None: bỏ mọi đường kẻ."}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 09 -->
+    <section class="slide" data-part="2. Kẻ viền và in">
+      <div class="slide-z">
+        <div class="kicker">Lab · Màn hình và bản in</div>
+        <h2>SCREEN VS PRINT</h2>
+        <p class="sub" style="font-size:25px">Bấm “Xem trước khi in” lúc chưa kẻ viền. Rồi kẻ viền và xem lại.</p>
+        <div class="bd">
+        <div class="ix" data-ix="sheet"><script type="application/json">{"cols":4,"rows":5,"tools":["border"],"bold":[1],"cells":{"A1":"STT","B1":"Loại cây","C1":"Số lượng","D1":"Đơn giá","A2":1,"B2":"Hoa cúc","C2":120,"D2":10000,"A3":2,"B3":"Hoa hồng","C3":80,"D3":25000,"A4":3,"B4":"Cây bàng","C4":12,"D4":200000,"A5":4,"B5":"Sen đá","C5":150,"D5":15000},"tip":"Outline: khung ngoài · Inside: đường bên trong · None: bỏ kẻ.","tasks":[{"border":1,"t":"Bản in có đủ khung ngoài và đường kẻ bên trong"}],"why":"Giờ in ra giấy vẫn rõ ràng từng ô."}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10 -->
+    <section class="slide" data-part="2. Kẻ viền và in">
+      <div class="slide-z">
+        <div class="kicker">Steps · In dữ liệu</div>
+        <h2>PRINT IN THREE STEPS</h2>
+        <div class="bd">
+        <div class="ix" data-ix="order"><script type="application/json">{"items":["Đánh dấu vùng dữ liệu cần in","Chọn File → Print, xem trước","Nháy biểu tượng Print để in"],"why":"Không đánh dấu vùng nào thì phần mềm in cả trang tính."}</script></div>
+        <div class="callout green step"><div class="ico">🌳</div><div><div class="en">Chỉ in khi thật cần, xem trước cho kĩ: mỗi tờ giấy tiết kiệm là một phần cây xanh.</div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11 -->
+    <section class="slide notes" data-part="Ghi nhớ">
+      <div class="slide-z">
+        <div class="notes-head"><div class="icon">📓</div><div><div class="t-en">CORE NOTES</div><div class="t-vi">Ghi nhớ cốt lõi — Hoàn thiện bảng tính</div></div><div class="pg">1/1</div></div>
+        <ol class="core"><li><span class="rn">1</span><div class="en">Các thao tác với <span class="k">trang tính</span>: tạo mới, chèn, đổi tên, di chuyển, sao chép, xoá.</div></li><li><span class="rn">2</span><div class="en">Đường lưới <span class="k">không được in ra</span> theo mặc định. Cần <span class="k">kẻ đường viền</span>: Format Cells → Border (None, Outline, Inside).</div></li><li><span class="rn">3</span><div class="en"><span class="k">In</span>: chọn vùng dữ liệu → File/Print → Print.</div></li></ol>
+      </div>
+    </section>
+
+    <!-- 12 -->
+    <section class="slide" data-part="3. Thực hành">
+      <div class="slide-z">
+        <div class="kicker">On the computer · Trang “6. Hoàn thiện”</div>
+        <h2>THE FINAL VERSION</h2>
+        <div class="bd">
+        <div style="display:grid;grid-template-columns:1fr 290px;gap:24px;align-items:center"><ol class="todo"><li><div><div class="en">Sao chép trang “5. Tổng kết”, đổi tên “6. Hoàn thiện”</div></div></li><li><div><div class="en">Định dạng cột Trung bình và Chi phí</div><span class="vi">2 chữ số thập phân; không có chữ số thập phân</span></div></li><li><div><div class="en">Gộp ô theo nhóm loại cây</div></div></li><li><div><div class="en">Kẻ viền ô và khung vùng dữ liệu</div><span class="vi">Vùng A3:N25</span></div></li><li><div><div class="en">Xem trước khi in, lưu tệp</div></div></li></ol><div class="timer step" data-min="18"><div class="t" style="font-size:86px">18:00</div><div class="l">Bấm để dừng</div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 13 -->
+    <section class="slide" data-part="Đấu trường">
+      <div class="slide-z">
+        <div class="kicker">Game · Đấu trường hai đội</div>
+        <h2>OPEN THE DOORS!</h2>
+        <p class="sub" style="font-size:25px">Hai đội lần lượt mở ô. Đúng ngay: 10 điểm · đúng sau khi thử lại: 5 điểm.</p>
+        <div class="bd">
+        <div class="ix" data-ix="arena"><script type="application/json">{"qs":[{"q":"Cách nào KHÔNG thêm được trang tính?","ok":"Insert → Table","no":["Nháy nút ⊕","Nháy phải tên trang → Insert","Home → Insert → Insert Sheet"],"why":"Insert → Table tạo bảng dữ liệu, không tạo trang tính."},{"q":"Đổi tên trang tính bằng cách…","ok":"Nháy đúp vào tên trang tính","no":["Nháy đúp vào ô A1","Ctrl + P","Nhấn Delete"],"why":""},{"q":"Outline trong Border dùng để…","ok":"Kẻ khung bao quanh vùng","no":["Kẻ bên trong","Xoá đường kẻ","Tô màu nền"],"why":""},{"q":"Chưa kẻ viền mà in thì…","ok":"Bản in không có đường kẻ","no":["Máy in báo lỗi","Mất dữ liệu","In ra đường kẻ đỏ"],"why":""},{"q":"Muốn chỉ in vùng A1:D10, em…","ok":"Đánh dấu vùng đó rồi mới in","no":["Xoá phần còn lại","In rồi cắt giấy","Ẩn trang tính"],"why":""},{"q":"Sao chép trang tính dùng lệnh…","ok":"Move or Copy (chọn Create a copy)","no":["Rename","Merge","Hide"],"why":""},{"q":"Bản sao của “Tổng kết” có tên mặc định là…","ok":"Tổng kết (2)","no":["Sheet99","Copy","Không có tên"],"why":""},{"q":"Vì sao nên đặt tên trang tính có nghĩa?","ok":"Để cả nhóm tìm nhanh, không nhầm","no":["Để máy chạy nhanh","Vì bắt buộc","Để in đẹp hơn"],"why":""}]}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 14 -->
+    <section class="slide" data-part="Tổng kết">
+      <div class="slide-z">
+        <div class="kicker">Wrap-up · Hôm nay em đã học</div>
+        <h2>TODAY I LEARNED…</h2>
+        <div class="bd">
+        <div class="cards g2">
+          <div class="card blue"><div class="num">1</div><div><div class="en">Worksheets</div><span class="vi">Tạo, đổi tên, di chuyển, sao chép, xoá</span></div></div>
+          <div class="card blue"><div class="num">2</div><div><div class="en">Borders</div><span class="vi">Outline + Inside</span></div></div>
+          <div class="card blue"><div class="num">3</div><div><div class="en">Print</div><span class="vi">Chọn vùng → xem trước → in</span></div></div>
+          <div class="card blue"><div class="num">4</div><div><div class="en">Care</div><span class="vi">Xem kĩ trước khi xoá, trước khi in</span></div></div>
+        </div>
+        <div class="frame step" style="margin-top:14px"><div class="en" style="font-size:26px">🗣 Kể lại cho bạn bên cạnh trong 30 giây: điều quan trọng nhất hôm nay là gì?</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 15 -->
+    <section class="slide" data-part="Về nhà">
+      <div class="slide-z">
+        <div class="kicker">Homework · Vận dụng</div>
+        <h2>YOUR TURN</h2>
+        <div class="bd">
+        <div class="cards g2">
+          <div class="card blue"><div class="num">1</div><div><div class="en">Chi tiêu gia đình theo tháng</div><span class="vi">Mỗi tháng một trang tính, có tổng, định dạng tiền và kẻ viền.</span></div></div>
+          <div class="card amber"><div class="num">2</div><div><div class="en">Báo cáo một trang giấy</div><span class="vi">In (hoặc xuất PDF) một bảng vừa đúng một trang A4.</span></div></div>
+        </div>
+        <div class="next-up"><div class="en">Next: Lesson 11 — Make a Presentation 📽️</div><span class="vi">Bài 11: Tạo bài trình chiếu.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HUD -->
+    <div id="hud">
+      <span id="part-label">Bài 10</span>
+      <div id="ticks"></div>
+      <span id="more-hint" hidden>▼ more</span>
+      <span id="reveal-hint" hidden></span>
+      <span id="counter">01 / 15</span>
+    </div>
+    <div id="help">← → chuyển slide · F toàn màn hình<br>+ − 0 zoom · M âm thanh</div>
+
+  </div>
+</div>
+
+<div id="zoombar">
+  <button id="fsBtn" title="Toàn màn hình (F)">⛶</button>
+  <span class="zsep"></span>
+  <button id="zMinus" title="Thu nhỏ (−)">A−</button>
+  <input type="range" id="zRange" min="80" max="170" step="10" value="100" aria-label="Zoom">
+  <button id="zPlus" title="Phóng to (+)">A+</button>
+  <span id="zVal">100%</span>
+  <button id="zReset" title="Về 100% (phím 0)">100%</button>
+  <button id="zPin" title="Ghim thanh zoom (Z)">📌</button>
+</div>
+<div id="ztoast"></div>
+
+<script src="../../assets/lesson/interact.js"></script>
+<script src="../../assets/lesson/sims.js"></script>
+<script src="../../assets/lesson/slides.js"></script>
+<script src="../../assets/js/promo-banner.js" defer></script>
+</body>
+</html>

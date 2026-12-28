@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>From Algorithm to Program · Tin học 8 — Bài 12</title>
+<meta name="description" content="Bài giảng tương tác Tin học 8, Bài 12: Từ thuật toán đến chương trình (Kết nối tri thức với cuộc sống).">
+<link rel="stylesheet" href="../../assets/lesson/styles.css">
+<link rel="stylesheet" href="../../assets/lesson/interact.css">
+</head>
+<body>
+<!--
+  TIN HỌC 8 · BÀI 12 — TỪ THUẬT TOÁN ĐẾN CHƯƠNG TRÌNH
+  PPCT (KHDH 2026–2027): 2 tiết (1 LT, 1 TH) · tiết 26, 27 · tuần 26, 27
+  Nguồn: KHBD Tin học 8 trong KHDH-2026 (SGK Kết nối tri thức với cuộc sống).
+  Trang này là BẢN GỐC, sửa trực tiếp tại đây. Giao diện và bộ tương tác dùng chung: assets/lesson/.
+  Mỗi hoạt động là một khối JSON trong <div class="ix">: sửa câu hỏi, đáp án ngay trong khối đó.
+  Phím: → PageDown Space = tiếp · ← PageUp = lùi · F toàn màn hình · + − 0 zoom · Z ghim zoom · M tắt/bật tiếng.
+-->
+
+<div id="viewport">
+  <div id="stage">
+
+    <!-- 01 -->
+    <section class="slide" data-part="Bài 12">
+      <div class="slide-z split wide-left">
+        <div>
+          <div class="kicker">Tin học 8 · Chủ đề 5 · Giải quyết vấn đề với sự trợ giúp của máy tính</div>
+          <h1 style="font-size:66px">FROM ALGORITHM TO PROGRAM</h1>
+          <p class="sub" style="font-size:36px;font-style:normal;font-weight:800;color:var(--blue-deep)">Bài 12 — Từ thuật toán đến chương trình</p>
+          <p class="lead-vi vi mt">2 tiết · Kịch bản → thuật toán → chương trình:<br>chú Bọ rùa vẽ hình</p>
+        </div>
+        <div class="viz" style="font-size:150px;line-height:1.15;text-align:center">🐞</div>
+      </div>
+    </section>
+
+    <!-- 02 -->
+    <section class="slide" data-part="Mục tiêu">
+      <div class="slide-z">
+        <div class="kicker">Goals · Sau bài học, em có thể</div>
+        <h2>WHAT YOU WILL BE ABLE TO DO</h2>
+        <div class="bd">
+        <div class="cards xl g1">
+          <div class="card blue"><div class="num">1</div><div><div class="en">Describe a scenario as an algorithm</div><span class="vi">Mô tả được kịch bản đơn giản dưới dạng thuật toán.</span></div></div>
+          <div class="card amber"><div class="num">2</div><div><div class="en">Turn it into a program</div><span class="vi">Tạo được chương trình Scratch từ thuật toán.</span></div></div>
+          <div class="card green"><div class="num">3</div><div><div class="en">Know what a program is</div><span class="vi">Hiểu chương trình là dãy lệnh điều khiển máy tính thực hiện thuật toán.</span></div></div>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 -->
+    <section class="slide" data-part="Khởi động">
+      <div class="slide-z">
+        <div class="kicker">Warm-up · Làm Bọ rùa thật!</div>
+        <h2>WALK THE TRIANGLE</h2>
+        <p class="sub" style="font-size:25px">Một bạn đi, cả lớp ra lệnh. Đi thành hình tam giác đều rồi quay về chỗ cũ, nhìn đúng hướng cũ.</p>
+        <div class="bd">
+        <div class="fig-side" style="grid-template-columns:1.2fr .8fr">        <ol class="todo"><li><div><div class="en">Đi thẳng 3 bước</div></div></li><li><div><div class="en">Quay trái … độ?</div><span class="vi">Quay bao nhiêu thì đúng?</span></div></li><li><div><div class="en">Lặp lại cho đủ số cạnh</div></div></li></ol><div class="viz"><svg viewBox="0 0 300 250" style="max-width:300px" role="img" aria-label="Tam giác đều, góc trong 60 độ, góc quay 120 độ"><path d="M50 210H250L150 37Z" fill="#dff0f2" stroke="#1f6f8b" stroke-width="6"/><path d="M250 210H296" stroke="#d9604f" stroke-width="4" stroke-dasharray="8 6"/><path d="M280 210A30 30 0 0 0 235 184" fill="none" stroke="#d9604f" stroke-width="5"/><text x="258" y="172" font-size="22" font-weight="800" fill="#b4402f">?°</text><text x="72" y="202" font-size="20" font-weight="800" fill="#12455a">60°</text><text x="42" y="238" font-size="30">🐞</text></svg></div></div>
+        <div class="callout amber step"><div class="ico">📐</div><div><div class="en">Góc trong là 60°, nhưng Bọ rùa phải quay góc ngoài: 180° − 60° = 120°.</div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 -->
+    <section class="slide" data-part="1. Kịch bản → thuật toán">
+      <div class="slide-z">
+        <div class="kicker">Think · Tìm phần lặp lại</div>
+        <h2>WHAT REPEATS?</h2>
+        <div class="bd">
+        <div class="ix" data-ix="fill"><script type="application/json">{"lines":["Hoạt động được lặp lại: di chuyển hết một cạnh rồi [[quay trái 120°]].","Số lần lặp: [[3]] lần, bằng số cạnh của tam giác.","Cấu trúc điều khiển được dùng: tuần tự và [[lặp]]."],"extra":["quay trái 60°","4","rẽ nhánh"],"why":"Lặp 3 lần × 120° = 360°: Bọ rùa trở về đúng hướng ban đầu."}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 -->
+    <section class="slide" data-part="1. Kịch bản → thuật toán">
+      <div class="slide-z">
+        <div class="kicker">Match · Thuật toán ↔ khối lệnh Scratch</div>
+        <h2>FROM STEPS TO BLOCKS</h2>
+        <div class="bd">
+        <div class="ix" data-ix="match"><script type="application/json">{"pairs":[["Bắt đầu","khi nhấn vào 🏁"],["Lặp 3 lần","lặp lại 3"],["Đi hết một cạnh","di chuyển 150 bước"],["Quay trái 120°","xoay ↺ 120 độ"],["Dừng lại 1 giây","đợi 1 giây"]]}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 -->
+    <section class="slide" data-part="1. Kịch bản → thuật toán">
+      <div class="slide-z">
+        <div class="kicker">Build · Lắp chương trình</div>
+        <h2>STACK THE BLOCKS</h2>
+        <div class="bd">
+        <div class="ix" data-ix="order"><script type="application/json">{"items":["khi nhấn vào 🏁","lặp lại 3 lần:","→ di chuyển 150 bước","→ xoay ↺ 120 độ","→ đợi 1 giây"],"why":"Dấu → là lệnh nằm bên trong vòng lặp. Đặt “đợi” ngoài vòng lặp thì chỉ đợi một lần cuối cùng!"}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 -->
+    <section class="slide notes" data-part="Ghi nhớ">
+      <div class="slide-z">
+        <div class="notes-head"><div class="icon">📓</div><div><div class="t-en">CORE NOTES</div><div class="t-vi">Ghi nhớ cốt lõi — Từ thuật toán đến chương trình</div></div><div class="pg">1/1</div></div>
+        <ol class="core"><li><span class="rn">1</span><div class="en">Các bước: <span class="k">kịch bản</span> (mô tả bài toán) → <span class="k">thuật toán</span> → <span class="k">chương trình</span>.</div></li><li><span class="rn">2</span><div class="en"><span class="k">Chương trình</span> là <span class="k">dãy các lệnh</span> điều khiển máy tính thực hiện một thuật toán.</div></li></ol>
+      </div>
+    </section>
+
+    <!-- 08 -->
+    <section class="slide" data-part="2. Phòng thí nghiệm">
+      <div class="slide-z">
+        <div class="kicker">Lab · Điều khiển Bọ rùa</div>
+        <h2>DRAW IT!</h2>
+        <p class="sub" style="font-size:25px">Sửa số lần lặp và góc quay để vẽ đủ ba hình.</p>
+        <div class="bd">
+        <div class="ix" data-ix="turtle"><script type="application/json">{"goals":[[3,"Tam giác đều"],[4,"Hình vuông"],[6,"Lục giác đều"]],"n":3,"s":150,"g":60}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 09 -->
+    <section class="slide" data-part="2. Phòng thí nghiệm">
+      <div class="slide-z">
+        <div class="kicker">Pattern · Tìm quy luật</div>
+        <h2>FROM 3 TO n SIDES</h2>
+        <div class="bd">
+        <div>        <table class="big"><tr><th>Hình</th><th>Số lần lặp</th><th>Góc quay</th></tr><tr><td>Tam giác đều</td><td>3</td><td>120°</td></tr><tr><td>Hình vuông</td><td>4</td><td>90°</td></tr><tr><td>Lục giác đều</td><td>6</td><td>60°</td></tr></table></div>
+        <div class="ix" data-ix="quiz"><script type="application/json">{"q":"Vẽ hình ngũ giác đều thì góc quay là bao nhiêu?","ok":"72°","no":["60°","108°","75°"],"why":"360° : 5 = 72°."}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10 -->
+    <section class="slide" data-part="3. Thực hành">
+      <div class="slide-z">
+        <div class="kicker">On the computer · VeHinh.sb3</div>
+        <h2>CODE THE LADYBUG</h2>
+        <div class="bd">
+        <div style="display:grid;grid-template-columns:1fr 290px;gap:24px;align-items:center"><ol class="todo"><li><div><div class="en">Mở Scratch, đổi nhân vật thành Bọ rùa (Ladybug)</div><span class="vi">Chọn ngôn ngữ Tiếng Việt</span></div></li><li><div><div class="en">Lắp chương trình vẽ tam giác đều, chạy thử</div></div></li><li><div><div class="en">Thêm phần Bút vẽ: xoá tất cả, đặt bút</div><span class="vi">Nút Thêm phần mở rộng ở góc dưới trái</span></div></li><li><div><div class="en">Đổi thành hình vuông, lục giác đều</div><span class="vi">Ghi lại số lần lặp, góc quay</span></div></li><li><div><div class="en">Lưu tệp VeHinh.sb3</div></div></li></ol><div class="timer step" data-min="22"><div class="t" style="font-size:86px">22:00</div><div class="l">Bấm để dừng</div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11 -->
+    <section class="slide" data-part="3. Thực hành">
+      <div class="slide-z">
+        <div class="kicker">Apply · Ô tô và hòn đá</div>
+        <h2>STOP BEFORE THE ROCK</h2>
+        <div class="bd">
+        <div class="ix" data-ix="quiz"><script type="application/json">{"q":"Ô tô chạy 5 bước một, dừng khi cách hòn đá 120 bước. Khối lệnh nào phù hợp?","ok":"lặp lại cho đến khi (khoảng cách đến Hòn đá ≤ 120): di chuyển 5 bước","no":["lặp lại 120 lần: di chuyển 5 bước","liên tục: di chuyển 120 bước","nếu (khoảng cách = 5): di chuyển 120 bước"],"why":"Chừng nào còn cách hòn đá hơn 120 bước thì còn đi tiếp."}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 12 -->
+    <section class="slide" data-part="Đấu trường">
+      <div class="slide-z">
+        <div class="kicker">Game · Đấu trường hai đội</div>
+        <h2>OPEN THE DOORS!</h2>
+        <p class="sub" style="font-size:25px">Hai đội lần lượt mở ô. Đúng ngay: 10 điểm · đúng sau khi thử lại: 5 điểm.</p>
+        <div class="bd">
+        <div class="ix" data-ix="arena"><script type="application/json">{"qs":[{"q":"Chương trình là gì?","ok":"Dãy lệnh điều khiển máy tính thực hiện thuật toán","no":["Bản vẽ của nhân vật","Một loại biến","Tên tệp Scratch"],"why":""},{"q":"Vẽ hình vuông cần lặp mấy lần?","ok":"4","no":["3","5","90"],"why":""},{"q":"Góc quay khi vẽ lục giác đều là…","ok":"60°","no":["120°","90°","72°"],"why":""},{"q":"Thứ tự đúng là…","ok":"Kịch bản → thuật toán → chương trình","no":["Chương trình → kịch bản → thuật toán","Thuật toán → chương trình → kịch bản","Kịch bản → chương trình → thuật toán"],"why":""},{"q":"Khối “đặt bút” dùng để…","ok":"Bắt đầu vẽ khi nhân vật di chuyển","no":["Dừng chương trình","Xoá nhân vật","Đổi màu nền"],"why":""},{"q":"Muốn dừng 1 giây sau MỖI cạnh, đặt “đợi 1 giây”…","ok":"Trong vòng lặp","no":["Trước vòng lặp","Sau vòng lặp","Ngoài chương trình"],"why":""},{"q":"Lặp 8 lần, quay 45° sẽ vẽ…","ok":"Bát giác đều","no":["Hình vuông","Hình thoi","Tam giác"],"why":"8 × 45° = 360°."},{"q":"Tệp dự án Scratch 3 có phần mở rộng…","ok":".sb3","no":[".pptx",".exe",".txt"],"why":""}]}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 13 -->
+    <section class="slide" data-part="Tổng kết">
+      <div class="slide-z">
+        <div class="kicker">Wrap-up · Hôm nay em đã học</div>
+        <h2>TODAY I LEARNED…</h2>
+        <div class="bd">
+        <div class="cards g2">
+          <div class="card blue"><div class="num">1</div><div><div class="en">Scenario → Algorithm → Program</div><span class="vi">Ba chặng của lập trình</span></div></div>
+          <div class="card blue"><div class="num">2</div><div><div class="en">Repeat</div><span class="vi">Tìm phần lặp lại</span></div></div>
+          <div class="card blue"><div class="num">3</div><div><div class="en">360° : n</div><span class="vi">Góc quay của đa giác đều</span></div></div>
+          <div class="card blue"><div class="num">4</div><div><div class="en">Test</div><span class="vi">Chạy thử, quan sát, chỉnh sửa</span></div></div>
+        </div>
+        <div class="frame step" style="margin-top:14px"><div class="en" style="font-size:26px">🗣 Kể lại cho bạn bên cạnh trong 30 giây: điều quan trọng nhất hôm nay là gì?</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 14 -->
+    <section class="slide" data-part="Về nhà">
+      <div class="slide-z">
+        <div class="kicker">Homework · Vận dụng</div>
+        <h2>YOUR TURN</h2>
+        <div class="bd">
+        <div class="cards g2">
+          <div class="card blue"><div class="num">1</div><div><div class="en">Ô tô và hòn đá</div><span class="vi">Hoàn thành chương trình: khi dừng, xe nói “Có đá phía trước!”</span></div></div>
+          <div class="card amber"><div class="num">2</div><div><div class="en">Bức tranh từ đa giác</div><span class="vi">Vẽ bông hoa bằng cách lặp nhiều hình vuông xoay quanh một điểm.</span></div></div>
+        </div>
+        <div class="next-up"><div class="en">Next: Lesson 13 — Data in Programs 🔤</div><span class="vi">Bài 13: Biểu diễn dữ liệu.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HUD -->
+    <div id="hud">
+      <span id="part-label">Bài 12</span>
+      <div id="ticks"></div>
+      <span id="more-hint" hidden>▼ more</span>
+      <span id="reveal-hint" hidden></span>
+      <span id="counter">01 / 14</span>
+    </div>
+    <div id="help">← → chuyển slide · F toàn màn hình<br>+ − 0 zoom · M âm thanh</div>
+
+  </div>
+</div>
+
+<div id="zoombar">
+  <button id="fsBtn" title="Toàn màn hình (F)">⛶</button>
+  <span class="zsep"></span>
+  <button id="zMinus" title="Thu nhỏ (−)">A−</button>
+  <input type="range" id="zRange" min="80" max="170" step="10" value="100" aria-label="Zoom">
+  <button id="zPlus" title="Phóng to (+)">A+</button>
+  <span id="zVal">100%</span>
+  <button id="zReset" title="Về 100% (phím 0)">100%</button>
+  <button id="zPin" title="Ghim thanh zoom (Z)">📌</button>
+</div>
+<div id="ztoast"></div>
+
+<script src="../../assets/lesson/interact.js"></script>
+<script src="../../assets/lesson/sims.js"></script>
+<script src="../../assets/lesson/slides.js"></script>
+<script src="../../assets/js/promo-banner.js" defer></script>
+</body>
+</html>

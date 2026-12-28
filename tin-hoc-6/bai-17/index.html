@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Computer Programs · Tin học 6 — Bài 17</title>
+<meta name="description" content="Bài giảng tương tác Tin học 6, Bài 17: Chương trình máy tính (Kết nối tri thức với cuộc sống).">
+<link rel="stylesheet" href="../../assets/lesson/styles.css">
+<link rel="stylesheet" href="../../assets/lesson/interact.css">
+</head>
+<body>
+<!--
+  TIN HỌC 6 · BÀI 17 — CHƯƠNG TRÌNH MÁY TÍNH
+  PPCT (KHDH 2026–2027): 1 tiết (1 LT) · tiết 35 · tuần 35
+  Nguồn: SGK Tin học 6 KNTT tr.72–74 và KHBD Tin học 6.
+  Trang này là BẢN GỐC, sửa trực tiếp tại đây. Giao diện và bộ tương tác dùng chung: assets/lesson/.
+  Mỗi hoạt động là một khối JSON trong <div class="ix">: sửa câu hỏi, đáp án ngay trong khối đó.
+  Phím: → PageDown Space = tiếp · ← PageUp = lùi · F toàn màn hình · + − 0 zoom · Z ghim zoom · M tắt/bật tiếng.
+-->
+
+<div id="viewport">
+  <div id="stage">
+
+    <!-- 01 -->
+    <section class="slide" data-part="Bài 17">
+      <div class="slide-z split wide-left">
+        <div>
+          <div class="kicker">Tin học 6 · Chủ đề 6 · Giải quyết vấn đề với sự trợ giúp của máy tính</div>
+          <h1 style="font-size:80px">COMPUTER PROGRAMS</h1>
+          <p class="sub" style="font-size:36px;font-style:normal;font-weight:800;color:var(--blue-deep)">Bài 17 — Chương trình máy tính</p>
+          <p class="lead-vi vi mt">1 tiết · Từ sơ đồ khối đến chương trình Scratch</p>
+        </div>
+        <div class="viz" style="font-size:150px;line-height:1.15;text-align:center">💻</div>
+      </div>
+    </section>
+
+    <!-- 02 -->
+    <section class="slide" data-part="Mục tiêu">
+      <div class="slide-z">
+        <div class="kicker">Goals · Sau bài học, em có thể</div>
+        <h2>WHAT YOU WILL BE ABLE TO DO</h2>
+        <div class="bd">
+        <div class="cards xl g1">
+          <div class="card blue"><div class="num">1</div><div><div class="en">Say what a program is</div><span class="vi">Biết chương trình là mô tả thuật toán để máy tính “hiểu” và thực hiện.</span></div></div>
+          <div class="card amber"><div class="num">2</div><div><div class="en">Turn a flowchart into code</div><span class="vi">Chuyển được thuật toán thành chương trình Scratch.</span></div></div>
+          <div class="card green"><div class="num">3</div><div><div class="en">Test your program</div><span class="vi">Chạy thử với nhiều bộ dữ liệu.</span></div></div>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 -->
+    <section class="slide" data-part="Khởi động">
+      <div class="slide-z">
+        <div class="kicker">Warm-up · Làm theo chỉ dẫn</div>
+        <h2>DRAW WHAT I SAY</h2>
+        <p class="sub" style="font-size:25px">Một bạn đọc, một bạn vẽ mà không được hỏi lại. Đoán xem ra hình gì?</p>
+        <div class="bd">
+        <div class="fig-side" style="grid-template-columns:1fr 1fr">        <ol class="todo"><li><div><div class="en">Vẽ đoạn thẳng 10 cm</div></div></li><li><div><div class="en">Quay thước sang phải 90°</div></div></li><li><div><div class="en">Lặp lại hai bước trên thêm 3 lần</div></div></li></ol><div class="step viz"><svg viewBox="0 0 240 240" style="max-width:250px" role="img" aria-label="Hình vuông cạnh 10 cm"><path d="M40 40H200V200H40Z" fill="#dff0f2" stroke="#1f6f8b" stroke-width="7"/><text x="120" y="130" text-anchor="middle" font-size="26" font-weight="800" fill="#12455a">10 cm</text></svg></div></div>
+        <div class="callout amber step"><div class="ico">🤖</div><div><div class="en">Máy tính cũng làm đúng y như em ra lệnh, không hơn không kém!</div><span class="vi">Nên chỉ dẫn phải rõ ràng tuyệt đối.</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 -->
+    <section class="slide" data-part="1. Chương trình">
+      <div class="slide-z">
+        <div class="kicker">Explore · Lật thẻ</div>
+        <h2>FROM IDEA TO PROGRAM</h2>
+        <div class="bd">
+        <div class="ix" data-ix="flip"><script type="application/json">{"cards":[["🧠","Algorithm\u003cbr>Thuật toán","Các bước giải quyết, viết cho \u003cb>con người\u003c/b> hiểu."],["🔤","Programming language\u003cbr>Ngôn ngữ lập trình","Scratch, Python, Java, C++… để \u003cb>máy tính\u003c/b> hiểu."],["💻","Program\u003cbr>Chương trình","Mô tả thuật toán để máy tính “hiểu” và thực hiện được."]]}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 -->
+    <section class="slide" data-part="1. Chương trình">
+      <div class="slide-z">
+        <div class="kicker">Match · Sơ đồ khối ↔ Scratch</div>
+        <h2>SAME IDEA, DIFFERENT LANGUAGE</h2>
+        <div class="bd">
+        <div class="ix" data-ix="match"><script type="application/json">{"pairs":[["Bắt đầu","khi nhấn vào 🏁"],["Nhập giá trị a","hỏi “Nhập a” và đợi → đặt a là trả lời"],["Tổng ← a + b","đặt Tổng là a + b"],["Kiểm tra điều kiện","nếu … thì … còn không thì …"],["Thông báo kết quả","nói … trong 2 giây"]]}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 -->
+    <section class="slide notes" data-part="Ghi nhớ">
+      <div class="slide-z">
+        <div class="notes-head"><div class="icon">📓</div><div><div class="t-en">CORE NOTES</div><div class="t-vi">Ghi nhớ cốt lõi — Chương trình máy tính</div></div><div class="pg">1/1</div></div>
+        <ol class="core"><li><span class="rn">1</span><div class="en"><span class="k">Chương trình</span> là mô tả <span class="k">thuật toán</span> để máy tính “hiểu” và thực hiện được.</div></li><li><span class="rn">2</span><div class="en">Chương trình được viết bằng <span class="k">ngôn ngữ lập trình</span> như Scratch, Python, Java…</div></li><li><span class="rn">3</span><div class="en">Chương trình nhận <span class="k">dữ liệu đầu vào</span>, xử lí và trả lại <span class="k">kết quả đầu ra</span>.</div></li></ol>
+      </div>
+    </section>
+
+    <!-- 07 -->
+    <section class="slide" data-part="2. Thực hành">
+      <div class="slide-z">
+        <div class="kicker">Problem · Bán thiệp gây quỹ mua sách</div>
+        <h2>PROFIT OR LOSS?</h2>
+        <div class="bd">
+        <div class="cards g2">
+          <div class="card blue"><div class="ico">💌</div><div><div class="en">a = số tiền bán thiệp</div><span class="vi">Đầu vào thứ nhất</span></div></div>
+          <div class="card amber"><div class="ico">🎨</div><div><div class="en">b = số tiền mua vật liệu</div><span class="vi">Đầu vào thứ hai</span></div></div>
+        </div>
+        <div class="ix" data-ix="quiz"><script type="application/json">{"q":"An, Minh, Khoa bán thiệp lấy tiền mua sách tặng bạn khó khăn. Khi nào có lãi hoặc hoà vốn?","ok":"a ≥ b, khi đó tiền lãi = a − b","no":["a &lt; b, khi đó tiền lãi = b − a","Lúc nào cũng có lãi","Khi b = 0 thì bị lỗ"],"why":"Nếu a &lt; b thì bị lỗ b − a."}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 08 -->
+    <section class="slide" data-part="2. Thực hành">
+      <div class="slide-z">
+        <div class="kicker">Lab · Chạy chương trình tính tiền thiệp</div>
+        <h2>RUN THE PROGRAM</h2>
+        <p class="sub" style="font-size:25px">Đơn vị: nghìn đồng.</p>
+        <div class="bd">
+        <div class="ix" data-ix="flow"><script type="application/json">{"prog":"profit","ask":"🎯 Thử một trường hợp lãi và một trường hợp lỗ. Nếu a = b thì chương trình nói gì?"}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 09 -->
+    <section class="slide" data-part="2. Thực hành">
+      <div class="slide-z">
+        <div class="kicker">On the computer · Tự lập trình</div>
+        <h2>NOW CODE IT IN SCRATCH</h2>
+        <div class="bd">
+        <div style="display:grid;grid-template-columns:1fr 290px;gap:24px;align-items:center"><ol class="todo"><li><div><div class="en">Tạo hai biến a và b</div><span class="vi">Nhóm Các biến số → Tạo một biến</span></div></li><li><div><div class="en">Lắp khối: hỏi – đặt a, hỏi – đặt b</div><span class="vi">Nhóm Cảm biến</span></div></li><li><div><div class="en">Thêm khối “nếu … thì … còn không thì”</div><span class="vi">Điều kiện a &gt; b hoặc a = b</span></div></li><li><div><div class="en">Chạy thử 3 bộ số: lãi, lỗ, hoà vốn</div></div></li></ol><div class="timer step" data-min="15"><div class="t" style="font-size:86px">15:00</div><div class="l">Bấm để dừng</div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10 -->
+    <section class="slide" data-part="2. Thực hành">
+      <div class="slide-z">
+        <div class="kicker">Read code · Chương trình này làm gì?</div>
+        <h2>STAR OR TRY AGAIN?</h2>
+        <div class="bd">
+        <div class="ix" data-ix="flow"><script type="application/json">{"prog":"avg3","ask":"🎯 Thử 9 – 8 – 10 rồi 7 – 6 – 8. Khi nào được thưởng ngôi sao?"}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11 -->
+    <section class="slide" data-part="Đấu trường">
+      <div class="slide-z">
+        <div class="kicker">Game · Đấu trường hai đội</div>
+        <h2>OPEN THE DOORS!</h2>
+        <p class="sub" style="font-size:25px">Hai đội lần lượt mở ô. Đúng ngay: 10 điểm · đúng sau khi thử lại: 5 điểm.</p>
+        <div class="bd">
+        <div class="ix" data-ix="arena"><script type="application/json">{"qs":[{"q":"Chương trình máy tính là gì?","ok":"Mô tả thuật toán để máy tính hiểu và thực hiện","no":["Một loại máy tính","Một sơ đồ tư duy","Một tệp ảnh"],"why":""},{"q":"Đâu là ngôn ngữ lập trình?","ok":"Python","no":["Tiếng Anh","Word","Google"],"why":""},{"q":"a = 100, b = 130. Chương trình tính tiền thiệp thông báo…","ok":"Lỗ 30","no":["Lãi 30","Lãi 230","Hoà vốn"],"why":""},{"q":"Khối “hỏi … và đợi” dùng để…","ok":"Nhập dữ liệu vào","no":["Xuất kết quả","Kiểm tra điều kiện","Lặp lại"],"why":""},{"q":"Để lưu số tiền bán được, em dùng…","ok":"Biến","no":["Màu nền","Âm thanh","Trang phục"],"why":""},{"q":"Vì sao phải chạy thử nhiều bộ số?","ok":"Để chắc chương trình đúng trong mọi trường hợp","no":["Để máy nóng lên","Để tốn thời gian","Vì Scratch bắt buộc"],"why":""},{"q":"Toán 7, Văn 6, Anh 8: điểm trung bình là…","ok":"7","no":["21","8","6"],"why":"(7 + 6 + 8) : 3 = 7."},{"q":"Điều gì xảy ra nếu em ra lệnh sai cho máy?","ok":"Máy vẫn làm đúng lệnh sai đó","no":["Máy tự sửa","Máy cười em","Máy hỏi lại"],"why":""}]}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 12 -->
+    <section class="slide" data-part="Tổng kết">
+      <div class="slide-z">
+        <div class="kicker">Wrap-up · Hôm nay em đã học</div>
+        <h2>TODAY I LEARNED…</h2>
+        <div class="bd">
+        <div class="cards g2">
+          <div class="card blue"><div class="num">1</div><div><div class="en">Program</div><span class="vi">Thuật toán viết bằng ngôn ngữ lập trình</span></div></div>
+          <div class="card blue"><div class="num">2</div><div><div class="en">Input → Process → Output</div><span class="vi">Nhập, xử lí, xuất</span></div></div>
+          <div class="card blue"><div class="num">3</div><div><div class="en">if … else</div><span class="vi">Rẽ nhánh trong Scratch</span></div></div>
+          <div class="card blue"><div class="num">4</div><div><div class="en">Test, test, test</div><span class="vi">Thử nhiều trường hợp</span></div></div>
+        </div>
+        <div class="frame step" style="margin-top:14px"><div class="en" style="font-size:26px">🗣 Kể lại cho bạn bên cạnh trong 30 giây: điều quan trọng nhất hôm nay là gì?</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 13 -->
+    <section class="slide" data-part="Về nhà">
+      <div class="slide-z">
+        <div class="kicker">Homework · Vận dụng</div>
+        <h2>YOUR TURN</h2>
+        <div class="bd">
+        <div class="cards g2">
+          <div class="card blue"><div class="num">1</div><div><div class="en">Tìm số lớn hơn trong hai số a và b</div><span class="vi">Vẽ sơ đồ khối, rồi viết chương trình Scratch.</span></div></div>
+          <div class="card amber"><div class="num">2</div><div><div class="en">Trung bình cộng của ba số</div><span class="vi">Viết chương trình Scratch, thử với ít nhất 3 bộ số.</span></div></div>
+        </div>
+        <div class="next-up"><div class="en">Well done, Grade 6! 🎓</div><span class="vi">Em đã đi hết Tin học 6. Hẹn gặp lại ở Tin học 7!</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HUD -->
+    <div id="hud">
+      <span id="part-label">Bài 17</span>
+      <div id="ticks"></div>
+      <span id="more-hint" hidden>▼ more</span>
+      <span id="reveal-hint" hidden></span>
+      <span id="counter">01 / 13</span>
+    </div>
+    <div id="help">← → chuyển slide · F toàn màn hình<br>+ − 0 zoom · M âm thanh</div>
+
+  </div>
+</div>
+
+<div id="zoombar">
+  <button id="fsBtn" title="Toàn màn hình (F)">⛶</button>
+  <span class="zsep"></span>
+  <button id="zMinus" title="Thu nhỏ (−)">A−</button>
+  <input type="range" id="zRange" min="80" max="170" step="10" value="100" aria-label="Zoom">
+  <button id="zPlus" title="Phóng to (+)">A+</button>
+  <span id="zVal">100%</span>
+  <button id="zReset" title="Về 100% (phím 0)">100%</button>
+  <button id="zPin" title="Ghim thanh zoom (Z)">📌</button>
+</div>
+<div id="ztoast"></div>
+
+<script src="../../assets/lesson/interact.js"></script>
+<script src="../../assets/lesson/sims.js"></script>
+<script src="../../assets/lesson/slides.js"></script>
+<script src="../../assets/js/promo-banner.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Algorithms · Tin học 6 — Bài 15</title>
+<meta name="description" content="Bài giảng tương tác Tin học 6, Bài 15: Thuật toán (Kết nối tri thức với cuộc sống).">
+<link rel="stylesheet" href="../../assets/lesson/styles.css">
+<link rel="stylesheet" href="../../assets/lesson/interact.css">
+</head>
+<body>
+<!--
+  TIN HỌC 6 · BÀI 15 — THUẬT TOÁN
+  PPCT (KHDH 2026–2027): 2 tiết (1 LT, 1 TH) · tiết 31, 32 · tuần 31, 32
+  Nguồn: SGK Tin học 6 KNTT tr.63–66 và KHBD Tin học 6.
+  Trang này là BẢN GỐC, sửa trực tiếp tại đây. Giao diện và bộ tương tác dùng chung: assets/lesson/.
+  Mỗi hoạt động là một khối JSON trong <div class="ix">: sửa câu hỏi, đáp án ngay trong khối đó.
+  Phím: → PageDown Space = tiếp · ← PageUp = lùi · F toàn màn hình · + − 0 zoom · Z ghim zoom · M tắt/bật tiếng.
+-->
+
+<div id="viewport">
+  <div id="stage">
+
+    <!-- 01 -->
+    <section class="slide" data-part="Bài 15">
+      <div class="slide-z split wide-left">
+        <div>
+          <div class="kicker">Tin học 6 · Chủ đề 6 · Giải quyết vấn đề với sự trợ giúp của máy tính</div>
+          <h1 style="font-size:80px">ALGORITHMS</h1>
+          <p class="sub" style="font-size:36px;font-style:normal;font-weight:800;color:var(--blue-deep)">Bài 15 — Thuật toán</p>
+          <p class="lead-vi vi mt">2 tiết · Đầu vào, đầu ra, các bước;<br>mô tả bằng liệt kê và sơ đồ khối</p>
+        </div>
+        <div class="viz" style="font-size:150px;line-height:1.15;text-align:center">🧩</div>
+      </div>
+    </section>
+
+    <!-- 02 -->
+    <section class="slide" data-part="Mục tiêu">
+      <div class="slide-z">
+        <div class="kicker">Goals · Sau bài học, em có thể</div>
+        <h2>WHAT YOU WILL BE ABLE TO DO</h2>
+        <div class="bd">
+        <div class="cards xl g1">
+          <div class="card blue"><div class="num">1</div><div><div class="en">Say what an algorithm is</div><span class="vi">Nêu được khái niệm thuật toán và ví dụ minh hoạ.</span></div></div>
+          <div class="card amber"><div class="num">2</div><div><div class="en">Find input and output</div><span class="vi">Xác định được đầu vào, đầu ra của thuật toán.</span></div></div>
+          <div class="card green"><div class="num">3</div><div><div class="en">Describe it two ways</div><span class="vi">Mô tả thuật toán bằng liệt kê và bằng sơ đồ khối.</span></div></div>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 -->
+    <section class="slide" data-part="Khởi động">
+      <div class="slide-z">
+        <div class="kicker">Warm-up · Gấp hình trò chơi Đông – Tây – Nam – Bắc</div>
+        <h2>FOLD IT!</h2>
+        <p class="sub" style="font-size:25px">Lấy một tờ giấy hình vuông. Sắp đúng thứ tự rồi cùng gấp.</p>
+        <div class="bd">
+        <div class="ix" data-ix="order"><script type="application/json">{"items":["Gấp hai đường chéo của tờ giấy để tạo nếp, rồi mở ra","Gấp bốn góc của tờ giấy vào tâm","Lật mặt bên kia","Tiếp tục gấp bốn góc vào tâm","Luồn ngón tay vào bốn góc ở mặt dưới","Chỉnh sửa các nếp gấp"]}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 -->
+    <section class="slide" data-part="Khởi động">
+      <div class="slide-z">
+        <div class="kicker">Think · Đổi thứ tự thì sao?</div>
+        <h2>WHAT IF WE SKIP A STEP?</h2>
+        <div class="bd">
+        <div class="ix" data-ix="quiz"><script type="application/json">{"q":"Nếu bỏ qua bước “Lật mặt bên kia”, điều gì xảy ra?","ok":"Không nhận được hình trò chơi như mong muốn","no":["Vẫn được hình như cũ","Gấp nhanh hơn mà không sao","Tờ giấy tự lật"],"why":"Kết quả của bước trước ảnh hưởng đến bước sau. Vì vậy trình tự rất quan trọng."}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 -->
+    <section class="slide" data-part="1. Thuật toán">
+      <div class="slide-z">
+        <div class="kicker">Explore · Lật thẻ</div>
+        <h2>INPUT → STEPS → OUTPUT</h2>
+        <div class="bd">
+        <div class="ix" data-ix="flip"><script type="application/json">{"cards":[["📥","Input\u003cbr>Đầu vào","Những gì có \u003cb>trước khi\u003c/b> thực hiện.\u003cbr>VD: tờ giấy hình vuông"],["🧩","Algorithm\u003cbr>Thuật toán","Dãy chỉ dẫn \u003cb>rõ ràng, có trình tự\u003c/b> để giải quyết nhiệm vụ."],["📤","Output\u003cbr>Đầu ra","Kết quả nhận được \u003cb>sau khi\u003c/b> thực hiện.\u003cbr>VD: hình trò chơi"]]}</script></div>
+        <div class="callout green step"><div class="ico">🍳</div><div><div class="en">Thuật toán ở khắp nơi: công thức nấu ăn, cách giải một bài toán, quy trình gấp áo.</div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 -->
+    <section class="slide" data-part="1. Thuật toán">
+      <div class="slide-z">
+        <div class="kicker">Practice · Vào hay ra?</div>
+        <h2>INPUT OR OUTPUT?</h2>
+        <div class="bd">
+        <div class="ix" data-ix="sort"><script type="application/json">{"bins":[["📥 Đầu vào",""],["📤 Đầu ra",""]],"items":[["Hai số a, b (tính trung bình cộng)",0],["Trung bình cộng của a và b",1],["Xoài, sữa chua, mật ong",0],["Kem sữa chua xoài",1],["Hai số tự nhiên a và b (tìm ƯCLN)",0],["Ước chung lớn nhất của a và b",1]]}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 -->
+    <section class="slide" data-part="1. Thuật toán">
+      <div class="slide-z">
+        <div class="kicker">Check · Câu nào là thuật toán?</div>
+        <h2>IS IT CLEAR ENOUGH?</h2>
+        <div class="bd">
+        <div class="ix" data-ix="tf"><script type="application/json">{"rows":[["“Nấu ăn cho ngon vào!”",false,"Không có bước cụ thể."],["“Bật bếp → đun sôi nước → thả mì → chờ 3 phút → tắt bếp”",true],["Thuật toán có đầu ra là kết quả sau khi thực hiện các bước",true],["Đổi thứ tự các bước tuỳ ý thì kết quả không đổi",false]]}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 08 -->
+    <section class="slide notes" data-part="Ghi nhớ">
+      <div class="slide-z">
+        <div class="notes-head"><div class="icon">📓</div><div><div class="t-en">CORE NOTES</div><div class="t-vi">Ghi nhớ cốt lõi — Thuật toán</div></div><div class="pg">1/1</div></div>
+        <ol class="core"><li><span class="rn">1</span><div class="en"><span class="k">Thuật toán (algorithm)</span> là dãy các <span class="k">chỉ dẫn rõ ràng, có trình tự</span> sao cho khi thực hiện chúng, ta giải quyết được vấn đề hoặc nhiệm vụ đã cho.</div></li><li><span class="rn">2</span><div class="en"><span class="k">Đầu vào (Input)</span>: dữ liệu ban đầu. <span class="k">Đầu ra (Output)</span>: kết quả nhận được.</div></li></ol>
+      </div>
+    </section>
+
+    <!-- 09 -->
+    <section class="slide" data-part="2. Mô tả thuật toán">
+      <div class="slide-z">
+        <div class="kicker">Two ways · Hai cách mô tả</div>
+        <h2>LIST OR FLOWCHART</h2>
+        <div class="bd">
+        <div class="cards g2">
+          <div class="card blue step"><div class="ico">📋</div><div><div class="en">Liệt kê các bước</div><span class="vi">Dùng ngôn ngữ tự nhiên: Bước 1, Bước 2…<br>Dễ viết, gần với lời nói</span></div></div>
+          <div class="card amber step"><div class="ico">🔀</div><div><div class="en">Sơ đồ khối (Flowchart)</div><span class="vi">Dùng hình và mũi tên chỉ hướng thực hiện<br>Nhìn là thấy đường đi, ai cũng hiểu</span></div></div>
+        </div>
+        <div class="callout  step"><div class="ico">🌏</div><div><div class="en">Sơ đồ khối giúp người nói tiếng khác nhau vẫn hiểu cùng một thuật toán.</div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10 -->
+    <section class="slide" data-part="2. Mô tả thuật toán">
+      <div class="slide-z">
+        <div class="kicker">Shapes · Quy ước trong sơ đồ khối</div>
+        <h2>WHAT DOES EACH SHAPE MEAN?</h2>
+        <div class="bd">
+        <div class="ix" data-ix="match"><script type="application/json">{"pairs":[["\u003csvg width=\"120\" height=\"46\">\u003cellipse cx=\"60\" cy=\"23\" rx=\"56\" ry=\"20\" fill=\"#f9c9d2\" stroke=\"#12233b\" stroke-width=\"2\"/>\u003c/svg>","Bắt đầu hoặc Kết thúc"],["\u003csvg width=\"120\" height=\"46\">\u003cpath d=\"M22 4H116L98 42H4Z\" fill=\"#bfe6da\" stroke=\"#12233b\" stroke-width=\"2\"/>\u003c/svg>","Đầu vào hoặc Đầu ra"],["\u003csvg width=\"120\" height=\"46\">\u003crect x=\"6\" y=\"5\" width=\"108\" height=\"36\" fill=\"#fff6cf\" stroke=\"#12233b\" stroke-width=\"2\"/>\u003c/svg>","Bước xử lí"],["\u003csvg width=\"120\" height=\"46\">\u003cpath d=\"M60 2L116 23L60 44L4 23Z\" fill=\"#cfe8b5\" stroke=\"#12233b\" stroke-width=\"2\"/>\u003c/svg>","Bước kiểm tra điều kiện"],["\u003csvg width=\"120\" height=\"46\">\u003cpath d=\"M60 4V36M48 26L60 40L72 26\" fill=\"none\" stroke=\"#12233b\" stroke-width=\"4\"/>\u003c/svg>","Chỉ hướng thực hiện tiếp theo"]]}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11 -->
+    <section class="slide" data-part="2. Mô tả thuật toán">
+      <div class="slide-z">
+        <div class="kicker">Lab · Chạy sơ đồ khối từng bước</div>
+        <h2>BE THE COMPUTER</h2>
+        <p class="sub" style="font-size:25px">Sơ đồ khối này làm gì? Bấm “Từng bước” và theo dõi giá trị của a, b, Tổng.</p>
+        <div class="bd">
+        <div class="ix" data-ix="flow"><script type="application/json">{"prog":"sum"}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 12 -->
+    <section class="slide" data-part="2. Mô tả thuật toán">
+      <div class="slide-z">
+        <div class="kicker">Puzzle · Tính trung bình cộng của a và b</div>
+        <h2>REBUILD THE FLOWCHART</h2>
+        <div class="bd">
+        <div class="ix" data-ix="order"><script type="application/json">{"items":["Bắt đầu","Nhập giá trị a, giá trị b","Tổng ← a + b","Trung bình cộng ← Tổng : 2","Thông báo giá trị trung bình cộng","Kết thúc"],"why":"Đầu vào: a, b. Đầu ra: trung bình cộng của a và b."}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 13 -->
+    <section class="slide" data-part="2. Mô tả thuật toán">
+      <div class="slide-z">
+        <div class="kicker">Check · Mũi tên</div>
+        <h2>WHICH SENTENCE IS WRONG?</h2>
+        <div class="bd">
+        <div class="ix" data-ix="quiz"><script type="application/json">{"q":"Câu nào SAI khi nói về mũi tên trong sơ đồ khối?","ok":"Mũi tên chỉ để nối các hình cho đẹp","no":["Mũi tên cho thấy hướng đi","Mũi tên chỉ bước thực hiện tiếp theo","Đổi hướng mũi tên là đổi thuật toán"],"why":"Mũi tên chỉ trình tự thực hiện, rất quan trọng."}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 14 -->
+    <section class="slide notes" data-part="Ghi nhớ">
+      <div class="slide-z">
+        <div class="notes-head"><div class="icon">📓</div><div><div class="t-en">CORE NOTES</div><div class="t-vi">Ghi nhớ cốt lõi — Mô tả thuật toán</div></div><div class="pg">1/1</div></div>
+        <ol class="core"><li><span class="rn">1</span><div class="en">Có hai cách mô tả thuật toán: <span class="k">liệt kê các bước</span> bằng ngôn ngữ tự nhiên và dùng <span class="k">sơ đồ khối</span>.</div></li><li><span class="rn">2</span><div class="en"><span class="k">Sơ đồ khối</span> gồm các hình mô tả các bước và mũi tên chỉ hướng thực hiện.</div></li><li><span class="rn">3</span><div class="en">Hình elip: bắt đầu, kết thúc · Hình bình hành: vào, ra · Hình chữ nhật: xử lí · Hình thoi: kiểm tra điều kiện.</div></li></ol>
+      </div>
+    </section>
+
+    <!-- 15 -->
+    <section class="slide" data-part="Luyện tập">
+      <div class="slide-z">
+        <div class="kicker">Group work · Kem sữa chua xoài</div>
+        <h2>FROM RECIPE TO FLOWCHART</h2>
+        <div class="bd">
+        <div style="display:grid;grid-template-columns:1fr 290px;gap:24px;align-items:center"><ol class="todo"><li><div><div class="en">Tìm đầu vào, đầu ra của công thức 7 bước</div><span class="vi">Đầu vào: xoài, sữa chua, mật ong. Đầu ra: kem sữa chua xoài.</span></div></li><li><div><div class="en">Vẽ sơ đồ khối trên giấy A3</div><span class="vi">Dùng đúng hình theo quy ước.</span></div></li><li><div><div class="en">Đổi bài với nhóm khác</div><span class="vi">Đi theo mũi tên: có bị “lạc đường” không?</span></div></li></ol><div class="timer step" data-min="12"><div class="t" style="font-size:86px">12:00</div><div class="l">Bấm để dừng</div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 16 -->
+    <section class="slide" data-part="Đấu trường">
+      <div class="slide-z">
+        <div class="kicker">Game · Đấu trường hai đội</div>
+        <h2>OPEN THE DOORS!</h2>
+        <p class="sub" style="font-size:25px">Hai đội lần lượt mở ô. Đúng ngay: 10 điểm · đúng sau khi thử lại: 5 điểm.</p>
+        <div class="bd">
+        <div class="ix" data-ix="arena"><script type="application/json">{"qs":[{"q":"Thuật toán là gì?","ok":"Dãy chỉ dẫn rõ ràng, có trình tự để giải quyết nhiệm vụ","no":["Một phần mềm","Kết quả của phép tính","Dữ liệu ban đầu"],"why":""},{"q":"Hình thoi trong sơ đồ khối biểu diễn…","ok":"Kiểm tra điều kiện","no":["Bắt đầu","Đầu ra","Xử lí"],"why":""},{"q":"Hình elip biểu diễn…","ok":"Bắt đầu hoặc kết thúc","no":["Đầu vào","Điều kiện","Xử lí"],"why":""},{"q":"Đầu vào của thuật toán tính diện tích hình chữ nhật là…","ok":"Chiều dài và chiều rộng","no":["Diện tích","Chu vi","Màu của hình"],"why":""},{"q":"Đầu ra của thuật toán tìm số lớn hơn trong hai số a, b là…","ok":"Số lớn hơn","no":["Hai số a, b","Tổng a + b","Số bé hơn"],"why":""},{"q":"“Tổng ← a + b” nên đặt trong hình nào?","ok":"Hình chữ nhật","no":["Hình elip","Hình thoi","Mũi tên"],"why":""},{"q":"Hai cách mô tả thuật toán là…","ok":"Liệt kê các bước và sơ đồ khối","no":["Hát và vẽ","Bảng và biểu đồ","Đoán và thử"],"why":""},{"q":"Vì sao thứ tự các bước quan trọng?","ok":"Đổi thứ tự có thể cho kết quả sai","no":["Để viết cho đẹp","Vì máy tính thích thế","Thật ra không quan trọng"],"why":""}]}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 17 -->
+    <section class="slide" data-part="Tổng kết">
+      <div class="slide-z">
+        <div class="kicker">Wrap-up · Hôm nay em đã học</div>
+        <h2>TODAY I LEARNED…</h2>
+        <div class="bd">
+        <div class="cards g2">
+          <div class="card blue"><div class="num">1</div><div><div class="en">Algorithm</div><span class="vi">Dãy chỉ dẫn rõ ràng, có trình tự</span></div></div>
+          <div class="card blue"><div class="num">2</div><div><div class="en">Input → Output</div><span class="vi">Có gì trước, được gì sau</span></div></div>
+          <div class="card blue"><div class="num">3</div><div><div class="en">Flowchart</div><span class="vi">Mỗi hình một ý nghĩa</span></div></div>
+          <div class="card blue"><div class="num">4</div><div><div class="en">Order matters</div><span class="vi">Đổi thứ tự là đổi kết quả</span></div></div>
+        </div>
+        <div class="frame step" style="margin-top:14px"><div class="en" style="font-size:26px">🗣 Kể lại cho bạn bên cạnh trong 30 giây: điều quan trọng nhất hôm nay là gì?</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 18 -->
+    <section class="slide" data-part="Về nhà">
+      <div class="slide-z">
+        <div class="kicker">Homework · Vận dụng</div>
+        <h2>YOUR TURN</h2>
+        <div class="bd">
+        <div class="cards g2">
+          <div class="card blue"><div class="num">1</div><div><div class="en">Tính điểm trung bình ba môn Toán, Văn, Ngoại ngữ</div><span class="vi">Mô tả theo hai cách: liệt kê các bước và sơ đồ khối.</span></div></div>
+          <div class="card amber"><div class="num">2</div><div><div class="en">Thuật toán nhà em</div><span class="vi">Viết các bước của một việc em làm mỗi ngày. Nhờ người thân làm đúng y như em viết!</span></div></div>
+        </div>
+        <div class="next-up"><div class="en">Next: Lesson 16 — Control Structures 🔁</div><span class="vi">Bài 16: Các cấu trúc điều khiển.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HUD -->
+    <div id="hud">
+      <span id="part-label">Bài 15</span>
+      <div id="ticks"></div>
+      <span id="more-hint" hidden>▼ more</span>
+      <span id="reveal-hint" hidden></span>
+      <span id="counter">01 / 18</span>
+    </div>
+    <div id="help">← → chuyển slide · F toàn màn hình<br>+ − 0 zoom · M âm thanh</div>
+
+  </div>
+</div>
+
+<div id="zoombar">
+  <button id="fsBtn" title="Toàn màn hình (F)">⛶</button>
+  <span class="zsep"></span>
+  <button id="zMinus" title="Thu nhỏ (−)">A−</button>
+  <input type="range" id="zRange" min="80" max="170" step="10" value="100" aria-label="Zoom">
+  <button id="zPlus" title="Phóng to (+)">A+</button>
+  <span id="zVal">100%</span>
+  <button id="zReset" title="Về 100% (phím 0)">100%</button>
+  <button id="zPin" title="Ghim thanh zoom (Z)">📌</button>
+</div>
+<div id="ztoast"></div>
+
+<script src="../../assets/lesson/interact.js"></script>
+<script src="../../assets/lesson/sims.js"></script>
+<script src="../../assets/lesson/slides.js"></script>
+<script src="../../assets/js/promo-banner.js" defer></script>
+</body>
+</html>

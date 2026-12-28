@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Use a Template · Tin học 8 — Bài 11a</title>
+<meta name="description" content="Bài giảng tương tác Tin học 8, Bài 11a: Sử dụng bản mẫu tạo bài trình chiếu (Kết nối tri thức với cuộc sống).">
+<link rel="stylesheet" href="../../assets/lesson/styles.css">
+<link rel="stylesheet" href="../../assets/lesson/interact.css">
+</head>
+<body>
+<!--
+  TIN HỌC 8 · BÀI 11A — SỬ DỤNG BẢN MẪU TẠO BÀI TRÌNH CHIẾU
+  PPCT (KHDH 2026–2027): 1 tiết · tiết 23 · tuần 23
+  Nguồn: KHBD Tin học 8 trong KHDH-2026 (SGK Kết nối tri thức với cuộc sống).
+  Trang này là BẢN GỐC, sửa trực tiếp tại đây. Giao diện và bộ tương tác dùng chung: assets/lesson/.
+  Mỗi hoạt động là một khối JSON trong <div class="ix">: sửa câu hỏi, đáp án ngay trong khối đó.
+  Phím: → PageDown Space = tiếp · ← PageUp = lùi · F toàn màn hình · + − 0 zoom · Z ghim zoom · M tắt/bật tiếng.
+-->
+
+<div id="viewport">
+  <div id="stage">
+
+    <!-- 01 -->
+    <section class="slide" data-part="Bài 11a">
+      <div class="slide-z split wide-left">
+        <div>
+          <div class="kicker">Tin học 8 · Chủ đề 4 · Ứng dụng tin học</div>
+          <h1 style="font-size:80px">USE A TEMPLATE</h1>
+          <p class="sub" style="font-size:36px;font-style:normal;font-weight:800;color:var(--blue-deep)">Bài 11a — Sử dụng bản mẫu tạo bài trình chiếu</p>
+          <p class="lead-vi vi mt">1 tiết · Bản mẫu, đường liên kết video<br>và xuất bài thành phim</p>
+        </div>
+        <div class="viz" style="font-size:150px;line-height:1.15;text-align:center">🧰</div>
+      </div>
+    </section>
+
+    <!-- 02 -->
+    <section class="slide" data-part="Mục tiêu">
+      <div class="slide-z">
+        <div class="kicker">Goals · Sau bài học, em có thể</div>
+        <h2>WHAT YOU WILL BE ABLE TO DO</h2>
+        <div class="bd">
+        <div class="cards xl g1">
+          <div class="card blue"><div class="num">1</div><div><div class="en">Know what a template is</div><span class="vi">Phân biệt được bản mẫu và mẫu định dạng.</span></div></div>
+          <div class="card amber"><div class="num">2</div><div><div class="en">Start from a template</div><span class="vi">Sử dụng được bản mẫu để tạo bài trình chiếu.</span></div></div>
+          <div class="card green"><div class="num">3</div><div><div class="en">Link and export</div><span class="vi">Đặt đường liên kết đến video, lưu bài thành tệp video.</span></div></div>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 -->
+    <section class="slide" data-part="Khởi động">
+      <div class="slide-z">
+        <div class="kicker">Warm-up · Còn 30 phút nữa là nộp bài!</div>
+        <h2>START FROM ZERO?</h2>
+        <div class="bd">
+        <div class="chat"><div class="say "><div class="who">An</div><div class="bub">Tớ phải làm album ảnh sinh nhật tặng bà, mà chưa biết bố trí thế nào.</div></div><div class="say b step"><div class="who">Minh</div><div class="bub">Tự thiết kế từng trang thì lâu lắm.</div></div><div class="say c step"><div class="who">Khoa</div><div class="bub">Phần mềm có sẵn <b>bản mẫu</b> album ảnh đấy, chỉ việc thay ảnh và chữ!</div></div></div>
+        <div class="callout amber step"><div class="ico">🏠</div><div><div class="en">Bản mẫu giống như ngôi nhà đã xây sẵn: em chỉ cần chọn và trang trí lại.</div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 -->
+    <section class="slide" data-part="1. Bản mẫu">
+      <div class="slide-z">
+        <div class="kicker">Compare · Bản mẫu và mẫu định dạng</div>
+        <h2>TEMPLATE OR THEME?</h2>
+        <div class="bd">
+        <table class="big"><tr><th></th><th>🧰 Bản mẫu (Template)</th><th>🎨 Mẫu định dạng (Theme)</th></tr><tr class="step"><td>Màu, phông chữ, hiệu ứng</td><td>Có</td><td>Có</td></tr><tr class="step"><td>Bố cục, kiểu nền các trang</td><td>Có</td><td>Có một phần</td></tr><tr class="step"><td>Nội dung gợi ý</td><td><b>Có</b></td><td><b>Không</b></td></tr><tr class="step"><td>Tìm ở đâu?</td><td>File → New</td><td>Design → Themes</td></tr></table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 -->
+    <section class="slide" data-part="1. Bản mẫu">
+      <div class="slide-z">
+        <div class="kicker">Sort · Nó thuộc về đâu?</div>
+        <h2>WHO AM I?</h2>
+        <div class="bd">
+        <div class="ix" data-ix="sort"><script type="application/json">{"bins":[["🧰 Bản mẫu",""],["🎨 Mẫu định dạng",""]],"items":[["Tệp có phần mở rộng .potx",0],["Có sẵn nội dung gợi ý: “Tên bạn”, “Ngày sinh nhật”",0],["Chọn ở Design → Themes",1],["Tìm theo từ khoá trong File → New",0],["Chỉ gồm màu sắc, phông chữ, hiệu ứng",1]]}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 -->
+    <section class="slide notes" data-part="Ghi nhớ">
+      <div class="slide-z">
+        <div class="notes-head"><div class="icon">📓</div><div><div class="t-en">CORE NOTES</div><div class="t-vi">Ghi nhớ cốt lõi — Bản mẫu trong phần mềm trình chiếu</div></div><div class="pg">1/1</div></div>
+        <ol class="core"><li><span class="rn">1</span><div class="en"><span class="k">Bản mẫu (template)</span> là bản thiết kế của một hoặc một nhóm trang chiếu, lưu dưới dạng tệp <span class="k">.potx</span>.</div></li><li><span class="rn">2</span><div class="en">Bản mẫu chứa bố cục, màu sắc, phông chữ, hiệu ứng, kiểu nền và cả <span class="k">nội dung gợi ý</span>.</div></li><li><span class="rn">3</span><div class="en">Dùng bản mẫu giúp bài <span class="k">thống nhất, chuyên nghiệp</span>, tiết kiệm thời gian; có thể chỉnh sửa, chia sẻ, tái sử dụng.</div></li></ol>
+      </div>
+    </section>
+
+    <!-- 07 -->
+    <section class="slide" data-part="2. Cách làm">
+      <div class="slide-z">
+        <div class="kicker">Steps · Dùng bản mẫu</div>
+        <h2>FROM TEMPLATE TO YOUR DECK</h2>
+        <div class="bd">
+        <div class="ix" data-ix="order"><script type="application/json">{"items":["Mở phần mềm, chọn File → New","Gõ từ khoá (ví dụ: photo album) hoặc chọn mẫu có sẵn","Xem trước rồi nháy Create","Thay chữ, ảnh gợi ý bằng nội dung của em","Xoá trang thừa, lưu tệp"],"why":"Tìm trực tuyến cần có mạng; không có mạng thì dùng mẫu có sẵn trong máy."}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 08 -->
+    <section class="slide" data-part="2. Cách làm">
+      <div class="slide-z">
+        <div class="kicker">Tools · Liên kết và xuất video</div>
+        <h2>LINK IT, EXPORT IT</h2>
+        <div class="bd">
+        <div class="ix" data-ix="match"><script type="application/json">{"pairs":[["Liên kết chữ hoặc ảnh đến video","Insert → Link, dán địa chỉ"],["Chèn video trong máy","Insert → Video"],["Lưu bài thành phim","File → Save As → .mp4 hoặc .wmv"],["Lưu bài làm mẫu cho lần sau","File → Save As → .potx"]]}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 09 -->
+    <section class="slide" data-part="2. Cách làm">
+      <div class="slide-z">
+        <div class="kicker">EQ · Dùng mẫu có phải là gian lận?</div>
+        <h2>YOUR OWN VOICE</h2>
+        <div class="bd">
+        <div class="ix" data-ix="quiz"><script type="application/json">{"q":"Bạn em tải một bài trình chiếu trên mạng, đổi tên tác giả rồi nộp. Điều này khác dùng bản mẫu ở chỗ nào?","ok":"Bản mẫu cho phép dùng thiết kế; còn nội dung phải là của mình","no":["Không khác gì cả","Dùng bản mẫu mới là sai","Chỉ sai khi bị phát hiện"],"why":"Tôn trọng công sức người khác: dùng mẫu được phép, ghi nguồn khi mượn nội dung."}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10 -->
+    <section class="slide" data-part="3. Thực hành">
+      <div class="slide-z">
+        <div class="kicker">On the computer · Album ảnh tặng người thân</div>
+        <h2>MAKE A GIFT</h2>
+        <div class="bd">
+        <div style="display:grid;grid-template-columns:1fr 290px;gap:24px;align-items:center"><ol class="todo"><li><div><div class="en">File → New, tìm bản mẫu album ảnh</div></div></li><li><div><div class="en">Thay ảnh, lời chúc của em</div><span class="vi">Ít nhất 5 trang</span></div></li><li><div><div class="en">Đặt một liên kết đến video em chọn cùng thầy cô</div><span class="vi">Kiểm tra bản quyền và nội dung</span></div></li><li><div><div class="en">Lưu .pptx và xuất .mp4</div></div></li></ol><div class="timer step" data-min="22"><div class="t" style="font-size:86px">22:00</div><div class="l">Bấm để dừng</div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11 -->
+    <section class="slide" data-part="Đấu trường">
+      <div class="slide-z">
+        <div class="kicker">Game · Đấu trường hai đội</div>
+        <h2>OPEN THE DOORS!</h2>
+        <p class="sub" style="font-size:25px">Hai đội lần lượt mở ô. Đúng ngay: 10 điểm · đúng sau khi thử lại: 5 điểm.</p>
+        <div class="bd">
+        <div class="ix" data-ix="arena"><script type="application/json">{"qs":[{"q":"Tệp bản mẫu có phần mở rộng…","ok":".potx","no":[".pptx",".mp4",".docx"],"why":""},{"q":"Mở bản mẫu bằng cách chọn…","ok":"File → New","no":["Insert → Text","Design → Variants","View → Zoom"],"why":""},{"q":"Bản mẫu khác mẫu định dạng ở chỗ có thêm…","ok":"Nội dung gợi ý","no":["Phông chữ","Màu sắc","Hiệu ứng"],"why":""},{"q":"Template trong tiếng Việt là…","ok":"Bản mẫu","no":["Trang chiếu","Chân trang","Hiệu ứng"],"why":""},{"q":"Lưu bài thành video chọn kiểu tệp…","ok":"MPEG-4 (.mp4)","no":["PDF","PNG","XLSX"],"why":""},{"q":"Tìm bản mẫu album ảnh nhanh nhất bằng cách…","ok":"Gõ từ khoá vào ô tìm kiếm trong File → New","no":["Vẽ từng trang","Lật từng mẫu một","Mở Excel"],"why":""},{"q":"Sau khi chọn mẫu, em cần…","ok":"Thay nội dung gợi ý bằng nội dung của mình","no":["Nộp luôn","Xoá hết các trang","Đổi tên máy"],"why":""},{"q":"Lợi ích của bản mẫu KHÔNG gồm…","ok":"Tự viết nội dung hoàn chỉnh cho em","no":["Tiết kiệm thời gian","Giao diện thống nhất","Tái sử dụng được"],"why":""}]}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 12 -->
+    <section class="slide" data-part="Tổng kết">
+      <div class="slide-z">
+        <div class="kicker">Wrap-up · Hôm nay em đã học</div>
+        <h2>TODAY I LEARNED…</h2>
+        <div class="bd">
+        <div class="cards g2">
+          <div class="card blue"><div class="num">1</div><div><div class="en">Template</div><span class="vi">Thiết kế + nội dung gợi ý (.potx)</span></div></div>
+          <div class="card blue"><div class="num">2</div><div><div class="en">File → New</div><span class="vi">Tìm mẫu theo từ khoá</span></div></div>
+          <div class="card blue"><div class="num">3</div><div><div class="en">Link & Video</div><span class="vi">Insert → Link; lưu .mp4</span></div></div>
+          <div class="card blue"><div class="num">4</div><div><div class="en">Be honest</div><span class="vi">Mẫu thì mượn, nội dung là của em</span></div></div>
+        </div>
+        <div class="frame step" style="margin-top:14px"><div class="en" style="font-size:26px">🗣 Kể lại cho bạn bên cạnh trong 30 giây: điều quan trọng nhất hôm nay là gì?</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 13 -->
+    <section class="slide" data-part="Về nhà">
+      <div class="slide-z">
+        <div class="kicker">Homework · Vận dụng</div>
+        <h2>YOUR TURN</h2>
+        <div class="bd">
+        <div class="cards g2">
+          <div class="card blue"><div class="num">1</div><div><div class="en">Hoàn thành album ảnh</div><span class="vi">Tặng một người thân và ghi lại cảm xúc của người nhận.</span></div></div>
+          <div class="card amber"><div class="num">2</div><div><div class="en">Tạo bản mẫu của lớp</div><span class="vi">Thiết kế 3 trang mẫu, lưu .potx cho cả lớp dùng chung.</span></div></div>
+        </div>
+        <div class="next-up"><div class="en">Next: Lesson 12 — From Algorithm to Program 🐞</div><span class="vi">Bài 12: Từ thuật toán đến chương trình.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HUD -->
+    <div id="hud">
+      <span id="part-label">Bài 11a</span>
+      <div id="ticks"></div>
+      <span id="more-hint" hidden>▼ more</span>
+      <span id="reveal-hint" hidden></span>
+      <span id="counter">01 / 13</span>
+    </div>
+    <div id="help">← → chuyển slide · F toàn màn hình<br>+ − 0 zoom · M âm thanh</div>
+
+  </div>
+</div>
+
+<div id="zoombar">
+  <button id="fsBtn" title="Toàn màn hình (F)">⛶</button>
+  <span class="zsep"></span>
+  <button id="zMinus" title="Thu nhỏ (−)">A−</button>
+  <input type="range" id="zRange" min="80" max="170" step="10" value="100" aria-label="Zoom">
+  <button id="zPlus" title="Phóng to (+)">A+</button>
+  <span id="zVal">100%</span>
+  <button id="zReset" title="Về 100% (phím 0)">100%</button>
+  <button id="zPin" title="Ghim thanh zoom (Z)">📌</button>
+</div>
+<div id="ztoast"></div>
+
+<script src="../../assets/lesson/interact.js"></script>
+<script src="../../assets/lesson/sims.js"></script>
+<script src="../../assets/lesson/slides.js"></script>
+<script src="../../assets/js/promo-banner.js" defer></script>
+</body>
+</html>

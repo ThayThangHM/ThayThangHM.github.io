@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Control Structures · Tin học 6 — Bài 16</title>
+<meta name="description" content="Bài giảng tương tác Tin học 6, Bài 16: Các cấu trúc điều khiển (Kết nối tri thức với cuộc sống).">
+<link rel="stylesheet" href="../../assets/lesson/styles.css">
+<link rel="stylesheet" href="../../assets/lesson/interact.css">
+</head>
+<body>
+<!--
+  TIN HỌC 6 · BÀI 16 — CÁC CẤU TRÚC ĐIỀU KHIỂN
+  PPCT (KHDH 2026–2027): 2 tiết (1 LT, 1 TH) · tiết 33, 34 · tuần 33, 34
+  Nguồn: SGK Tin học 6 KNTT tr.67–71 và KHBD Tin học 6.
+  Trang này là BẢN GỐC, sửa trực tiếp tại đây. Giao diện và bộ tương tác dùng chung: assets/lesson/.
+  Mỗi hoạt động là một khối JSON trong <div class="ix">: sửa câu hỏi, đáp án ngay trong khối đó.
+  Phím: → PageDown Space = tiếp · ← PageUp = lùi · F toàn màn hình · + − 0 zoom · Z ghim zoom · M tắt/bật tiếng.
+-->
+
+<div id="viewport">
+  <div id="stage">
+
+    <!-- 01 -->
+    <section class="slide" data-part="Bài 16">
+      <div class="slide-z split wide-left">
+        <div>
+          <div class="kicker">Tin học 6 · Chủ đề 6 · Giải quyết vấn đề với sự trợ giúp của máy tính</div>
+          <h1 style="font-size:80px">CONTROL STRUCTURES</h1>
+          <p class="sub" style="font-size:36px;font-style:normal;font-weight:800;color:var(--blue-deep)">Bài 16 — Các cấu trúc điều khiển</p>
+          <p class="lead-vi vi mt">2 tiết · Tuần tự, rẽ nhánh và lặp:<br>ba viên gạch của mọi thuật toán</p>
+        </div>
+        <div class="viz" style="font-size:150px;line-height:1.15;text-align:center">🔁</div>
+      </div>
+    </section>
+
+    <!-- 02 -->
+    <section class="slide" data-part="Mục tiêu">
+      <div class="slide-z">
+        <div class="kicker">Goals · Sau bài học, em có thể</div>
+        <h2>WHAT YOU WILL BE ABLE TO DO</h2>
+        <div class="bd">
+        <div class="cards xl g1">
+          <div class="card blue"><div class="num">1</div><div><div class="en">Name three structures</div><span class="vi">Biết cấu trúc tuần tự, rẽ nhánh và lặp.</span></div></div>
+          <div class="card amber"><div class="num">2</div><div><div class="en">Read flowcharts</div><span class="vi">Nhận ra và mô tả được mỗi cấu trúc bằng sơ đồ khối.</span></div></div>
+          <div class="card green"><div class="num">3</div><div><div class="en">Use them in real life</div><span class="vi">Dùng ba cấu trúc để diễn tả việc hằng ngày.</span></div></div>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 -->
+    <section class="slide" data-part="Khởi động">
+      <div class="slide-z">
+        <div class="kicker">Warm-up · Trò chơi Đúng – Sai trong 1 phút</div>
+        <h2>NOD OR SHAKE!</h2>
+        <p class="sub" style="font-size:25px">Một bạn đọc câu khẳng định; bạn kia gật đầu nếu đúng, lắc đầu nếu sai. Trả lời đúng được cộng 1 điểm.</p>
+        <div class="bd">
+        <div class="ix" data-ix="tf"><script type="application/json">{"rows":[["Mạng máy tính giúp dùng chung máy in",true],["Mật khẩu 123456 là mật khẩu mạnh",false],["Bảng giúp so sánh dữ liệu dễ hơn",true],["Thuật toán không cần thứ tự",false]],"labels":["🙂 Gật","🙃 Lắc"]}</script></div>
+        <div class="callout amber step"><div class="ico">🤔</div><div><div class="en">Khi nào được cộng điểm? Việc nào lặp đi lặp lại? Khi nào dừng?</div><span class="vi">Đúng thì cộng điểm · đọc phiếu và trả lời · dừng khi hết giờ</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 -->
+    <section class="slide" data-part="1. Tuần tự và rẽ nhánh">
+      <div class="slide-z">
+        <div class="kicker">Structure 1 · Cấu trúc tuần tự</div>
+        <h2>ONE AFTER ANOTHER</h2>
+        <div class="bd">
+        <div class="fig-side"><div>        <div class="cards g1">
+          <div class="card  step"><div class="ico">🪥</div><div><div class="en">Đánh răng</div><span class="vi">Lấy bàn chải → bóp kem → chải → súc miệng</span></div></div>
+          <div class="card  step"><div class="ico">🧼</div><div><div class="en">Rửa tay</div><span class="vi">Làm ướt → xoa xà phòng → rửa sạch → lau khô</span></div></div>
+        </div>        <div class="callout  step"><div class="ico">➡️</div><div><div class="en">Các lệnh được thực hiện lần lượt từ đầu đến cuối.</div></div></div></div><div class="fig"><svg viewBox="0 0 260 300" style="width:100%;max-height:300px" role="img" aria-label="Cấu trúc tuần tự: lệnh 1, lệnh 2, lệnh 3"><defs><marker id="ah" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#12233b"/></marker></defs><g font-family="sans-serif" font-size="19" font-weight="700" text-anchor="middle" fill="#12233b"><path d="M130 5V28" fill="none" stroke="#12233b" stroke-width="3" marker-end="url(#ah)"/><rect x="55" y="30" width="150" height="44" fill="#fff6cf" stroke="#12233b" stroke-width="2"/><text x="130" y="59">Lệnh 1</text><path d="M130 74V106" fill="none" stroke="#12233b" stroke-width="3" marker-end="url(#ah)"/><rect x="55" y="108" width="150" height="44" fill="#fff6cf" stroke="#12233b" stroke-width="2"/><text x="130" y="137">Lệnh 2</text><path d="M130 152V184" fill="none" stroke="#12233b" stroke-width="3" marker-end="url(#ah)"/><rect x="55" y="186" width="150" height="44" fill="#fff6cf" stroke="#12233b" stroke-width="2"/><text x="130" y="215">Lệnh 3</text><path d="M130 230V290" fill="none" stroke="#12233b" stroke-width="3" marker-end="url(#ah)"/></g></svg><div class="en">Sequence</div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 -->
+    <section class="slide" data-part="1. Tuần tự và rẽ nhánh">
+      <div class="slide-z">
+        <div class="kicker">Structure 2 · Cấu trúc rẽ nhánh</div>
+        <h2>IF … THEN …</h2>
+        <div class="bd">
+        <div class="figs g2"><div class="fig step"><svg viewBox="0 0 300 300" style="width:100%;max-height:300px" role="img" aria-label="Rẽ nhánh dạng thiếu"><defs><marker id="ah" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#12233b"/></marker></defs><g font-family="sans-serif" font-size="19" font-weight="700" text-anchor="middle" fill="#12233b"><path d="M170 5V38" fill="none" stroke="#12233b" stroke-width="3" marker-end="url(#ah)"/><path d="M170 41L255 78L170 115L85 78Z" fill="#cfe8b5" stroke="#12233b" stroke-width="2"/><text x="170" y="85">Điều kiện</text><path d="M85 78H60V158" fill="none" stroke="#12233b" stroke-width="3" marker-end="url(#ah)"/><rect x="10" y="160" width="120" height="44" fill="#fff6cf" stroke="#12233b" stroke-width="2"/><text x="70" y="189">Lệnh</text><path d="M70 204V245H164" fill="none" stroke="#12233b" stroke-width="3" marker-end="url(#ah)"/><path d="M170 115V292" fill="none" stroke="#12233b" stroke-width="3" marker-end="url(#ah)"/><text x="60" y="66">Đúng</text><text x="196" y="140">Sai</text></g></svg><div class="en">Dạng thiếu</div><span class="vi">Nếu điều kiện đúng thì thực hiện Lệnh. Sai thì bỏ qua.</span></div><div class="fig step"><svg viewBox="0 0 360 300" style="width:100%;max-height:300px" role="img" aria-label="Rẽ nhánh dạng đủ"><defs><marker id="ah" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#12233b"/></marker></defs><g font-family="sans-serif" font-size="19" font-weight="700" text-anchor="middle" fill="#12233b"><path d="M180 5V38" fill="none" stroke="#12233b" stroke-width="3" marker-end="url(#ah)"/><path d="M180 41L265 78L180 115L95 78Z" fill="#cfe8b5" stroke="#12233b" stroke-width="2"/><text x="180" y="85">Điều kiện</text><path d="M95 78H70V158" fill="none" stroke="#12233b" stroke-width="3" marker-end="url(#ah)"/><path d="M265 78H290V158" fill="none" stroke="#12233b" stroke-width="3" marker-end="url(#ah)"/><rect x="10" y="160" width="124" height="44" fill="#fff6cf" stroke="#12233b" stroke-width="2"/><text x="72" y="189">Lệnh 1</text><rect x="226" y="160" width="124" height="44" fill="#fff6cf" stroke="#12233b" stroke-width="2"/><text x="288" y="189">Lệnh 2</text><path d="M72 204V245H288V204" fill="none" stroke="#12233b" stroke-width="3"/><path d="M180 245V292" fill="none" stroke="#12233b" stroke-width="3" marker-end="url(#ah)"/><text x="66" y="62">Đúng</text><text x="292" y="62">Sai</text></g></svg><div class="en">Dạng đủ</div><span class="vi">Nếu đúng thì thực hiện Lệnh 1, nếu sai thì thực hiện Lệnh 2.</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 -->
+    <section class="slide" data-part="1. Tuần tự và rẽ nhánh">
+      <div class="slide-z">
+        <div class="kicker">Practice · Dạng thiếu hay dạng đủ?</div>
+        <h2>ONE PATH OR TWO?</h2>
+        <p class="sub" style="font-size:25px">Mẹo: tìm xem khi điều kiện SAI có việc gì để làm không.</p>
+        <div class="bd">
+        <div class="ix" data-ix="sort"><script type="application/json">{"bins":[["Dạng thiếu","Sai thì bỏ qua"],["Dạng đủ","Sai thì làm việc khác"]],"items":[["Nếu trả lời đúng thì cộng 1 điểm",0],["Nếu đúng thì gật đầu, không thì lắc đầu",1],["Nếu trời mưa thì em không đi đá bóng",0],["Nếu mưa thì mặc áo mưa, không thì đội mũ",1],["Nếu tổng tiền trên 200 nghìn thì được giảm giá",0],["Nếu số chia hết cho 2 thì báo “chẵn”, còn lại báo “lẻ”",1]]}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 -->
+    <section class="slide" data-part="1. Tuần tự và rẽ nhánh">
+      <div class="slide-z">
+        <div class="kicker">Lab · Tìm số lớn hơn</div>
+        <h2>FOLLOW THE BRANCH</h2>
+        <p class="sub" style="font-size:25px">Đổi a, b và đoán xem thuật toán sẽ đi nhánh nào.</p>
+        <div class="bd">
+        <div class="ix" data-ix="flow"><script type="application/json">{"prog":"max","ask":"🎯 Chạy một lần với a &gt; b và một lần với a &lt; b. Nhánh nào được đi qua?"}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 08 -->
+    <section class="slide notes" data-part="Ghi nhớ">
+      <div class="slide-z">
+        <div class="notes-head"><div class="icon">📓</div><div><div class="t-en">CORE NOTES</div><div class="t-vi">Ghi nhớ cốt lõi — Tuần tự và rẽ nhánh</div></div><div class="pg">1/1</div></div>
+        <ol class="core"><li><span class="rn">1</span><div class="en"><span class="k">Tuần tự</span>: thực hiện lần lượt các lệnh từ bắt đầu đến kết thúc.</div></li><li><span class="rn">2</span><div class="en"><span class="k">Rẽ nhánh dạng thiếu</span>: Nếu điều kiện đúng thì thực hiện Lệnh.</div></li><li><span class="rn">3</span><div class="en"><span class="k">Rẽ nhánh dạng đủ</span>: Nếu điều kiện đúng thì thực hiện Lệnh 1, nếu sai thì thực hiện Lệnh 2.</div></li></ol>
+      </div>
+    </section>
+
+    <!-- 09 -->
+    <section class="slide" data-part="2. Cấu trúc lặp">
+      <div class="slide-z">
+        <div class="kicker">Structure 3 · Cấu trúc lặp</div>
+        <h2>DO IT AGAIN!</h2>
+        <div class="bd">
+        <div class="fig-side" style="grid-template-columns:1.1fr .9fr"><div>        <div class="cards g1">
+          <div class="card  step"><div class="ico">🥣</div><div><div class="en">Ăn cơm</div><span class="vi">Chừng nào còn đói thì ăn thêm một thìa</span></div></div>
+          <div class="card  step"><div class="ico">🎯</div><div><div class="en">Ném bóng</div><span class="vi">Ném cho đến khi trúng đích thì dừng</span></div></div>
+          <div class="card  step"><div class="ico">📖</div><div><div class="en">Điểm danh</div><span class="vi">Còn bạn trong danh sách thì gọi tên bạn tiếp theo</span></div></div>
+        </div>        <div class="callout  step"><div class="ico">🛑</div><div><div class="en">Vòng lặp nào cũng phải kiểm tra điều kiện để biết khi nào dừng.</div></div></div></div><div class="fig"><svg viewBox="0 0 330 300" style="width:100%;max-height:300px" role="img" aria-label="Cấu trúc lặp"><defs><marker id="ah" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#12233b"/></marker></defs><g font-family="sans-serif" font-size="19" font-weight="700" text-anchor="middle" fill="#12233b"><path d="M170 5V38" fill="none" stroke="#12233b" stroke-width="3" marker-end="url(#ah)"/><path d="M170 41L255 78L170 115L85 78Z" fill="#cfe8b5" stroke="#12233b" stroke-width="2"/><text x="170" y="85">Điều kiện</text><path d="M170 115V160" fill="none" stroke="#12233b" stroke-width="3" marker-end="url(#ah)"/><rect x="95" y="162" width="150" height="44" fill="#fff6cf" stroke="#12233b" stroke-width="2"/><text x="170" y="191">Lệnh</text><path d="M170 206V245H40V22H164" fill="none" stroke="#12233b" stroke-width="3" marker-end="url(#ah)"/><path d="M255 78H300V292" fill="none" stroke="#12233b" stroke-width="3" marker-end="url(#ah)"/><text x="200" y="142">Đúng</text><text x="290" y="66">Sai</text></g></svg><div class="en">Loop</div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10 -->
+    <section class="slide" data-part="2. Cấu trúc lặp">
+      <div class="slide-z">
+        <div class="kicker">Lab · Chú mèo của Khoa</div>
+        <h2>STOP AT THE EDGE</h2>
+        <p class="sub" style="font-size:25px">Mèo di chuyển 10 bước một, liên tục cho đến khi chạm biên.</p>
+        <div class="bd">
+        <div class="ix" data-ix="flow"><script type="application/json">{"prog":"cat","ask":"🎯 Khoảng cách 35 bước: mèo lặp mấy lần? Đoán trước, chạy thử, rồi đổi số khác."}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11 -->
+    <section class="slide" data-part="2. Cấu trúc lặp">
+      <div class="slide-z">
+        <div class="kicker">Think · Lặp mãi không dừng?</div>
+        <h2>THE ENDLESS LOOP</h2>
+        <div class="bd">
+        <div class="ix" data-ix="quiz"><script type="application/json">{"q":"Nếu quên kiểm tra điều kiện dừng thì điều gì xảy ra?","ok":"Các bước bị lặp lại mãi, không kết thúc","no":["Thuật toán chạy nhanh hơn","Máy tự biết khi nào dừng","Chỉ chạy đúng một lần"],"why":"Giống như điểm danh mà không biết danh sách đã hết!"}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 12 -->
+    <section class="slide" data-part="2. Cấu trúc lặp">
+      <div class="slide-z">
+        <div class="kicker">Compare · Ném bóng</div>
+        <h2>LOOP OR BRANCH?</h2>
+        <div class="bd">
+        <div class="ix" data-ix="tf"><script type="application/json">{"rows":[["“Ném bóng cho đến khi trúng đích thì dừng” là cấu trúc lặp",true,"Hành động ném có thể xảy ra nhiều lần."],["“Nếu bóng chưa trúng đích thì ném” là cấu trúc rẽ nhánh",true,"Chỉ ném thêm nhiều nhất một lần."],["“Nếu chưa hiểu bài thì đọc lại sách” luôn giúp em hiểu bài",false,"Đọc một lần chưa chắc hiểu. Nên lặp: chừng nào chưa hiểu thì đọc lại hoặc hỏi thầy cô."]]}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 13 -->
+    <section class="slide notes" data-part="Ghi nhớ">
+      <div class="slide-z">
+        <div class="notes-head"><div class="icon">📓</div><div><div class="t-en">CORE NOTES</div><div class="t-vi">Ghi nhớ cốt lõi — Cấu trúc lặp</div></div><div class="pg">1/1</div></div>
+        <ol class="core"><li><span class="rn">1</span><div class="en"><span class="k">Lặp</span>: mô tả các bước được thực hiện <span class="k">lặp lại nhiều lần</span>.</div></li><li><span class="rn">2</span><div class="en">Trong cấu trúc lặp bao giờ cũng có bước <span class="k">kiểm tra điều kiện</span> để kết thúc quá trình lặp.</div></li><li><span class="rn">3</span><div class="en">Ba cấu trúc <span class="k">tuần tự, rẽ nhánh, lặp</span> đủ để mô tả mọi thuật toán.</div></li></ol>
+      </div>
+    </section>
+
+    <!-- 14 -->
+    <section class="slide" data-part="Luyện tập">
+      <div class="slide-z">
+        <div class="kicker">Mix · Nhận diện cấu trúc</div>
+        <h2>SEQUENCE · BRANCH · LOOP</h2>
+        <div class="bd">
+        <div class="ix" data-ix="sort"><script type="application/json">{"bins":[["➡️ Tuần tự",""],["🔀 Rẽ nhánh",""],["🔁 Lặp",""]],"items":[["Vo gạo → cho nước → cắm điện",0],["Nếu đèn đỏ thì dừng xe",1],["Còn lá trên sân thì quét tiếp",2],["Mở sách → đọc bài → gấp sách",0],["Nếu đói thì ăn, không thì học tiếp",1],["Khuấy cho đến khi đường tan hết",2]]}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 15 -->
+    <section class="slide" data-part="Luyện tập">
+      <div class="slide-z">
+        <div class="kicker">Unplugged · Robot bạn em</div>
+        <h2>PROGRAM YOUR FRIEND</h2>
+        <div class="bd">
+        <div style="display:grid;grid-template-columns:1fr 290px;gap:24px;align-items:center"><ol class="todo"><li><div><div class="en">Một bạn làm robot, một bạn ra lệnh</div><span class="vi">Chỉ được dùng: bước tới, quay trái, quay phải, nhặt.</span></div></li><li><div><div class="en">Đưa robot đến bàn giáo viên lấy một viên phấn</div><span class="vi">Phải có ít nhất một “lặp” và một “nếu”.</span></div></li><li><div><div class="en">Viết lại thành sơ đồ khối</div><span class="vi">Ví dụ: Chừng nào chưa tới bàn thì bước tới một bước.</span></div></li></ol><div class="timer step" data-min="10"><div class="t" style="font-size:86px">10:00</div><div class="l">Bấm để dừng</div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 16 -->
+    <section class="slide" data-part="Đấu trường">
+      <div class="slide-z">
+        <div class="kicker">Game · Đấu trường hai đội</div>
+        <h2>OPEN THE DOORS!</h2>
+        <p class="sub" style="font-size:25px">Hai đội lần lượt mở ô. Đúng ngay: 10 điểm · đúng sau khi thử lại: 5 điểm.</p>
+        <div class="bd">
+        <div class="ix" data-ix="arena"><script type="application/json">{"qs":[{"q":"Có mấy cấu trúc điều khiển cơ bản?","ok":"3","no":["2","4","5"],"why":"Tuần tự, rẽ nhánh, lặp."},{"q":"“Nếu được điểm 10 thì mẹ thưởng kem” là…","ok":"Rẽ nhánh dạng thiếu","no":["Rẽ nhánh dạng đủ","Lặp","Tuần tự"],"why":""},{"q":"Hình thoi trong cấu trúc rẽ nhánh dùng để…","ok":"Kiểm tra điều kiện","no":["Bắt đầu","Xuất kết quả","Xử lí"],"why":""},{"q":"Mèo dừng lại khi nào?","ok":"Khi chạm biên","no":["Sau đúng 10 bước","Khi mệt","Không bao giờ"],"why":""},{"q":"“Bơm bóng đến khi căng” là…","ok":"Lặp","no":["Tuần tự","Rẽ nhánh dạng đủ","Không có cấu trúc"],"why":""},{"q":"Dạng đủ khác dạng thiếu ở chỗ…","ok":"Có việc để làm cả khi điều kiện sai","no":["Có hai điều kiện","Luôn lặp lại","Không cần điều kiện"],"why":""},{"q":"Cô điểm danh: vắng thì đánh dấu, rồi gọi bạn tiếp theo. Có cấu trúc nào?","ok":"Cả lặp và rẽ nhánh","no":["Chỉ tuần tự","Chỉ lặp","Không có"],"why":""},{"q":"Điều kiện lặp “còn thời gian?” có kết quả sai thì…","ok":"Kết thúc lặp","no":["Lặp tiếp","Chạy lại từ đầu","Báo lỗi"],"why":""}]}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 17 -->
+    <section class="slide" data-part="Tổng kết">
+      <div class="slide-z">
+        <div class="kicker">Wrap-up · Hôm nay em đã học</div>
+        <h2>TODAY I LEARNED…</h2>
+        <div class="bd">
+        <div class="cards g2">
+          <div class="card blue"><div class="num">1</div><div><div class="en">Sequence</div><span class="vi">Lần lượt từng lệnh</span></div></div>
+          <div class="card blue"><div class="num">2</div><div><div class="en">Branch</div><span class="vi">Nếu … thì … (không thì …)</span></div></div>
+          <div class="card blue"><div class="num">3</div><div><div class="en">Loop</div><span class="vi">Lặp lại đến khi điều kiện dừng</span></div></div>
+          <div class="card blue"><div class="num">4</div><div><div class="en">Three bricks</div><span class="vi">Đủ để mô tả mọi thuật toán</span></div></div>
+        </div>
+        <div class="frame step" style="margin-top:14px"><div class="en" style="font-size:26px">🗣 Kể lại cho bạn bên cạnh trong 30 giây: điều quan trọng nhất hôm nay là gì?</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 18 -->
+    <section class="slide" data-part="Về nhà">
+      <div class="slide-z">
+        <div class="kicker">Homework · Vận dụng</div>
+        <h2>YOUR TURN</h2>
+        <div class="bd">
+        <div class="cards g2">
+          <div class="card blue"><div class="num">1</div><div><div class="en">Vẽ sơ đồ khối trò chơi đầu giờ</div><span class="vi">Chỉ rõ việc được lặp lại và điều kiện dừng.</span></div></div>
+          <div class="card amber"><div class="num">2</div><div><div class="en">Một ngày của em</div><span class="vi">Viết 1 việc tuần tự, 1 việc rẽ nhánh, 1 việc lặp em đã làm hôm nay.</span></div></div>
+        </div>
+        <div class="next-up"><div class="en">Next: Lesson 17 — Computer Programs 💻</div><span class="vi">Bài 17: Chương trình máy tính.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HUD -->
+    <div id="hud">
+      <span id="part-label">Bài 16</span>
+      <div id="ticks"></div>
+      <span id="more-hint" hidden>▼ more</span>
+      <span id="reveal-hint" hidden></span>
+      <span id="counter">01 / 18</span>
+    </div>
+    <div id="help">← → chuyển slide · F toàn màn hình<br>+ − 0 zoom · M âm thanh</div>
+
+  </div>
+</div>
+
+<div id="zoombar">
+  <button id="fsBtn" title="Toàn màn hình (F)">⛶</button>
+  <span class="zsep"></span>
+  <button id="zMinus" title="Thu nhỏ (−)">A−</button>
+  <input type="range" id="zRange" min="80" max="170" step="10" value="100" aria-label="Zoom">
+  <button id="zPlus" title="Phóng to (+)">A+</button>
+  <span id="zVal">100%</span>
+  <button id="zReset" title="Về 100% (phím 0)">100%</button>
+  <button id="zPin" title="Ghim thanh zoom (Z)">📌</button>
+</div>
+<div id="ztoast"></div>
+
+<script src="../../assets/lesson/interact.js"></script>
+<script src="../../assets/lesson/sims.js"></script>
+<script src="../../assets/lesson/slides.js"></script>
+<script src="../../assets/js/promo-banner.js" defer></script>
+</body>
+</html>

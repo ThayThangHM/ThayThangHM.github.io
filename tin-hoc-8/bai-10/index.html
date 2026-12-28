@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Advanced Slides · Tin học 8 — Bài 10a</title>
+<meta name="description" content="Bài giảng tương tác Tin học 8, Bài 10a: Định dạng nâng cao cho trang chiếu (Kết nối tri thức với cuộc sống).">
+<link rel="stylesheet" href="../../assets/lesson/styles.css">
+<link rel="stylesheet" href="../../assets/lesson/interact.css">
+</head>
+<body>
+<!--
+  TIN HỌC 8 · BÀI 10A — ĐỊNH DẠNG NÂNG CAO CHO TRANG CHIẾU
+  PPCT (KHDH 2026–2027): 2 tiết · tiết 21, 22 · tuần 21, 22
+  Nguồn: KHBD Tin học 8 trong KHDH-2026 (SGK Kết nối tri thức với cuộc sống).
+  Trang này là BẢN GỐC, sửa trực tiếp tại đây. Giao diện và bộ tương tác dùng chung: assets/lesson/.
+  Mỗi hoạt động là một khối JSON trong <div class="ix">: sửa câu hỏi, đáp án ngay trong khối đó.
+  Phím: → PageDown Space = tiếp · ← PageUp = lùi · F toàn màn hình · + − 0 zoom · Z ghim zoom · M tắt/bật tiếng.
+-->
+
+<div id="viewport">
+  <div id="stage">
+
+    <!-- 01 -->
+    <section class="slide" data-part="Bài 10a">
+      <div class="slide-z split wide-left">
+        <div>
+          <div class="kicker">Tin học 8 · Chủ đề 4 · Ứng dụng tin học</div>
+          <h1 style="font-size:80px">ADVANCED SLIDES</h1>
+          <p class="sub" style="font-size:36px;font-style:normal;font-weight:800;color:var(--blue-deep)">Bài 10a — Định dạng nâng cao cho trang chiếu</p>
+          <p class="lead-vi vi mt">2 tiết · Màu sắc, cỡ chữ, đầu trang và chân trang<br>như một nhà thiết kế</p>
+        </div>
+        <div class="viz" style="font-size:150px;line-height:1.15;text-align:center">🎯</div>
+      </div>
+    </section>
+
+    <!-- 02 -->
+    <section class="slide" data-part="Mục tiêu">
+      <div class="slide-z">
+        <div class="kicker">Goals · Sau bài học, em có thể</div>
+        <h2>WHAT YOU WILL BE ABLE TO DO</h2>
+        <div class="bd">
+        <div class="cards xl g1">
+          <div class="card blue"><div class="num">1</div><div><div class="en">Choose colours</div><span class="vi">Chọn được màu chữ, màu nền hài hoà và hợp lí.</span></div></div>
+          <div class="card amber"><div class="num">2</div><div><div class="en">Choose sizes</div><span class="vi">Chọn cỡ chữ phù hợp với nội dung và người xem.</span></div></div>
+          <div class="card green"><div class="num">3</div><div><div class="en">Add footers and numbers</div><span class="vi">Đưa được đầu trang, chân trang, số trang vào trang chiếu.</span></div></div>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 -->
+    <section class="slide" data-part="Khởi động">
+      <div class="slide-z">
+        <div class="kicker">Warm-up · Màu nói gì với em?</div>
+        <h2>COLOURS HAVE FEELINGS</h2>
+        <p class="sub" style="font-size:25px">Nhìn từng ô màu 3 giây và nói một từ em nghĩ đến.</p>
+        <div class="bd">
+        <div class="cards g3"><div class="card col" style="background:#d9604f;min-height:190px;justify-content:center;align-items:center"><div class="en" style="color:#fff;font-size:30px">Đỏ · Cam · Vàng</div></div><div class="card col" style="background:#2e6fd0;min-height:190px;justify-content:center;align-items:center"><div class="en" style="color:#fff;font-size:30px">Lam · Lục · Tím</div></div><div class="card col" style="background:#8d8d86;min-height:190px;justify-content:center;align-items:center"><div class="en" style="color:#fff;font-size:30px">Trắng · Đen · Xám</div></div></div>
+        <div class="callout amber step"><div class="ico">🎨</div><div><div class="en">Không có màu xấu, chỉ có màu đặt chưa đúng chỗ.</div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 -->
+    <section class="slide" data-part="1. Màu sắc">
+      <div class="slide-z">
+        <div class="kicker">Match · Ba nhóm màu</div>
+        <h2>WARM · COOL · NEUTRAL</h2>
+        <div class="bd">
+        <div class="ix" data-ix="match"><script type="application/json">{"pairs":[["Màu nóng (đỏ, cam, vàng)","Phấn chấn, hoạt bát, năng nổ"],["Màu lạnh (lam, lục, tím)","Bình tĩnh, nhẹ nhàng"],["Màu trung tính (trắng, đen, xám)","Lịch sự, trang nhã"],["Màu chữ và màu nền","Cần tương phản cao"]]}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 -->
+    <section class="slide" data-part="1. Màu sắc">
+      <div class="slide-z">
+        <div class="kicker">Lab · Chọn màu, chọn cỡ chữ</div>
+        <h2>FIX THE COLOURS</h2>
+        <p class="sub" style="font-size:25px">Lùi ra cuối lớp: em có đọc được không?</p>
+        <div class="bd">
+        <div class="ix" data-ix="panel"><script type="application/json">{"kind":"slide","ctl":["bg","fg","size","text","foot"],"init":{"bg":"#d9604f","fg":"#3f8f6b","size":"12","text":"long"},"title":"CÂU LẠC BỘ TIN HỌC","foot":"CLB Tin học","long":"Câu lạc bộ Tin học của trường được thành lập nhằm tạo sân chơi bổ ích cho các bạn yêu thích công nghệ, với các nội dung như lập trình Scratch, thiết kế đồ hoạ, làm phim hoạt hình.","short":[["Lập trình Scratch"],["Thiết kế đồ hoạ"],["Làm phim hoạt hình"]],"goals":[["contrast","","Màu chữ, màu nền tương phản cao"],["size",["20","28"],"Cỡ chữ từ 20 trở lên"],["text","short","Ngắn gọn, chỉ ý chính"],["foot","yes","Có chân trang và số trang"]],"why":"Đỏ và xanh lá có độ sáng gần nhau: nhiều người, nhất là người mù màu, rất khó đọc."}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 -->
+    <section class="slide" data-part="2. Cỡ chữ và nội dung">
+      <div class="slide-z">
+        <div class="kicker">Decide · Nên hay không nên?</div>
+        <h2>DESIGN RULES</h2>
+        <div class="bd">
+        <div class="ix" data-ix="sort"><script type="application/json">{"bins":[["✅ Nên",""],["🚫 Không nên",""]],"items":[["Tiêu đề lớn hơn nội dung",0],["Các mục cùng cấp dùng cùng cỡ chữ",0],["Mỗi dòng một màu",1],["Chữ cỡ 12 để chứa nhiều hơn",1],["Mỗi trang một ý chính",0],["Chèn 7 ảnh vào một trang",1,"Không nên quá 4 ảnh trên một trang."]]}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 -->
+    <section class="slide" data-part="2. Cỡ chữ và nội dung">
+      <div class="slide-z">
+        <div class="kicker">Edit · Rút gọn thông điệp</div>
+        <h2>CUT THE WORDS</h2>
+        <div class="bd">
+        <div class="ix" data-ix="quiz"><script type="application/json">{"q":"Câu nào phù hợp nhất để đưa lên trang chiếu? Lời nói: “Chúng em sẽ sinh hoạt vào chiều thứ Năm hằng tuần tại phòng máy số 1.”","ok":"🕒 Chiều thứ Năm · 📍 Phòng máy 1","no":["Chúng em sẽ sinh hoạt vào chiều thứ Năm hằng tuần tại phòng máy số 1.","Sinh hoạt","Xem trong tờ giấy cô phát"],"why":"Từ khoá trên màn hình, phần còn lại để người nói kể."}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 08 -->
+    <section class="slide notes" data-part="Ghi nhớ">
+      <div class="slide-z">
+        <div class="notes-head"><div class="icon">📓</div><div><div class="t-en">CORE NOTES</div><div class="t-vi">Ghi nhớ cốt lõi — Định dạng trang chiếu</div></div><div class="pg">1/2</div></div>
+        <ol class="core"><li><span class="rn">1</span><div class="en">Văn bản trên trang chiếu cần <span class="k">ngắn gọn, cô đọng</span>, chỉ gồm <span class="k">ý chính</span>.</div></li><li><span class="rn">2</span><div class="en">Dùng <span class="k">ít màu, hài hoà</span>; màu chữ và màu nền <span class="k">tương phản cao</span>.</div></li><li><span class="rn">3</span><div class="en">Cỡ chữ <span class="k">từ 20 trở lên</span>; tiêu đề lớn hơn nội dung; các mục cùng cấp <span class="k">cùng cỡ chữ</span>. Mỗi trang <span class="k">không quá 4 ảnh</span>.</div></li></ol>
+      </div>
+    </section>
+
+    <!-- 09 -->
+    <section class="slide" data-part="3. Đầu trang, chân trang">
+      <div class="slide-z">
+        <div class="kicker">Match · Hộp thoại Header & Footer</div>
+        <h2>EACH TICK HAS A JOB</h2>
+        <div class="bd">
+        <div class="ix" data-ix="match"><script type="application/json">{"pairs":[["Date and time","Hiện ngày giờ"],["Slide number","Hiện số thứ tự trang chiếu"],["Footer","Hiện dòng chữ ở chân trang"],["Don’t show on title slide","Bỏ qua trang tiêu đề"],["Apply to All","Áp dụng cho mọi trang"]]}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10 -->
+    <section class="slide" data-part="3. Đầu trang, chân trang">
+      <div class="slide-z">
+        <div class="kicker">Check · Apply hay Apply to All?</div>
+        <h2>ONE SLIDE OR ALL?</h2>
+        <div class="bd">
+        <div class="ix" data-ix="tf"><script type="application/json">{"rows":[["Apply chỉ áp dụng cho trang chiếu đang chọn",true],["Thông tin nhập vào luôn tự có trên mọi trang, không cần chọn gì",false,"Phải nháy Apply to All."],["Có thể để ngày giờ tự cập nhật (Update automatically)",true],["Đầu trang và chân trang có thể định dạng phông, cỡ, màu",true]]}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11 -->
+    <section class="slide notes" data-part="Ghi nhớ">
+      <div class="slide-z">
+        <div class="notes-head"><div class="icon">📓</div><div><div class="t-en">CORE NOTES</div><div class="t-vi">Ghi nhớ cốt lõi — Đầu trang, chân trang của trang chiếu</div></div><div class="pg">2/2</div></div>
+        <ol class="core"><li><span class="rn">1</span><div class="en"><span class="k">Insert → Header & Footer</span>: thêm ngày giờ, số trang, chân trang.</div></li><li><span class="rn">2</span><div class="en"><span class="k">Apply</span>: trang hiện tại. <span class="k">Apply to All</span>: tất cả các trang. <span class="k">Don’t show on title slide</span>: không hiện ở trang tiêu đề.</div></li></ol>
+      </div>
+    </section>
+
+    <!-- 12 -->
+    <section class="slide" data-part="4. Thực hành">
+      <div class="slide-z">
+        <div class="kicker">On the computer · Giới thiệu CLB Tin học</div>
+        <h2>UPGRADE YOUR DECK</h2>
+        <div class="bd">
+        <div style="display:grid;grid-template-columns:1fr 290px;gap:24px;align-items:center"><ol class="todo"><li><div><div class="en">Mở bài trình chiếu CLB, chọn 1 bộ màu tối đa 3 màu</div></div></li><li><div><div class="en">Chỉnh cỡ chữ: tiêu đề 36–40, nội dung 24–28</div></div></li><li><div><div class="en">Thêm số trang, chân trang “CLB Tin học”</div><span class="vi">Trừ trang tiêu đề</span></div></li><li><div><div class="en">Đổi máy với bạn, chấm theo 4 tiêu chí ở phòng mô phỏng</div></div></li></ol><div class="timer step" data-min="22"><div class="t" style="font-size:86px">22:00</div><div class="l">Bấm để dừng</div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 13 -->
+    <section class="slide" data-part="Đấu trường">
+      <div class="slide-z">
+        <div class="kicker">Game · Đấu trường hai đội</div>
+        <h2>OPEN THE DOORS!</h2>
+        <p class="sub" style="font-size:25px">Hai đội lần lượt mở ô. Đúng ngay: 10 điểm · đúng sau khi thử lại: 5 điểm.</p>
+        <div class="bd">
+        <div class="ix" data-ix="arena"><script type="application/json">{"qs":[{"q":"Văn bản trên trang chiếu cần…","ok":"Ngắn gọn và súc tích","no":["Chi tiết và đầy đủ","Nhiều phông chữ","Nhiều màu chữ"],"why":""},{"q":"Nhóm màu giúp người xem phấn chấn là…","ok":"Màu nóng","no":["Màu lạnh","Màu trung tính","Màu trong suốt"],"why":""},{"q":"Cỡ chữ trên trang chiếu nên…","ok":"Từ 20 trở lên","no":["Đúng 10","Dưới 14","Càng nhỏ càng đẹp"],"why":""},{"q":"Phát biểu nào SAI?","ok":"Tiêu đề và nội dung phải cùng một cỡ chữ","no":["Tiêu đề nên lớn hơn nội dung","Mục cùng cấp cùng cỡ chữ","Chữ cần tương phản với nền"],"why":""},{"q":"Số ảnh tối đa nên có trên một trang là…","ok":"4","no":["8","10","Không giới hạn"],"why":""},{"q":"Để chân trang có ở mọi trang, chọn…","ok":"Apply to All","no":["Apply","Cancel","Print"],"why":""},{"q":"Chữ trắng nên đặt trên nền…","ok":"Xanh đậm","no":["Vàng nhạt","Trắng","Xám nhạt"],"why":""},{"q":"Slide number dùng để…","ok":"Hiện số thứ tự trang chiếu","no":["Đếm số chữ","Hiện số ảnh","Đánh số học sinh"],"why":""}]}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 14 -->
+    <section class="slide" data-part="Tổng kết">
+      <div class="slide-z">
+        <div class="kicker">Wrap-up · Hôm nay em đã học</div>
+        <h2>TODAY I LEARNED…</h2>
+        <div class="bd">
+        <div class="cards g2">
+          <div class="card blue"><div class="num">1</div><div><div class="en">Colour</div><span class="vi">Ít màu, tương phản cao</span></div></div>
+          <div class="card blue"><div class="num">2</div><div><div class="en">Size</div><span class="vi">≥ 20, có thứ bậc rõ ràng</span></div></div>
+          <div class="card blue"><div class="num">3</div><div><div class="en">Words</div><span class="vi">Ngắn gọn, ý chính</span></div></div>
+          <div class="card blue"><div class="num">4</div><div><div class="en">Footer</div><span class="vi">Header & Footer → Apply to All</span></div></div>
+        </div>
+        <div class="frame step" style="margin-top:14px"><div class="en" style="font-size:26px">🗣 Kể lại cho bạn bên cạnh trong 30 giây: điều quan trọng nhất hôm nay là gì?</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 15 -->
+    <section class="slide" data-part="Về nhà">
+      <div class="slide-z">
+        <div class="kicker">Homework · Vận dụng</div>
+        <h2>YOUR TURN</h2>
+        <div class="bd">
+        <div class="cards g2">
+          <div class="card blue"><div class="num">1</div><div><div class="en">Bài trình chiếu “Một nội dung Tin học em yêu thích”</div><span class="vi">5 trang, đúng quy tắc màu, cỡ chữ, có chân trang.</span></div></div>
+          <div class="card amber"><div class="num">2</div><div><div class="en">Xem thử như người mù màu</div><span class="vi">Chuyển ảnh chụp trang chiếu sang đen trắng: chữ còn đọc được không?</span></div></div>
+        </div>
+        <div class="next-up"><div class="en">Next: Lesson 11a — Templates 🧰</div><span class="vi">Bài 11a: Sử dụng bản mẫu tạo bài trình chiếu.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HUD -->
+    <div id="hud">
+      <span id="part-label">Bài 10a</span>
+      <div id="ticks"></div>
+      <span id="more-hint" hidden>▼ more</span>
+      <span id="reveal-hint" hidden></span>
+      <span id="counter">01 / 15</span>
+    </div>
+    <div id="help">← → chuyển slide · F toàn màn hình<br>+ − 0 zoom · M âm thanh</div>
+
+  </div>
+</div>
+
+<div id="zoombar">
+  <button id="fsBtn" title="Toàn màn hình (F)">⛶</button>
+  <span class="zsep"></span>
+  <button id="zMinus" title="Thu nhỏ (−)">A−</button>
+  <input type="range" id="zRange" min="80" max="170" step="10" value="100" aria-label="Zoom">
+  <button id="zPlus" title="Phóng to (+)">A+</button>
+  <span id="zVal">100%</span>
+  <button id="zReset" title="Về 100% (phím 0)">100%</button>
+  <button id="zPin" title="Ghim thanh zoom (Z)">📌</button>
+</div>
+<div id="ztoast"></div>
+
+<script src="../../assets/lesson/interact.js"></script>
+<script src="../../assets/lesson/sims.js"></script>
+<script src="../../assets/lesson/slides.js"></script>
+<script src="../../assets/js/promo-banner.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Style Your Sheet · Tin học 7 — Bài 9</title>
+<meta name="description" content="Bài giảng tương tác Tin học 7, Bài 9: Trình bày bảng tính (Kết nối tri thức với cuộc sống).">
+<link rel="stylesheet" href="../../assets/lesson/styles.css">
+<link rel="stylesheet" href="../../assets/lesson/interact.css">
+</head>
+<body>
+<!--
+  TIN HỌC 7 · BÀI 9 — TRÌNH BÀY BẢNG TÍNH
+  PPCT (KHDH 2026–2027): 2 tiết (2 TH) · tiết 17, 18 · tuần 17, 18
+  Nguồn: KHBD Tin học 7 trong KHDH-2026 (SGK Kết nối tri thức với cuộc sống).
+  Trang này là BẢN GỐC, sửa trực tiếp tại đây. Giao diện và bộ tương tác dùng chung: assets/lesson/.
+  Mỗi hoạt động là một khối JSON trong <div class="ix">: sửa câu hỏi, đáp án ngay trong khối đó.
+  Phím: → PageDown Space = tiếp · ← PageUp = lùi · F toàn màn hình · + − 0 zoom · Z ghim zoom · M tắt/bật tiếng.
+-->
+
+<div id="viewport">
+  <div id="stage">
+
+    <!-- 01 -->
+    <section class="slide" data-part="Bài 9">
+      <div class="slide-z split wide-left">
+        <div>
+          <div class="kicker">Tin học 7 · Chủ đề 4 · Ứng dụng tin học</div>
+          <h1 style="font-size:80px">STYLE YOUR SHEET</h1>
+          <p class="sub" style="font-size:36px;font-style:normal;font-weight:800;color:var(--blue-deep)">Bài 9 — Trình bày bảng tính</p>
+          <p class="lead-vi vi mt">2 tiết thực hành · Định dạng số, chèn – xoá – ẩn – gộp ô,<br>tính chất của các hàm</p>
+        </div>
+        <div class="viz" style="font-size:150px;line-height:1.15;text-align:center">🎨</div>
+      </div>
+    </section>
+
+    <!-- 02 -->
+    <section class="slide" data-part="Mục tiêu">
+      <div class="slide-z">
+        <div class="kicker">Goals · Sau bài học, em có thể</div>
+        <h2>WHAT YOU WILL BE ABLE TO DO</h2>
+        <div class="bd">
+        <div class="cards xl g1">
+          <div class="card blue"><div class="num">1</div><div><div class="en">Format numbers</div><span class="vi">Định dạng số, phần trăm, tiền, ngày tháng.</span></div></div>
+          <div class="card amber"><div class="num">2</div><div><div class="en">Arrange the sheet</div><span class="vi">Chèn, xoá, ẩn, hiện hàng cột; gộp ô.</span></div></div>
+          <div class="card green"><div class="num">3</div><div><div class="en">Know how functions behave</div><span class="vi">Biết hàm bỏ qua ô văn bản và ô trống.</span></div></div>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 -->
+    <section class="slide" data-part="Khởi động">
+      <div class="slide-z">
+        <div class="kicker">Warm-up · Hai bảng, một dữ liệu</div>
+        <h2>WHICH ONE IS EASIER TO READ?</h2>
+        <div class="bd">
+        <div class="ba"><figure class="bad"><div class="xls sm"><table><tr><th class="rh"></th><th>A</th><th>B</th><th>C</th></tr><tr><th class="rh">1</th><td>Loại cây</td><td>Trung bình</td><td>Chi phí</td></tr><tr><th class="rh">2</th><td>Hoa cúc</td><td class="n">17.142857</td><td class="n">1250000</td></tr><tr><th class="rh">3</th><td>Cây bàng</td><td class="n">3.2857143</td><td class="n">10400000</td></tr></table></div><figcaption>Trước</figcaption></figure><figure class="good"><div class="xls sm"><table><tr><th class="rh"></th><th>A</th><th>B</th><th>C</th></tr><tr><th class="rh">1</th><td class="h">Loại cây</td><td class="h">Trung bình</td><td class="h">Chi phí</td></tr><tr><th class="rh">2</th><td>Hoa cúc</td><td class="n">17.14</td><td class="n">1,250,000 ₫</td></tr><tr><th class="rh">3</th><td>Cây bàng</td><td class="n">3.29</td><td class="n">10,400,000 ₫</td></tr></table></div><figcaption>Sau</figcaption></figure></div>
+        <div class="callout amber step"><div class="ico">👀</div><div><div class="en">Ở bảng “Trước”, chi phí nào lớn hơn, gấp khoảng mấy lần? Bảng “Sau” có giúp em nhìn nhanh hơn không?</div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 -->
+    <section class="slide" data-part="1. Định dạng số">
+      <div class="slide-z">
+        <div class="kicker">Explore · Nút lệnh trong thẻ Home, nhóm Number</div>
+        <h2>MATCH THE BUTTON</h2>
+        <div class="bd">
+        <div class="ix" data-ix="match"><script type="application/json">{"pairs":[["1250000 → 1,250,000","Dấu phẩy: phân tách nhóm ba chữ số"],["0.25 → 25%","Phần trăm (%)"],["17.142857 → 17.14","Giảm số chữ số thập phân"],["50000 → 50,000 ₫","Định dạng tiền tệ (Currency)"],["Hiển thị 05/09/2026","Định dạng ngày dd/mm/yyyy"]]}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 -->
+    <section class="slide" data-part="1. Định dạng số">
+      <div class="slide-z">
+        <div class="kicker">Lab · Phòng định dạng số</div>
+        <h2>MAKE NUMBERS READABLE</h2>
+        <p class="sub" style="font-size:25px">Bấm chọn ô, rồi bấm nút định dạng. Nhìn thanh công thức: dữ liệu gốc có đổi không?</p>
+        <div class="bd">
+        <div class="ix" data-ix="sheet"><script type="application/json">{"cols":4,"rows":4,"start":"B2","bold":[1],"tools":["fmt"],"cells":{"A1":"Loại cây","B1":"Trung bình","C1":"Chi phí","D1":"Tỉ lệ","A2":"Hoa cúc","B2":17.142857,"C2":1250000,"D2":0.25,"A3":"Cây bàng","B3":3.2857143,"C3":10400000,"D3":0.6,"A4":"Sen đá","B4":12.5,"C4":840000,"D4":0.15},"tip":"Các nút giống nhóm Number trong thẻ Home.","tasks":[{"c":"B2","t":"\u003cb>B2\u003c/b>: hiển thị 2 chữ số thập phân","fmt":{"d":2}},{"c":"C2","t":"\u003cb>C2\u003c/b>: phân tách hàng nghìn, hàng triệu","fmt":{"th":true}},{"c":"D2","t":"\u003cb>D2\u003c/b>: hiển thị dạng phần trăm","fmt":{"pct":true}}],"why":"Giá trị trong thanh công thức vẫn giữ nguyên!"}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 -->
+    <section class="slide" data-part="1. Định dạng số">
+      <div class="slide-z">
+        <div class="kicker">Think · Định dạng có đổi dữ liệu không?</div>
+        <h2>LOOK OR VALUE?</h2>
+        <div class="bd">
+        <div class="ix" data-ix="quiz"><script type="application/json">{"q":"Ô B2 chứa 17.142857 và được định dạng hiển thị 17.14. Khi tính =B2*2, máy dùng số nào?","ok":"17.142857","no":["17.14","17","Báo lỗi"],"why":"Định dạng chỉ thay đổi cách hiển thị, không thay đổi dữ liệu trong ô."}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 -->
+    <section class="slide" data-part="1. Định dạng số">
+      <div class="slide-z">
+        <div class="kicker">Dates · Ngày cũng tính được</div>
+        <h2>DATE MATHS</h2>
+        <div class="bd">
+        <div class="cards g2">
+          <div class="card blue step"><div class="ico">📅</div><div><div class="en">=B2−A2</div><span class="vi">A2: 01/09/2026, B2: 11/09/2026 → 10 (số ngày)</span></div></div>
+          <div class="card amber step"><div class="ico">➕</div><div><div class="en">=A2+7</div><span class="vi">Một tuần sau ngày A2 → 08/09/2026</span></div></div>
+        </div>
+        <div class="callout green step"><div class="ico">🌱</div><div><div class="en">Dự án trồng cây: gieo hạt ngày 05/09, sau 12 ngày nảy mầm. Công thức nào tính ngày nảy mầm?</div><span class="vi">Ngày gieo + 12 → 17/09.</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 08 -->
+    <section class="slide notes" data-part="Ghi nhớ">
+      <div class="slide-z">
+        <div class="notes-head"><div class="icon">📓</div><div><div class="t-en">CORE NOTES</div><div class="t-vi">Ghi nhớ cốt lõi — Định dạng dữ liệu số</div></div><div class="pg">1/1</div></div>
+        <ol class="core"><li><span class="rn">1</span><div class="en"><span class="k">Định dạng số</span>: số chữ số thập phân, dấu phân tách nhóm ba chữ số, phần trăm, tiền tệ, ngày tháng (thẻ <span class="k">Home</span>, nhóm <span class="k">Number</span>).</div></li><li><span class="rn">2</span><div class="en">Định dạng chỉ đổi <span class="k">cách hiển thị</span>, <span class="k">không làm thay đổi dữ liệu</span> trong ô.</div></li></ol>
+      </div>
+    </section>
+
+    <!-- 09 -->
+    <section class="slide" data-part="2. Trình bày">
+      <div class="slide-z">
+        <div class="kicker">Tools · Lệnh với hàng, cột</div>
+        <h2>WHERE WILL IT GO?</h2>
+        <div class="bd">
+        <div class="ix" data-ix="match"><script type="application/json">{"pairs":[["Insert (với hàng)","Hàng mới xuất hiện phía trên hàng đã chọn"],["Insert (với cột)","Cột mới xuất hiện bên trái cột đã chọn"],["Delete","Xoá cả hàng hoặc cột đã chọn"],["Hide","Ẩn tạm hàng, cột; dữ liệu vẫn còn"],["Unhide","Cho hiện lại hàng, cột đã ẩn"]]}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10 -->
+    <section class="slide" data-part="2. Trình bày">
+      <div class="slide-z">
+        <div class="kicker">Merge · Gộp ô</div>
+        <h2>MERGE & CENTER</h2>
+        <div class="bd">
+        <div class="ba"><figure><table class="ttab"><tr><td>Hoa</td><td>Cúc</td></tr><tr><td>Hoa</td><td>Hồng</td></tr><tr><td>Hoa</td><td>Mười giờ</td></tr></table><figcaption>Trước khi gộp A1:A3</figcaption></figure><figure class="good"><table class="ttab"><tr><td rowspan="3" style="vertical-align:middle;text-align:center;font-weight:800;background:var(--sky)">Hoa</td><td>Cúc</td></tr><tr><td>Hồng</td></tr><tr><td>Mười giờ</td></tr></table><figcaption>Sau khi gộp</figcaption></figure></div>
+        <div class="ix" data-ix="tf"><script type="application/json">{"rows":[["Chỉ gộp được vùng ô hình chữ nhật",true],["Sau khi gộp, dữ liệu ở mọi ô đều được giữ",false,"Chỉ giữ dữ liệu của ô trên cùng bên trái."],["Có thể huỷ gộp ô (Unmerge)",true]]}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11 -->
+    <section class="slide" data-part="3. Tính chất của hàm">
+      <div class="slide-z">
+        <div class="kicker">Lab · Khi bảng có chữ “Không”, “Đang làm”</div>
+        <h2>WHAT WILL FUNCTIONS DO?</h2>
+        <p class="sub" style="font-size:25px">Đoán kết quả trước rồi mới gõ công thức.</p>
+        <div class="bd">
+        <div class="ix" data-ix="sheet"><script type="application/json">{"cols":6,"rows":6,"start":"F2","bold":[1],"cells":{"A1":"Loại cây","B1":"7A","C1":"7B","D1":"7C","E1":"7D","F1":"Kết quả","A2":"Hoa cúc","B2":20,"C2":"Không","D2":15,"E2":10,"A3":"Mười giờ","B3":"Đang làm","C3":12,"D3":18,"A4":"Sen đá","B4":10,"C4":20,"D4":"Không","E4":"???"},"tasks":[{"c":"F2","t":"\u003cb>F2\u003c/b>: tổng số hoa cúc (SUM)","ans":"=SUM(B2:E2)","fn":"SUM"},{"c":"F3","t":"\u003cb>F3\u003c/b>: trung bình của mười giờ (AVERAGE)","ans":"=AVERAGE(B3:E3)","fn":"AVERAGE"},{"c":"F4","t":"\u003cb>F4\u003c/b>: mấy lớp đã trồng sen đá? (COUNT)","ans":"=COUNT(B4:E4)","fn":"COUNT"}],"why":"Trung bình mười giờ = (12 + 18) : 2 = 15, chỉ chia cho 2 ô chứa số!"}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 12 -->
+    <section class="slide notes" data-part="Ghi nhớ">
+      <div class="slide-z">
+        <div class="notes-head"><div class="icon">📓</div><div><div class="t-en">CORE NOTES</div><div class="t-vi">Ghi nhớ cốt lõi — Trình bày bảng tính, tính chất của hàm</div></div><div class="pg">1/1</div></div>
+        <ol class="core"><li><span class="rn">1</span><div class="en">Có thể <span class="k">chèn, xoá, ẩn, hiện</span> hàng, cột và <span class="k">gộp ô</span>. Khi chèn: hàng mới ở <span class="k">bên trên</span>, cột mới ở <span class="k">bên trái</span>.</div></li><li><span class="rn">2</span><div class="en">Khi gộp vùng ô, chỉ dữ liệu của <span class="k">ô trên cùng bên trái</span> được giữ lại.</div></li><li><span class="rn">3</span><div class="en">Các hàm tính toán <span class="k">bỏ qua</span> ô chứa văn bản và ô trống.</div></li></ol>
+      </div>
+    </section>
+
+    <!-- 13 -->
+    <section class="slide" data-part="Luyện tập">
+      <div class="slide-z">
+        <div class="kicker">Problem · Khối 7 trồng cây</div>
+        <h2>HOW MANY EACH?</h2>
+        <div class="bd">
+        <div class="ix" data-ix="quiz"><script type="application/json">{"q":"Cả khối 7 dự kiến trồng 623 cây, chia đều cho 7 lớp. Trung bình mỗi lớp trồng bao nhiêu cây?","ok":"89 cây","no":["87 cây","90 cây","4 361 cây"],"why":"623 : 7 = 89. Trong bảng tính: =AVERAGE(vùng tổng của 7 lớp)."}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 14 -->
+    <section class="slide" data-part="Luyện tập">
+      <div class="slide-z">
+        <div class="kicker">On the computer · Trang tính “5. Tổng kết”</div>
+        <h2>POLISH THE PROJECT</h2>
+        <div class="bd">
+        <div style="display:grid;grid-template-columns:1fr 290px;gap:24px;align-items:center"><ol class="todo"><li><div><div class="en">Sao chép dữ liệu, chèn thêm cột Trung bình, Chi phí</div></div></li><li><div><div class="en">Định dạng Trung bình 2 chữ số thập phân</div><span class="vi">Chi phí có dấu phân tách hàng nghìn</span></div></li><li><div><div class="en">Gộp các ô cùng nhóm Hoa, Cây bóng mát</div></div></li><li><div><div class="en">Căn giữa, tô màu nền cho hàng tiêu đề</div><span class="vi">Tối đa 2–3 màu nhạt</span></div></li><li><div><div class="en">Lưu tệp</div></div></li></ol><div class="timer step" data-min="20"><div class="t" style="font-size:86px">20:00</div><div class="l">Bấm để dừng</div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 15 -->
+    <section class="slide" data-part="Đấu trường">
+      <div class="slide-z">
+        <div class="kicker">Game · Đấu trường hai đội</div>
+        <h2>OPEN THE DOORS!</h2>
+        <p class="sub" style="font-size:25px">Hai đội lần lượt mở ô. Đúng ngay: 10 điểm · đúng sau khi thử lại: 5 điểm.</p>
+        <div class="bd">
+        <div class="ix" data-ix="arena"><script type="application/json">{"qs":[{"q":"Gộp ô A1 (“Hoa”), A2 (“Cây”), ô gộp hiển thị…","ok":"Hoa","no":["Cây","HoaCây","Trống"],"why":""},{"q":"0.4 định dạng phần trăm hiển thị là…","ok":"40%","no":["4%","0.4%","400%"],"why":""},{"q":"=COUNT của 5, “Không”, trống, 8 là…","ok":"2","no":["4","3","13"],"why":""},{"q":"Chèn một hàng khi đang chọn hàng 5, hàng mới nằm ở…","ok":"Phía trên dữ liệu của hàng 5 cũ","no":["Cuối bảng","Dưới hàng 6","Trang tính mới"],"why":""},{"q":"Ẩn cột C thì công thức dùng dữ liệu cột C…","ok":"Vẫn tính đúng","no":["Báo lỗi","Bằng 0","Bị xoá"],"why":"Ẩn không phải là xoá."},{"q":"Có thể gộp vùng ô hình chữ L không?","ok":"Không, vùng gộp phải là hình chữ nhật","no":["Có","Chỉ khi các ô trống","Chỉ với chữ in hoa"],"why":""},{"q":"1250000 nên định dạng thế nào cho dễ đọc?","ok":"1,250,000","no":["125 0000","1.25","%1250000"],"why":""},{"q":"Nhấn nút giảm chữ số thập phân nhiều lần thì…","ok":"Chỉ đổi cách hiển thị","no":["Mất dữ liệu gốc","Đổi công thức","Xoá ô"],"why":""}]}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 16 -->
+    <section class="slide" data-part="Tổng kết">
+      <div class="slide-z">
+        <div class="kicker">Wrap-up · Hôm nay em đã học</div>
+        <h2>TODAY I LEARNED…</h2>
+        <div class="bd">
+        <div class="cards g2">
+          <div class="card blue"><div class="num">1</div><div><div class="en">Format</div><span class="vi">Dễ đọc hơn, dữ liệu không đổi</span></div></div>
+          <div class="card blue"><div class="num">2</div><div><div class="en">Insert, Delete, Hide</div><span class="vi">Hàng ở trên, cột ở bên trái</span></div></div>
+          <div class="card blue"><div class="num">3</div><div><div class="en">Merge</div><span class="vi">Giữ ô trên cùng bên trái</span></div></div>
+          <div class="card blue"><div class="num">4</div><div><div class="en">Functions skip text</div><span class="vi">Chỉ tính ô chứa số</span></div></div>
+        </div>
+        <div class="frame step" style="margin-top:14px"><div class="en" style="font-size:26px">🗣 Kể lại cho bạn bên cạnh trong 30 giây: điều quan trọng nhất hôm nay là gì?</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 17 -->
+    <section class="slide" data-part="Về nhà">
+      <div class="slide-z">
+        <div class="kicker">Homework · Vận dụng</div>
+        <h2>YOUR TURN</h2>
+        <div class="bd">
+        <div class="cards g2">
+          <div class="card blue"><div class="num">1</div><div><div class="en">Tỉ lệ phần trăm</div><span class="vi">Tính tỉ lệ từng loại cây so với chỉ tiêu, định dạng %.</span></div></div>
+          <div class="card amber"><div class="num">2</div><div><div class="en">Làm đẹp bảng chi tiêu của em</div><span class="vi">Bảng ở Bài 8: định dạng tiền, gộp tiêu đề, tô màu nhẹ.</span></div></div>
+        </div>
+        <div class="next-up"><div class="en">Next: Lesson 10 — Finish the Workbook 🖨️</div><span class="vi">Bài 10: Hoàn thiện bảng tính.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HUD -->
+    <div id="hud">
+      <span id="part-label">Bài 9</span>
+      <div id="ticks"></div>
+      <span id="more-hint" hidden>▼ more</span>
+      <span id="reveal-hint" hidden></span>
+      <span id="counter">01 / 17</span>
+    </div>
+    <div id="help">← → chuyển slide · F toàn màn hình<br>+ − 0 zoom · M âm thanh</div>
+
+  </div>
+</div>
+
+<div id="zoombar">
+  <button id="fsBtn" title="Toàn màn hình (F)">⛶</button>
+  <span class="zsep"></span>
+  <button id="zMinus" title="Thu nhỏ (−)">A−</button>
+  <input type="range" id="zRange" min="80" max="170" step="10" value="100" aria-label="Zoom">
+  <button id="zPlus" title="Phóng to (+)">A+</button>
+  <span id="zVal">100%</span>
+  <button id="zReset" title="Về 100% (phím 0)">100%</button>
+  <button id="zPin" title="Ghim thanh zoom (Z)">📌</button>
+</div>
+<div id="ztoast"></div>
+
+<script src="../../assets/lesson/interact.js"></script>
+<script src="../../assets/lesson/sims.js"></script>
+<script src="../../assets/lesson/slides.js"></script>
+<script src="../../assets/js/promo-banner.js" defer></script>
+</body>
+</html>

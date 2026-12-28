@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Headers & Footers · Tin học 8 — Bài 9a</title>
+<meta name="description" content="Bài giảng tương tác Tin học 8, Bài 9a: Tạo đầu trang, chân trang cho văn bản (Kết nối tri thức với cuộc sống).">
+<link rel="stylesheet" href="../../assets/lesson/styles.css">
+<link rel="stylesheet" href="../../assets/lesson/interact.css">
+</head>
+<body>
+<!--
+  TIN HỌC 8 · BÀI 9A — TẠO ĐẦU TRANG, CHÂN TRANG CHO VĂN BẢN
+  PPCT (KHDH 2026–2027): 2 tiết · tiết 19, 20 · tuần 19, 20
+  Nguồn: KHBD Tin học 8 trong KHDH-2026 (SGK Kết nối tri thức với cuộc sống).
+  Trang này là BẢN GỐC, sửa trực tiếp tại đây. Giao diện và bộ tương tác dùng chung: assets/lesson/.
+  Mỗi hoạt động là một khối JSON trong <div class="ix">: sửa câu hỏi, đáp án ngay trong khối đó.
+  Phím: → PageDown Space = tiếp · ← PageUp = lùi · F toàn màn hình · + − 0 zoom · Z ghim zoom · M tắt/bật tiếng.
+-->
+
+<div id="viewport">
+  <div id="stage">
+
+    <!-- 01 -->
+    <section class="slide" data-part="Bài 9a">
+      <div class="slide-z split wide-left">
+        <div>
+          <div class="kicker">Tin học 8 · Chủ đề 4 · Ứng dụng tin học</div>
+          <h1 style="font-size:80px">HEADERS & FOOTERS</h1>
+          <p class="sub" style="font-size:36px;font-style:normal;font-weight:800;color:var(--blue-deep)">Bài 9a — Tạo đầu trang, chân trang cho văn bản</p>
+          <p class="lead-vi vi mt">2 tiết · Thông tin xuất hiện trên mọi trang,<br>số trang tự động</p>
+        </div>
+        <div class="viz" style="font-size:150px;line-height:1.15;text-align:center">📑</div>
+      </div>
+    </section>
+
+    <!-- 02 -->
+    <section class="slide" data-part="Mục tiêu">
+      <div class="slide-z">
+        <div class="kicker">Goals · Sau bài học, em có thể</div>
+        <h2>WHAT YOU WILL BE ABLE TO DO</h2>
+        <div class="bd">
+        <div class="cards xl g1">
+          <div class="card blue"><div class="num">1</div><div><div class="en">Know what they are for</div><span class="vi">Hiểu vai trò của đầu trang, chân trang.</span></div></div>
+          <div class="card amber"><div class="num">2</div><div><div class="en">Insert them</div><span class="vi">Thêm được đầu trang, chân trang vào văn bản.</span></div></div>
+          <div class="card green"><div class="num">3</div><div><div class="en">Number the pages</div><span class="vi">Đánh số trang tự động.</span></div></div>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 -->
+    <section class="slide" data-part="Khởi động">
+      <div class="slide-z">
+        <div class="kicker">Warm-up · Sự cố ở phòng in</div>
+        <h2>30 PAGES ON THE FLOOR!</h2>
+        <div class="bd">
+        <div class="chat"><div class="say "><div class="who">An</div><div class="bub">Ôi! Gió thổi bay hết 30 trang tài liệu dự án vừa in rồi!</div></div><div class="say b step"><div class="who">Minh</div><div class="bub">Trang nào trước, trang nào sau đây? Lẫn cả với tài liệu nhóm khác nữa.</div></div><div class="say c step"><div class="who">Khoa</div><div class="bub">Giá mà trang nào cũng ghi <b>tên tài liệu</b> và <b>số trang</b>…</div></div></div>
+        <div class="callout amber step"><div class="ico">💡</div><div><div class="en">Mở một cuốn sách giáo khoa: phần lề trên, lề dưới có gì?</div><span class="vi">Tên bài, tên chủ đề, số trang</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 -->
+    <section class="slide" data-part="1. Đầu trang, chân trang">
+      <div class="slide-z">
+        <div class="kicker">Explore · Lật thẻ</div>
+        <h2>TOP AND BOTTOM</h2>
+        <div class="bd">
+        <div class="ix" data-ix="flip"><script type="application/json">{"cards":[["⬆️","Header\u003cbr>Đầu trang","Phần nằm ở \u003cb>lề trên\u003c/b>, tách biệt với nội dung chính."],["⬇️","Footer\u003cbr>Chân trang","Phần nằm ở \u003cb>lề dưới\u003c/b>, tách biệt với nội dung chính."],["🔢","Page Number\u003cbr>Số trang","\u003cb>Tự động\u003c/b> tăng, tự cập nhật khi thêm bớt trang."]]}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 -->
+    <section class="slide" data-part="1. Đầu trang, chân trang">
+      <div class="slide-z">
+        <div class="kicker">Sort · Ghi gì ở đầu trang, chân trang?</div>
+        <h2>SHORT & USEFUL</h2>
+        <p class="sub" style="font-size:25px">Đây là chỗ cho thông tin ngắn gọn, lặp lại trên mọi trang.</p>
+        <div class="bd">
+        <div class="ix" data-ix="sort"><script type="application/json">{"bins":[["✅ Phù hợp",""],["🚫 Không phù hợp",""]],"items":[["Tên tài liệu",0],["Số trang",0],["Tên tác giả, tên lớp",0],["Cả đoạn mở bài",1],["Bảng số liệu chi tiết",1],["Ngày tháng",0]]}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 -->
+    <section class="slide" data-part="1. Đầu trang, chân trang">
+      <div class="slide-z">
+        <div class="kicker">Lab · Tài liệu dự án</div>
+        <h2>SET UP THE PAGE</h2>
+        <p class="sub" style="font-size:25px">Yêu cầu giống bài thực hành trong SGK.</p>
+        <div class="bd">
+        <div class="ix" data-ix="panel"><script type="application/json">{"kind":"doc","ctl":["header","footer","pageno"],"title":"DỰ ÁN TRƯỜNG HỌC XANH","header":"Tài liệu dự án","footer":"CLB Tin học","paras":["Dự án được các bạn trong câu lạc bộ thực hiện từ tháng 9 đến tháng 5.","Mỗi lớp phụ trách một khu vực, có nhật kí chăm sóc cây và ảnh chụp hằng tuần.","Kết quả được trình bày trong ngày hội khoa học của trường."],"goals":[["header","left","Đầu trang “Tài liệu dự án” ở bên trái"],["footer","right","Chân trang “CLB Tin học” ở bên phải"],["pageno","bot","Số trang ở giữa chân trang"]],"why":"Chỉ làm một lần, mọi trang đều có."}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 -->
+    <section class="slide notes" data-part="Ghi nhớ">
+      <div class="slide-z">
+        <div class="notes-head"><div class="icon">📓</div><div><div class="t-en">CORE NOTES</div><div class="t-vi">Ghi nhớ cốt lõi — Đầu trang và chân trang</div></div><div class="pg">1/1</div></div>
+        <ol class="core"><li><span class="rn">1</span><div class="en"><span class="k">Đầu trang (header)</span>, <span class="k">chân trang (footer)</span> nằm ở lề trên, lề dưới, <span class="k">tách biệt</span> với văn bản chính.</div></li><li><span class="rn">2</span><div class="en">Thường chứa <span class="k">thông tin ngắn gọn</span>: tên tài liệu, tác giả, ngày tháng, số trang.</div></li><li><span class="rn">3</span><div class="en">Thông tin được <span class="k">tự động thêm vào tất cả các trang</span>; số trang được đánh <span class="k">tự động</span>.</div></li></ol>
+      </div>
+    </section>
+
+    <!-- 08 -->
+    <section class="slide" data-part="2. Cách làm">
+      <div class="slide-z">
+        <div class="kicker">Steps · Đầu trang</div>
+        <h2>INSERT A HEADER</h2>
+        <div class="bd">
+        <div class="ix" data-ix="order"><script type="application/json">{"items":["Chọn thẻ Insert","Trong nhóm Header & Footer, chọn Header","Chọn mẫu Blank","Gõ “Tài liệu dự án”, định dạng","Nháy Close Header and Footer"],"why":"Chân trang làm tương tự với lệnh Footer. Nháy đúp vào lề trên để sửa lại."}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 09 -->
+    <section class="slide" data-part="2. Cách làm">
+      <div class="slide-z">
+        <div class="kicker">Match · Số trang</div>
+        <h2>PAGE NUMBER MENU</h2>
+        <div class="bd">
+        <div class="ix" data-ix="match"><script type="application/json">{"pairs":[["Top of Page","Số trang ở đầu trang"],["Bottom of Page","Số trang ở chân trang"],["Plain Number 2","Số ở giữa"],["Format Page Numbers","Đổi kiểu số, số bắt đầu"],["Remove Page Numbers","Bỏ đánh số trang"]]}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10 -->
+    <section class="slide" data-part="2. Cách làm">
+      <div class="slide-z">
+        <div class="kicker">Check · Phát biểu nào đúng?</div>
+        <h2>TRUE OR FALSE</h2>
+        <div class="bd">
+        <div class="ix" data-ix="tf"><script type="application/json">{"rows":[["Đầu trang được tự động lặp lại trên các trang",true],["Phải gõ số trang bằng tay cho từng trang",false],["Có thể định dạng phông chữ, màu của đầu trang",true],["Đầu trang nên chứa toàn bộ nội dung chính",false,"Chỉ nên là thông tin ngắn gọn."],["Thêm một trang vào giữa thì số trang tự cập nhật",true]]}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11 -->
+    <section class="slide" data-part="3. Thực hành">
+      <div class="slide-z">
+        <div class="kicker">On the computer · Hoàn thiện tài liệu</div>
+        <h2>PROJECT DOCUMENT</h2>
+        <div class="bd">
+        <div style="display:grid;grid-template-columns:1fr 290px;gap:24px;align-items:center"><ol class="todo"><li><div><div class="en">Mở tệp tài liệu dự án có ít nhất 3 trang</div></div></li><li><div><div class="en">Header/Blank: “Tài liệu dự án”</div></div></li><li><div><div class="en">Footer/Blank: “CLB Tin học”</div></div></li><li><div><div class="en">Page Number → Bottom of Page → Plain Number 2</div><span class="vi">Bộ chân trang có sẵn có thể bị thay; hãy kiểm tra lại</span></div></li><li><div><div class="en">Cuộn qua mọi trang để kiểm tra, lưu tệp</div></div></li></ol><div class="timer step" data-min="20"><div class="t" style="font-size:86px">20:00</div><div class="l">Bấm để dừng</div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 12 -->
+    <section class="slide" data-part="3. Thực hành">
+      <div class="slide-z">
+        <div class="kicker">Problem · Trang bìa không cần số</div>
+        <h2>THINK LIKE AN EDITOR</h2>
+        <div class="bd">
+        <div class="ix" data-ix="quiz"><script type="application/json">{"q":"Trang bìa của tài liệu không nên có đầu trang và số trang. Em chọn gì?","ok":"Different First Page","no":["Xoá trang bìa","Remove Page Numbers","Tô trắng số trang"],"why":"Khi con trỏ ở đầu trang, thẻ Design hiện tuỳ chọn Different First Page (trang đầu khác biệt)."}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 13 -->
+    <section class="slide" data-part="Đấu trường">
+      <div class="slide-z">
+        <div class="kicker">Game · Đấu trường hai đội</div>
+        <h2>OPEN THE DOORS!</h2>
+        <p class="sub" style="font-size:25px">Hai đội lần lượt mở ô. Đúng ngay: 10 điểm · đúng sau khi thử lại: 5 điểm.</p>
+        <div class="bd">
+        <div class="ix" data-ix="arena"><script type="application/json">{"qs":[{"q":"Header là gì?","ok":"Phần thông tin ở lề trên của trang","no":["Tiêu đề bài viết","Trang đầu tiên","Tên tệp"],"why":""},{"q":"Footer nằm ở đâu?","ok":"Lề dưới","no":["Lề trái","Lề trên","Giữa trang"],"why":""},{"q":"Lệnh Header thuộc thẻ…","ok":"Insert","no":["Home","View","Review"],"why":""},{"q":"Lợi ích lớn nhất của đầu trang, chân trang là…","ok":"Nhập một lần, có trên mọi trang","no":["Chữ to hơn","Tệp nhẹ hơn","In nhanh hơn"],"why":""},{"q":"Số trang ở giữa chân trang chọn…","ok":"Bottom of Page → Plain Number 2","no":["Top of Page → Plain Number 1","Page Margins","Page Break"],"why":""},{"q":"Sửa đầu trang nhanh nhất bằng cách…","ok":"Nháy đúp vào vùng lề trên","no":["Xoá tệp làm lại","Nhấn F5","Đổi hướng trang"],"why":""},{"q":"Đang soạn đầu trang, muốn quay lại nội dung chính thì…","ok":"Nháy Close Header and Footer","no":["Tắt máy","Nhấn Ctrl + P","Xoá đầu trang"],"why":""},{"q":"Nội dung nào hợp với chân trang?","ok":"Tên câu lạc bộ, số trang","no":["Cả bài văn","Danh sách 40 học sinh","Bức ảnh cỡ lớn"],"why":""}]}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 14 -->
+    <section class="slide" data-part="Tổng kết">
+      <div class="slide-z">
+        <div class="kicker">Wrap-up · Hôm nay em đã học</div>
+        <h2>TODAY I LEARNED…</h2>
+        <div class="bd">
+        <div class="cards g2">
+          <div class="card blue"><div class="num">1</div><div><div class="en">Header</div><span class="vi">Lề trên, mọi trang</span></div></div>
+          <div class="card blue"><div class="num">2</div><div><div class="en">Footer</div><span class="vi">Lề dưới, mọi trang</span></div></div>
+          <div class="card blue"><div class="num">3</div><div><div class="en">Page number</div><span class="vi">Tự động, tự cập nhật</span></div></div>
+          <div class="card blue"><div class="num">4</div><div><div class="en">Keep it short</div><span class="vi">Ngắn gọn, hữu ích</span></div></div>
+        </div>
+        <div class="frame step" style="margin-top:14px"><div class="en" style="font-size:26px">🗣 Kể lại cho bạn bên cạnh trong 30 giây: điều quan trọng nhất hôm nay là gì?</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 15 -->
+    <section class="slide" data-part="Về nhà">
+      <div class="slide-z">
+        <div class="kicker">Homework · Vận dụng</div>
+        <h2>YOUR TURN</h2>
+        <div class="bd">
+        <div class="cards g2">
+          <div class="card blue"><div class="num">1</div><div><div class="en">Tập “Truyện cổ tích”</div><span class="vi">Ít nhất 3 trang: đầu trang “Truyện cổ tích” bên trái, số trang ở giữa chân trang.</span></div></div>
+          <div class="card amber"><div class="num">2</div><div><div class="en">Bài tập lớn môn khác</div><span class="vi">Thêm đầu trang (tên, lớp) và số trang cho một bài em sắp nộp.</span></div></div>
+        </div>
+        <div class="next-up"><div class="en">Next: Lesson 10a — Advanced Slides 🎯</div><span class="vi">Bài 10a: Định dạng nâng cao cho trang chiếu.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HUD -->
+    <div id="hud">
+      <span id="part-label">Bài 9a</span>
+      <div id="ticks"></div>
+      <span id="more-hint" hidden>▼ more</span>
+      <span id="reveal-hint" hidden></span>
+      <span id="counter">01 / 15</span>
+    </div>
+    <div id="help">← → chuyển slide · F toàn màn hình<br>+ − 0 zoom · M âm thanh</div>
+
+  </div>
+</div>
+
+<div id="zoombar">
+  <button id="fsBtn" title="Toàn màn hình (F)">⛶</button>
+  <span class="zsep"></span>
+  <button id="zMinus" title="Thu nhỏ (−)">A−</button>
+  <input type="range" id="zRange" min="80" max="170" step="10" value="100" aria-label="Zoom">
+  <button id="zPlus" title="Phóng to (+)">A+</button>
+  <span id="zVal">100%</span>
+  <button id="zReset" title="Về 100% (phím 0)">100%</button>
+  <button id="zPin" title="Ghim thanh zoom (Z)">📌</button>
+</div>
+<div id="ztoast"></div>
+
+<script src="../../assets/lesson/interact.js"></script>
+<script src="../../assets/lesson/sims.js"></script>
+<script src="../../assets/lesson/slides.js"></script>
+<script src="../../assets/js/promo-banner.js" defer></script>
+</body>
+</html>

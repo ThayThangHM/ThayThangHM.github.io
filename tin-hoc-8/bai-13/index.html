@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data in Programs · Tin học 8 — Bài 13</title>
+<meta name="description" content="Bài giảng tương tác Tin học 8, Bài 13: Biểu diễn dữ liệu (Kết nối tri thức với cuộc sống).">
+<link rel="stylesheet" href="../../assets/lesson/styles.css">
+<link rel="stylesheet" href="../../assets/lesson/interact.css">
+</head>
+<body>
+<!--
+  TIN HỌC 8 · BÀI 13 — BIỂU DIỄN DỮ LIỆU
+  PPCT (KHDH 2026–2027): 1 tiết · tiết 28 · tuần 28
+  Nguồn: KHBD Tin học 8 trong KHDH-2026 (SGK Kết nối tri thức với cuộc sống).
+  Trang này là BẢN GỐC, sửa trực tiếp tại đây. Giao diện và bộ tương tác dùng chung: assets/lesson/.
+  Mỗi hoạt động là một khối JSON trong <div class="ix">: sửa câu hỏi, đáp án ngay trong khối đó.
+  Phím: → PageDown Space = tiếp · ← PageUp = lùi · F toàn màn hình · + − 0 zoom · Z ghim zoom · M tắt/bật tiếng.
+-->
+
+<div id="viewport">
+  <div id="stage">
+
+    <!-- 01 -->
+    <section class="slide" data-part="Bài 13">
+      <div class="slide-z split wide-left">
+        <div>
+          <div class="kicker">Tin học 8 · Chủ đề 5 · Giải quyết vấn đề với sự trợ giúp của máy tính</div>
+          <h1 style="font-size:80px">DATA IN PROGRAMS</h1>
+          <p class="sub" style="font-size:36px;font-style:normal;font-weight:800;color:var(--blue-deep)">Bài 13 — Biểu diễn dữ liệu</p>
+          <p class="lead-vi vi mt">1 tiết · Kiểu dữ liệu, hằng, biến, biểu thức</p>
+        </div>
+        <div class="viz" style="font-size:150px;line-height:1.15;text-align:center">🔤</div>
+      </div>
+    </section>
+
+    <!-- 02 -->
+    <section class="slide" data-part="Mục tiêu">
+      <div class="slide-z">
+        <div class="kicker">Goals · Sau bài học, em có thể</div>
+        <h2>WHAT YOU WILL BE ABLE TO DO</h2>
+        <div class="bd">
+        <div class="cards xl g1">
+          <div class="card blue"><div class="num">1</div><div><div class="en">Name data types</div><span class="vi">Nêu được kiểu số, xâu kí tự, lôgic.</span></div></div>
+          <div class="card amber"><div class="num">2</div><div><div class="en">Tell apart constants, variables, expressions</div><span class="vi">Phân biệt được hằng, biến, biểu thức và nêu ví dụ.</span></div></div>
+          <div class="card green"><div class="num">3</div><div><div class="en">Use them in Scratch</div><span class="vi">Vẽ được đa giác đều có số cạnh bất kì nhập từ bàn phím.</span></div></div>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 -->
+    <section class="slide" data-part="Khởi động">
+      <div class="slide-z">
+        <div class="kicker">Warm-up · Máy hiểu thế nào?</div>
+        <h2>“12” + 3 = ?</h2>
+        <p class="sub" style="font-size:25px">Trong bảng tính lớp 7, em đã gặp những kiểu dữ liệu nào?</p>
+        <div class="bd">
+        <div class="ix" data-ix="sort"><script type="application/json">{"bins":[["🔢 Số",""],["🔤 Chữ (văn bản)",""],["✅ Đúng / Sai",""]],"items":[["3,14",0],["“Xin chào”",1],["5 &gt; 3",2],["2026",0],["“Lớp 8A”",1],["10 &lt; 2",2]]}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 -->
+    <section class="slide" data-part="1. Kiểu dữ liệu">
+      <div class="slide-z">
+        <div class="kicker">Explore · Lật thẻ</div>
+        <h2>THREE DATA TYPES</h2>
+        <div class="bd">
+        <div class="ix" data-ix="flip"><script type="application/json">{"cards":[["🔢","Number\u003cbr>Kiểu số","Giá trị: 5; −2; 3,14\u003cbr>Phép toán: \u003cb>+ − * /\u003c/b>, làm tròn, so sánh"],["🔤","String\u003cbr>Xâu kí tự","Giá trị: “Xin chào”\u003cbr>Phép toán: \u003cb>kết hợp\u003c/b>, \u003cb>độ dài\u003c/b>, lấy kí tự"],["⚖️","Boolean\u003cbr>Lôgic","Giá trị: \u003cb>đúng\u003c/b>, \u003cb>sai\u003c/b>\u003cbr>Phép toán: \u003cb>và, hoặc, không phải\u003c/b>"]]}</script></div>
+        <div class="callout  step"><div class="ico">📦</div><div><div class="en">Mỗi kiểu dữ liệu gồm một tập giá trị và các phép toán trên những giá trị đó.</div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 -->
+    <section class="slide" data-part="1. Kiểu dữ liệu">
+      <div class="slide-z">
+        <div class="kicker">Lab · Biểu thức sống động</div>
+        <h2>CHANGE THE VARIABLE</h2>
+        <div class="bd">
+        <div class="ix" data-ix="expr"><script type="application/json">{}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 -->
+    <section class="slide" data-part="2. Hằng, biến, biểu thức">
+      <div class="slide-z">
+        <div class="kicker">Meet · Ba nhân vật</div>
+        <h2>CONSTANT · VARIABLE · EXPRESSION</h2>
+        <div class="bd">
+        <div class="cards g3">
+          <div class="card blue step"><div class="ico">🔒</div><div><div class="en">Hằng</div><span class="vi">Giá trị không đổi khi chương trình chạy: 900, 360, “Xin chào”</span></div></div>
+          <div class="card amber step"><div class="ico">📦</div><div><div class="en">Biến</div><span class="vi">Có tên, giá trị thay đổi được: số cạnh, tên</span></div></div>
+          <div class="card green step"><div class="ico">🧮</div><div><div class="en">Biểu thức</div><span class="vi">Kết hợp biến, hằng, phép toán: 360 / số cạnh</span></div></div>
+        </div>
+        <div class="ix" data-ix="sort"><script type="application/json">{"bins":[["🔒 Hằng",""],["📦 Biến",""],["🧮 Biểu thức",""]],"items":[["360",0],["số cạnh",1],["900 / số cạnh",2],["“Nhập số cạnh:”",0],["điểm",1],["điểm &gt; 8",2]]}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 -->
+    <section class="slide notes" data-part="Ghi nhớ">
+      <div class="slide-z">
+        <div class="notes-head"><div class="icon">📓</div><div><div class="t-en">CORE NOTES</div><div class="t-vi">Ghi nhớ cốt lõi — Biểu diễn dữ liệu</div></div><div class="pg">1/1</div></div>
+        <ol class="core"><li><span class="rn">1</span><div class="en">Ba <span class="k">kiểu dữ liệu</span> phổ biến: <span class="k">số, xâu kí tự, lôgic</span>. Mỗi kiểu có tập giá trị và các phép toán.</div></li><li><span class="rn">2</span><div class="en"><span class="k">Hằng</span>: giá trị không đổi. <span class="k">Biến</span>: có tên, lưu giá trị có thể thay đổi khi chương trình chạy.</div></li><li><span class="rn">3</span><div class="en"><span class="k">Biểu thức</span>: kết hợp biến, hằng, dấu ngoặc, phép toán và hàm; cho kết quả thuộc một kiểu dữ liệu.</div></li></ol>
+      </div>
+    </section>
+
+    <!-- 08 -->
+    <section class="slide" data-part="3. Vận dụng">
+      <div class="slide-z">
+        <div class="kicker">Lab · Đa giác đều có số cạnh bất kì</div>
+        <h2>ONE PROGRAM, EVERY POLYGON</h2>
+        <p class="sub" style="font-size:25px">Chỉ cần đổi giá trị của một biến.</p>
+        <div class="bd">
+        <div class="ix" data-ix="turtle"><script type="application/json">{"auto":true,"n":5,"goals":[[5,"Ngũ giác đều (5 cạnh)"],[6,"Lục giác đều (6 cạnh)"],["x","Đa giác đều có hơn 6 cạnh"]]}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 09 -->
+    <section class="slide" data-part="3. Vận dụng">
+      <div class="slide-z">
+        <div class="kicker">Think · Vì sao là 900 và 360?</div>
+        <h2>WHY THESE NUMBERS?</h2>
+        <div class="bd">
+        <div class="ix" data-ix="match"><script type="application/json">{"pairs":[["900","Chu vi của hình, giữ không đổi"],["900 / số cạnh","Độ dài một cạnh"],["360","Tổng các góc quay một vòng"],["360 / số cạnh","Góc quay mỗi lần"],["số cạnh","Giá trị nhập từ bàn phím"]]}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10 -->
+    <section class="slide" data-part="3. Vận dụng">
+      <div class="slide-z">
+        <div class="kicker">On the computer · Duongdi.sb3</div>
+        <h2>CODE IT</h2>
+        <div class="bd">
+        <div style="display:grid;grid-template-columns:1fr 290px;gap:24px;align-items:center"><ol class="todo"><li><div><div class="en">Tạo ba biến: số cạnh, độ dài, góc</div></div></li><li><div><div class="en">Hỏi “Nhập số cạnh:” và gán cho biến số cạnh</div></div></li><li><div><div class="en">Tính độ dài, góc bằng biểu thức</div><span class="vi">900 / số cạnh; 360 / số cạnh</span></div></li><li><div><div class="en">Lặp (số cạnh) lần, thử với 3, 5, 8, 20</div><span class="vi">20 cạnh trông giống hình gì?</span></div></li></ol><div class="timer step" data-min="15"><div class="t" style="font-size:86px">15:00</div><div class="l">Bấm để dừng</div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11 -->
+    <section class="slide" data-part="3. Vận dụng">
+      <div class="slide-z">
+        <div class="kicker">Bonus · Hình tròn</div>
+        <h2>CIRCUMFERENCE & AREA</h2>
+        <p class="sub" style="font-size:25px">Đâu là hằng, biến, biểu thức trong chương trình này?</p>
+        <div class="bd">
+        <div class="ix" data-ix="flow"><script type="application/json">{"prog":"circle"}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 12 -->
+    <section class="slide" data-part="Đấu trường">
+      <div class="slide-z">
+        <div class="kicker">Game · Đấu trường hai đội</div>
+        <h2>OPEN THE DOORS!</h2>
+        <p class="sub" style="font-size:25px">Hai đội lần lượt mở ô. Đúng ngay: 10 điểm · đúng sau khi thử lại: 5 điểm.</p>
+        <div class="bd">
+        <div class="ix" data-ix="arena"><script type="application/json">{"qs":[{"q":"“5 &gt; 3” cho kết quả kiểu gì?","ok":"Lôgic","no":["Số","Xâu kí tự","Không có kiểu"],"why":""},{"q":"Giá trị nào là hằng xâu kí tự?","ok":"“Tin học 8”","no":["số cạnh","7 + 1","đúng"],"why":""},{"q":"Biến khác hằng ở chỗ…","ok":"Giá trị có thể thay đổi","no":["Không có tên","Luôn là số","Chỉ dùng một lần"],"why":""},{"q":"kết hợp “Tin” và “học” cho…","ok":"“Tinhọc”","no":["“Tin học”","8","đúng"],"why":"Máy không tự thêm dấu cách."},{"q":"độ dài của “Scratch” là…","ok":"7","no":["6","8","1"],"why":""},{"q":"(3 &gt; 2) và (1 &gt; 4) cho kết quả…","ok":"sai","no":["đúng","5","báo lỗi"],"why":"“và” chỉ đúng khi cả hai cùng đúng."},{"q":"Trong “360 / số cạnh”, 360 là…","ok":"Hằng","no":["Biến","Xâu kí tự","Lôgic"],"why":""},{"q":"Để lưu số người chơi nhập vào, em dùng…","ok":"Biến","no":["Hằng","Phông nền","Âm thanh"],"why":""}]}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 13 -->
+    <section class="slide" data-part="Tổng kết">
+      <div class="slide-z">
+        <div class="kicker">Wrap-up · Hôm nay em đã học</div>
+        <h2>TODAY I LEARNED…</h2>
+        <div class="bd">
+        <div class="cards g2">
+          <div class="card blue"><div class="num">1</div><div><div class="en">Three types</div><span class="vi">Số, xâu kí tự, lôgic</span></div></div>
+          <div class="card blue"><div class="num">2</div><div><div class="en">Constant</div><span class="vi">Không đổi</span></div></div>
+          <div class="card blue"><div class="num">3</div><div><div class="en">Variable</div><span class="vi">Có tên, thay đổi được</span></div></div>
+          <div class="card blue"><div class="num">4</div><div><div class="en">Expression</div><span class="vi">Kết hợp để ra giá trị mới</span></div></div>
+        </div>
+        <div class="frame step" style="margin-top:14px"><div class="en" style="font-size:26px">🗣 Kể lại cho bạn bên cạnh trong 30 giây: điều quan trọng nhất hôm nay là gì?</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 14 -->
+    <section class="slide" data-part="Về nhà">
+      <div class="slide-z">
+        <div class="kicker">Homework · Vận dụng</div>
+        <h2>YOUR TURN</h2>
+        <div class="bd">
+        <div class="cards g2">
+          <div class="card blue"><div class="num">1</div><div><div class="en">Chu vi, diện tích hình tròn</div><span class="vi">Viết chương trình Scratch nhập bán kính, tính và thông báo kết quả.</span></div></div>
+          <div class="card amber"><div class="num">2</div><div><div class="en">Máy chào hỏi</div><span class="vi">Hỏi tên, tuổi rồi nói “Chào … , 10 năm nữa bạn … tuổi”.</span></div></div>
+        </div>
+        <div class="next-up"><div class="en">Next: Lesson 14 — Control Structures 🎲</div><span class="vi">Bài 14: Cấu trúc điều khiển.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HUD -->
+    <div id="hud">
+      <span id="part-label">Bài 13</span>
+      <div id="ticks"></div>
+      <span id="more-hint" hidden>▼ more</span>
+      <span id="reveal-hint" hidden></span>
+      <span id="counter">01 / 14</span>
+    </div>
+    <div id="help">← → chuyển slide · F toàn màn hình<br>+ − 0 zoom · M âm thanh</div>
+
+  </div>
+</div>
+
+<div id="zoombar">
+  <button id="fsBtn" title="Toàn màn hình (F)">⛶</button>
+  <span class="zsep"></span>
+  <button id="zMinus" title="Thu nhỏ (−)">A−</button>
+  <input type="range" id="zRange" min="80" max="170" step="10" value="100" aria-label="Zoom">
+  <button id="zPlus" title="Phóng to (+)">A+</button>
+  <span id="zVal">100%</span>
+  <button id="zReset" title="Về 100% (phím 0)">100%</button>
+  <button id="zPin" title="Ghim thanh zoom (Z)">📌</button>
+</div>
+<div id="ztoast"></div>
+
+<script src="../../assets/lesson/interact.js"></script>
+<script src="../../assets/lesson/sims.js"></script>
+<script src="../../assets/lesson/slides.js"></script>
+<script src="../../assets/js/promo-banner.js" defer></script>
+</body>
+</html>

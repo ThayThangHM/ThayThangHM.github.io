@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Binary Search · Tin học 7 — Bài 15</title>
+<meta name="description" content="Bài giảng tương tác Tin học 7, Bài 15: Thuật toán tìm kiếm nhị phân (Kết nối tri thức với cuộc sống).">
+<link rel="stylesheet" href="../../assets/lesson/styles.css">
+<link rel="stylesheet" href="../../assets/lesson/interact.css">
+</head>
+<body>
+<!--
+  TIN HỌC 7 · BÀI 15 — THUẬT TOÁN TÌM KIẾM NHỊ PHÂN
+  PPCT (KHDH 2026–2027): 2 tiết (1 LT, 1 TH) · tiết 29, 30 · tuần 29, 30
+  Nguồn: KHBD Tin học 7 trong KHDH-2026 (SGK Kết nối tri thức với cuộc sống).
+  Trang này là BẢN GỐC, sửa trực tiếp tại đây. Giao diện và bộ tương tác dùng chung: assets/lesson/.
+  Mỗi hoạt động là một khối JSON trong <div class="ix">: sửa câu hỏi, đáp án ngay trong khối đó.
+  Phím: → PageDown Space = tiếp · ← PageUp = lùi · F toàn màn hình · + − 0 zoom · Z ghim zoom · M tắt/bật tiếng.
+-->
+
+<div id="viewport">
+  <div id="stage">
+
+    <!-- 01 -->
+    <section class="slide" data-part="Bài 15">
+      <div class="slide-z split wide-left">
+        <div>
+          <div class="kicker">Tin học 7 · Chủ đề 5 · Giải quyết vấn đề với sự trợ giúp của máy tính</div>
+          <h1 style="font-size:80px">BINARY SEARCH</h1>
+          <p class="sub" style="font-size:36px;font-style:normal;font-weight:800;color:var(--blue-deep)">Bài 15 — Thuật toán tìm kiếm nhị phân</p>
+          <p class="lead-vi vi mt">2 tiết · Mỗi bước loại bỏ một nửa:<br>nhanh đến bất ngờ</p>
+        </div>
+        <div class="viz" style="font-size:150px;line-height:1.15;text-align:center">⚡</div>
+      </div>
+    </section>
+
+    <!-- 02 -->
+    <section class="slide" data-part="Mục tiêu">
+      <div class="slide-z">
+        <div class="kicker">Goals · Sau bài học, em có thể</div>
+        <h2>WHAT YOU WILL BE ABLE TO DO</h2>
+        <div class="bd">
+        <div class="cards xl g1">
+          <div class="card blue"><div class="num">1</div><div><div class="en">Explain binary search</div><span class="vi">Giải thích được thuật toán tìm kiếm nhị phân.</span></div></div>
+          <div class="card amber"><div class="num">2</div><div><div class="en">Simulate it</div><span class="vi">Mô phỏng được thuật toán trên danh sách đã sắp xếp.</span></div></div>
+          <div class="card green"><div class="num">3</div><div><div class="en">Compare</div><span class="vi">Biết vì sao cần sắp xếp trước và khi nào thì nhanh hơn.</span></div></div>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 -->
+    <section class="slide" data-part="Khởi động">
+      <div class="slide-z">
+        <div class="kicker">Warm-up · Đoán số từ 1 đến 100</div>
+        <h2>BEAT THE MACHINE</h2>
+        <p class="sub" style="font-size:25px">Đoán trúng trong không quá 7 lần! Cả lớp cùng chọn số.</p>
+        <div class="bd">
+        <div class="ix" data-ix="guess"><script type="application/json">{"max":100,"why":"Mẹo chắc thắng: luôn đoán số ở giữa vùng còn lại."}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 -->
+    <section class="slide" data-part="1. Ý tưởng">
+      <div class="slide-z">
+        <div class="kicker">Think · Tra từ điển</div>
+        <h2>WHERE DO YOU OPEN THE BOOK?</h2>
+        <div class="bd">
+        <div class="ix" data-ix="quiz"><script type="application/json">{"q":"Em cần tra từ “school” trong từ điển dày 1 000 trang. Cách nào nhanh nhất?","ok":"Mở khoảng giữa, xem từ cần tìm ở trước hay sau, rồi lặp lại","no":["Lật từng trang từ trang 1","Mở ngẫu nhiên đến khi gặp","Đọc hết phần chữ A"],"why":"Từ điển đã sắp xếp theo bảng chữ cái nên mỗi lần mở, em bỏ được cả một phần sách."}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 -->
+    <section class="slide" data-part="1. Ý tưởng">
+      <div class="slide-z">
+        <div class="kicker">Rule · Vị trí giữa</div>
+        <h2>FIND THE MIDDLE</h2>
+        <div class="bd">
+        <div class="addr-line mt" style="font-size:36px"><span class="d">Vị trí giữa</span><span class="p">=</span><span class="path">phần nguyên của (vị trí đầu + vị trí cuối) : 2</span></div>
+        <div class="ix" data-ix="match"><script type="application/json">{"pairs":[["Đầu 1, cuối 9","(1 + 9) : 2 = 5"],["Đầu 6, cuối 9","phần nguyên của 7,5 là 7"],["Đầu 1, cuối 6","phần nguyên của 3,5 là 3"],["Đầu 8, cuối 9","phần nguyên của 8,5 là 8"]]}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 -->
+    <section class="slide" data-part="1. Ý tưởng">
+      <div class="slide-z">
+        <div class="kicker">Lab · Tìm khách hàng tên Trúc</div>
+        <h2>HALF IT EVERY TIME</h2>
+        <p class="sub" style="font-size:25px">Danh sách đã sắp xếp theo bảng chữ cái. Lật thẻ ở vị trí giữa!</p>
+        <div class="bd">
+        <div class="ix" data-ix="search"><script type="application/json">{"mode":"bin","list":["An","Bình","Châu","Dũng","Hoà","Mai","Sơn","Trúc","Vi"],"target":"Trúc","targets":["Trúc","An","Hoà","Vi","Lan"]}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 -->
+    <section class="slide" data-part="1. Ý tưởng">
+      <div class="slide-z">
+        <div class="kicker">Compare · Cùng tìm Trúc</div>
+        <h2>8 STEPS OR 3 STEPS?</h2>
+        <div class="bd">
+        <table class="big"><tr><th></th><th>🔦 Tuần tự</th><th>⚡ Nhị phân</th></tr><tr class="step"><td>Tìm “Trúc” trong 9 tên</td><td>8 bước</td><td><b>3 bước</b></td></tr><tr class="step"><td>Danh sách cần sắp xếp trước?</td><td>Không</td><td><b>Có</b></td></tr><tr class="step"><td>Tối đa với 1 000 phần tử</td><td>1 000 bước</td><td><b>10 bước</b></td></tr><tr class="step"><td>Tối đa với 1 000 000 phần tử</td><td>1 000 000 bước</td><td><b>20 bước</b></td></tr></table>
+        <div class="callout  step"><div class="ico">🚀</div><div><div class="en">Mỗi bước bỏ đi một nửa: 1 000 → 500 → 250 → 125 → … → 1</div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 08 -->
+    <section class="slide" data-part="1. Ý tưởng">
+      <div class="slide-z">
+        <div class="kicker">Trap · Danh sách chưa sắp xếp</div>
+        <h2>WHAT IF IT IS NOT SORTED?</h2>
+        <div class="bd">
+        <div class="ix" data-ix="quiz"><script type="application/json">{"q":"Tìm số 2 trong danh sách [9, 4, 7, 2, 5] bằng tìm kiếm nhị phân thì sao?","ok":"Có thể bỏ sót dù số 2 có trong danh sách","no":["Vẫn luôn đúng","Nhanh gấp đôi","Máy tự sắp xếp"],"why":"Số giữa là 7; vì 2 &lt; 7 nên thuật toán tìm ở nửa trước [9, 4] và kết luận sai là không có. Phải sắp xếp trước!"}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 09 -->
+    <section class="slide notes" data-part="Ghi nhớ">
+      <div class="slide-z">
+        <div class="notes-head"><div class="icon">📓</div><div><div class="t-en">CORE NOTES</div><div class="t-vi">Ghi nhớ cốt lõi — Tìm kiếm nhị phân</div></div><div class="pg">1/1</div></div>
+        <ol class="core"><li><span class="rn">1</span><div class="en"><span class="k">Tìm kiếm nhị phân (binary search)</span> thực hiện trên danh sách <span class="k">đã được sắp xếp</span>, bắt đầu từ <span class="k">vị trí giữa</span>.</div></li><li><span class="rn">2</span><div class="en">Tại mỗi bước, so sánh với phần tử ở giữa: bằng thì dừng; nhỏ hơn thì tìm <span class="k">nửa trước</span>; lớn hơn thì tìm <span class="k">nửa sau</span>.</div></li><li><span class="rn">3</span><div class="en"><span class="k">Chừng nào chưa tìm thấy và chưa hết</span> vùng tìm kiếm thì còn tìm tiếp. Mỗi bước <span class="k">thu hẹp một nửa</span> phạm vi.</div></li></ol>
+      </div>
+    </section>
+
+    <!-- 10 -->
+    <section class="slide" data-part="2. Luyện tập">
+      <div class="slide-z">
+        <div class="kicker">Challenge · Có 15 trong danh sách không?</div>
+        <h2>NOT FOUND?</h2>
+        <p class="sub" style="font-size:25px">Khi hết vùng tìm kiếm thì kết luận “không tìm thấy”.</p>
+        <div class="bd">
+        <div class="ix" data-ix="search"><script type="application/json">{"mode":"bin","list":[3,5,7,11,12,25],"target":15,"targets":[15,3,11,25]}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11 -->
+    <section class="slide" data-part="2. Luyện tập">
+      <div class="slide-z">
+        <div class="kicker">Trace · Tìm “Mai” trong [Hoa, Lan, Ly, Mai, Phong, Vi]</div>
+        <h2>FOLLOW THE STEPS</h2>
+        <div class="bd">
+        <div class="ix" data-ix="order"><script type="application/json">{"items":["Vùng 1 đến 6: xét vị trí 3, “Ly”","“Mai” đứng sau “Ly”: tìm nửa sau, vùng 4 đến 6","Xét vị trí 5, “Phong”","“Mai” đứng trước “Phong”: vùng chỉ còn vị trí 4","Xét vị trí 4, “Mai”: tìm thấy!"],"why":"Tổng cộng 3 lần so sánh: Ly → Phong → Mai."}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 12 -->
+    <section class="slide" data-part="2. Luyện tập">
+      <div class="slide-z">
+        <div class="kicker">Unplugged · Trò chơi 10 tấm thẻ</div>
+        <h2>CARD GAME IN PAIRS</h2>
+        <div class="bd">
+        <div style="display:grid;grid-template-columns:1fr 290px;gap:24px;align-items:center"><ol class="todo"><li><div><div class="en">Bạn A úp 10 thẻ số theo thứ tự tăng dần</div><span class="vi">Bạn B nói một số cần tìm.</span></div></li><li><div><div class="en">B chỉ vào thẻ ở giữa, A hé xem và trả lời</div><span class="vi">“bằng”, “lớn hơn” hoặc “bé hơn”</span></div></li><li><div><div class="en">B bỏ nửa không cần, lặp lại</div><span class="vi">Đến khi tìm thấy hoặc hết thẻ.</span></div></li><li><div><div class="en">Đổi vai, ghi lại số lần mở thẻ</div><span class="vi">Ai mở ít thẻ nhất?</span></div></li></ol><div class="timer step" data-min="10"><div class="t" style="font-size:86px">10:00</div><div class="l">Bấm để dừng</div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 13 -->
+    <section class="slide" data-part="Đấu trường">
+      <div class="slide-z">
+        <div class="kicker">Game · Đấu trường hai đội</div>
+        <h2>OPEN THE DOORS!</h2>
+        <p class="sub" style="font-size:25px">Hai đội lần lượt mở ô. Đúng ngay: 10 điểm · đúng sau khi thử lại: 5 điểm.</p>
+        <div class="bd">
+        <div class="ix" data-ix="arena"><script type="application/json">{"qs":[{"q":"Tìm kiếm nhị phân bắt đầu từ…","ok":"Vị trí giữa danh sách","no":["Vị trí đầu","Vị trí cuối","Vị trí bất kì"],"why":""},{"q":"Điều kiện để dùng tìm kiếm nhị phân là…","ok":"Danh sách đã sắp xếp","no":["Danh sách chỉ có số","Danh sách có ít hơn 10 phần tử","Không có số trùng nhau"],"why":""},{"q":"Tìm 10 trong [2, 4, 6, 8, 10, 12]: kết quả?","ok":"Tìm thấy ở vị trí 5","no":["Vị trí 6","Vị trí 4","Không tìm thấy"],"why":""},{"q":"Vị trí giữa của vùng từ 4 đến 9 là…","ok":"6","no":["5","7","13"],"why":"(4 + 9) : 2 = 6,5, lấy phần nguyên là 6."},{"q":"Hết vùng tìm kiếm mà chưa thấy thì…","ok":"Thông báo “Không tìm thấy”","no":["Tìm lại từ đầu","Lặp vô hạn","Trả về số cuối"],"why":""},{"q":"Giá trị cần tìm nhỏ hơn phần tử giữa (dãy tăng dần) thì tìm ở…","ok":"Nửa trước","no":["Nửa sau","Cả hai nửa","Dừng lại"],"why":""},{"q":"16 phần tử, sau 1 bước còn khoảng…","ok":"8 phần tử","no":["15 phần tử","4 phần tử","1 phần tử"],"why":""},{"q":"Việc nào giống tìm kiếm nhị phân?","ok":"Tra từ trong từ điển giấy","no":["Đọc truyện từ đầu","Điểm danh cả lớp","Thử từng chìa khoá"],"why":""}]}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 14 -->
+    <section class="slide" data-part="Tổng kết">
+      <div class="slide-z">
+        <div class="kicker">Wrap-up · Hôm nay em đã học</div>
+        <h2>TODAY I LEARNED…</h2>
+        <div class="bd">
+        <div class="cards g2">
+          <div class="card blue"><div class="num">1</div><div><div class="en">Sorted list</div><span class="vi">Phải sắp xếp trước</span></div></div>
+          <div class="card blue"><div class="num">2</div><div><div class="en">Middle first</div><span class="vi">Luôn xét vị trí giữa</span></div></div>
+          <div class="card blue"><div class="num">3</div><div><div class="en">Half each time</div><span class="vi">1 000 phần tử: tối đa 10 bước</span></div></div>
+          <div class="card blue"><div class="num">4</div><div><div class="en">Stop</div><span class="vi">Tìm thấy hoặc hết vùng</span></div></div>
+        </div>
+        <div class="frame step" style="margin-top:14px"><div class="en" style="font-size:26px">🗣 Kể lại cho bạn bên cạnh trong 30 giây: điều quan trọng nhất hôm nay là gì?</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 15 -->
+    <section class="slide" data-part="Về nhà">
+      <div class="slide-z">
+        <div class="kicker">Homework · Vận dụng</div>
+        <h2>YOUR TURN</h2>
+        <div class="bd">
+        <div class="cards g2">
+          <div class="card blue"><div class="num">1</div><div><div class="en">10 cuốn sách em yêu thích</div><span class="vi">Lập danh sách tên và giá, sắp theo ABC, mô phỏng tìm nhị phân cuốn em thích nhất.</span></div></div>
+          <div class="card amber"><div class="num">2</div><div><div class="en">Thách đấu gia đình</div><span class="vi">Chơi đoán số 1–100 với người thân bằng mẹo “luôn chọn giữa”. Ghi số lần đoán.</span></div></div>
+        </div>
+        <div class="next-up"><div class="en">Next: Lesson 16 — Sorting 📶</div><span class="vi">Bài 16: Thuật toán sắp xếp.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HUD -->
+    <div id="hud">
+      <span id="part-label">Bài 15</span>
+      <div id="ticks"></div>
+      <span id="more-hint" hidden>▼ more</span>
+      <span id="reveal-hint" hidden></span>
+      <span id="counter">01 / 15</span>
+    </div>
+    <div id="help">← → chuyển slide · F toàn màn hình<br>+ − 0 zoom · M âm thanh</div>
+
+  </div>
+</div>
+
+<div id="zoombar">
+  <button id="fsBtn" title="Toàn màn hình (F)">⛶</button>
+  <span class="zsep"></span>
+  <button id="zMinus" title="Thu nhỏ (−)">A−</button>
+  <input type="range" id="zRange" min="80" max="170" step="10" value="100" aria-label="Zoom">
+  <button id="zPlus" title="Phóng to (+)">A+</button>
+  <span id="zVal">100%</span>
+  <button id="zReset" title="Về 100% (phím 0)">100%</button>
+  <button id="zPin" title="Ghim thanh zoom (Z)">📌</button>
+</div>
+<div id="ztoast"></div>
+
+<script src="../../assets/lesson/interact.js"></script>
+<script src="../../assets/lesson/sims.js"></script>
+<script src="../../assets/lesson/slides.js"></script>
+<script src="../../assets/js/promo-banner.js" defer></script>
+</body>
+</html>

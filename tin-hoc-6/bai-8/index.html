@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Email · Tin học 6 — Bài 8</title>
+<meta name="description" content="Bài giảng tương tác Tin học 6, Bài 8: Thư điện tử (Kết nối tri thức với cuộc sống).">
+<link rel="stylesheet" href="../../assets/lesson/styles.css">
+<link rel="stylesheet" href="../../assets/lesson/interact.css">
+</head>
+<body>
+<!--
+  TIN HỌC 6 · BÀI 8 — THƯ ĐIỆN TỬ
+  PPCT (KHDH 2026–2027): 2 tiết (2 TH) · tiết 17, 18 · tuần 17, 18
+  Nguồn: KHBD Tin học 6 trong KHDH-2026 (SGK Kết nối tri thức với cuộc sống).
+  Trang này là BẢN GỐC, sửa trực tiếp tại đây. Giao diện và bộ tương tác dùng chung: assets/lesson/.
+  Mỗi hoạt động là một khối JSON trong <div class="ix">: sửa câu hỏi, đáp án ngay trong khối đó.
+  Phím: → PageDown Space = tiếp · ← PageUp = lùi · F toàn màn hình · + − 0 zoom · Z ghim zoom · M tắt/bật tiếng.
+-->
+
+<div id="viewport">
+  <div id="stage">
+
+    <!-- 01 -->
+    <section class="slide" data-part="Bài 8">
+      <div class="slide-z split wide-left">
+        <div>
+          <div class="kicker">Tin học 6 · Chủ đề 3 · Tổ chức lưu trữ, tìm kiếm và trao đổi thông tin</div>
+          <h1 style="font-size:80px">EMAIL</h1>
+          <p class="sub" style="font-size:36px;font-style:normal;font-weight:800;color:var(--blue-deep)">Bài 8 — Thư điện tử</p>
+          <p class="lead-vi vi mt">2 tiết thực hành · Tài khoản, hộp thư, soạn và gửi thư;<br>nhận ra thư rác</p>
+        </div>
+        <div class="viz" style="font-size:150px;line-height:1.15;text-align:center">✉️</div>
+      </div>
+    </section>
+
+    <!-- 02 -->
+    <section class="slide" data-part="Mục tiêu">
+      <div class="slide-z">
+        <div class="kicker">Goals · Sau bài học, em có thể</div>
+        <h2>WHAT YOU WILL BE ABLE TO DO</h2>
+        <div class="bd">
+        <div class="cards xl g1">
+          <div class="card blue"><div class="num">1</div><div><div class="en">Say what email is</div><span class="vi">Nêu được thư điện tử, tài khoản, hộp thư và địa chỉ thư điện tử là gì.</span></div></div>
+          <div class="card amber"><div class="num">2</div><div><div class="en">Compare email with paper letters</div><span class="vi">Nêu được ưu điểm, nhược điểm so với cách gửi thư khác.</span></div></div>
+          <div class="card green"><div class="num">3</div><div><div class="en">Send an email safely</div><span class="vi">Đăng kí, đăng nhập, soạn, gửi, đăng xuất; nhận ra thư rác.</span></div></div>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 -->
+    <section class="slide" data-part="Khởi động">
+      <div class="slide-z">
+        <div class="kicker">Warm-up · Thư đã đi như thế nào?</div>
+        <h2>FROM PIGEONS TO PIXELS</h2>
+        <p class="sub" style="font-size:25px">Sắp xếp các cách gửi thư từ xưa đến nay.</p>
+        <div class="bd">
+        <div class="ix" data-ix="order"><script type="application/json">{"items":["🕊️ Buộc thư vào chân chim bồ câu","📮 Bỏ thư vào hòm thư, bưu điện chuyển đi","💻 Gửi thư qua Internet"],"why":"Ngày nay gửi thư qua Internet là cách phổ biến nhất. Vì sao nhỉ?"}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 -->
+    <section class="slide" data-part="Khởi động">
+      <div class="slide-z">
+        <div class="kicker">Think · Gửi một lá thư giấy</div>
+        <h2>WHAT DOES A PAPER LETTER NEED?</h2>
+        <div class="bd">
+        <div class="cards g2">
+          <div class="card  step"><div class="ico">✍️</div><div><div class="en">Lá thư</div><span class="vi">Nội dung muốn gửi</span></div></div>
+          <div class="card  step"><div class="ico">✉️</div><div><div class="en">Phong bì + tem</div><span class="vi">Có phí gửi</span></div></div>
+          <div class="card  step"><div class="ico">🏠</div><div><div class="en">Địa chỉ người nhận</div><span class="vi">Sai địa chỉ là thư thất lạc</span></div></div>
+          <div class="card  step"><div class="ico">🚚</div><div><div class="en">Bưu điện vận chuyển</div><span class="vi">Mất vài ngày</span></div></div>
+        </div>
+        <div class="callout amber step"><div class="ico">💡</div><div><div class="en">Email cũng cần địa chỉ, nhưng không cần tem và đến gần như ngay lập tức.</div><span class="vi">Hôm nay ta tìm hiểu “địa chỉ” đặc biệt đó.</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 -->
+    <section class="slide" data-part="1. Thư điện tử">
+      <div class="slide-z">
+        <div class="kicker">Explore · Lật thẻ để khám phá</div>
+        <h2>FOUR WORDS TO KNOW</h2>
+        <div class="bd">
+        <div class="ix" data-ix="flip"><script type="application/json">{"cards":[["✉️","Email\u003cbr>Thư điện tử","Thư được gửi và nhận bằng \u003cb>phương tiện điện tử\u003c/b> qua mạng."],["🧰","Email service\u003cbr>Dịch vụ thư","Giúp \u003cb>soạn, gửi, nhận, chuyển tiếp, lưu trữ và quản lí\u003c/b> thư."],["📥","Mailbox\u003cbr>Hộp thư","Nơi chứa thư của em. Có khi em \u003cb>đăng kí tài khoản\u003c/b>."],["🔑","Password\u003cbr>Mật khẩu","Chìa khoá mở hộp thư. \u003cb>Chỉ mình em biết!\u003c/b>"]]}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 -->
+    <section class="slide" data-part="1. Thư điện tử">
+      <div class="slide-z">
+        <div class="kicker">Look · Cấu trúc địa chỉ thư điện tử</div>
+        <h2>READING AN EMAIL ADDRESS</h2>
+        <div class="bd">
+        <div class="addr-line mt"><span class="d">minhkhoa6a</span><span class="p">@</span><span class="path">gmail.com</span></div>
+        <div class="cards g3">
+          <div class="card blue step"><div class="ico">👤</div><div><div class="en">Tên đăng nhập</div><span class="vi">Em tự chọn khi đăng kí</span></div></div>
+          <div class="card  step"><div class="ico">@</div><div><div class="en">Dấu @</div><span class="vi">Đọc là “a còng”. Mỗi địa chỉ có đúng một dấu</span></div></div>
+          <div class="card amber step"><div class="ico">🖥️</div><div><div class="en">Địa chỉ máy chủ thư</div><span class="vi">Nhà cung cấp dịch vụ quy định</span></div></div>
+        </div>
+        <div class="callout green step"><div class="ico">🌍</div><div><div class="en">Mỗi địa chỉ thư điện tử là duy nhất trên toàn cầu.</div><span class="vi">Vì thế, tên em thích có thể đã có người đăng kí trước.</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 -->
+    <section class="slide" data-part="1. Thư điện tử">
+      <div class="slide-z">
+        <div class="kicker">Practice · Đúng hay sai địa chỉ?</div>
+        <h2>IS IT AN EMAIL ADDRESS?</h2>
+        <p class="sub" style="font-size:25px">Quan sát kĩ dấu @, dấu cách và số lần xuất hiện của @.</p>
+        <div class="bd">
+        <div class="ix" data-ix="tf"><script type="application/json">{"rows":[["thu_hoai.432@yahoo.com",true,"Đủ tên đăng nhập, một dấu @ và máy chủ thư."],["www.nxbgd.vn",false,"Đây là địa chỉ trang web, không có @."],["Hoangth&amp;hotmail.com",false,"Dùng dấu &amp; thay cho @."],["Hoa675439@gf@gmail.com",false,"Có tới hai dấu @."],["lop6a.hoangmai@gmail.com",true,"Tên đăng nhập có thể chứa dấu chấm."]],"labels":["Địa chỉ thư","Không phải"]}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 08 -->
+    <section class="slide notes" data-part="Ghi nhớ">
+      <div class="slide-z">
+        <div class="notes-head"><div class="icon">📓</div><div><div class="t-en">CORE NOTES</div><div class="t-vi">Ghi nhớ cốt lõi — Thư điện tử</div></div><div class="pg">1/1</div></div>
+        <ol class="core"><li><span class="rn">1</span><div class="en"><span class="k">Thư điện tử (email)</span> là thư được gửi và nhận bằng phương tiện điện tử.</div></li><li><span class="rn">2</span><div class="en">Địa chỉ thư có dạng: <span class="k">tên đăng nhập</span>@<span class="k">địa chỉ máy chủ thư điện tử</span>.</div></li><li><span class="rn">3</span><div class="en">Khi đăng kí, em có một <span class="k">hộp thư</span> cùng địa chỉ thư và <span class="k">mật khẩu</span>. Địa chỉ thư là duy nhất trên toàn cầu.</div></li></ol>
+      </div>
+    </section>
+
+    <!-- 09 -->
+    <section class="slide" data-part="2. Ưu và nhược điểm">
+      <div class="slide-z">
+        <div class="kicker">Sort · So sánh hai cách gửi thư</div>
+        <h2>PAPER LETTER OR EMAIL?</h2>
+        <p class="sub" style="font-size:25px">Đặt mỗi đặc điểm vào đúng nhóm.</p>
+        <div class="bd">
+        <div class="ix" data-ix="sort"><script type="application/json">{"bins":[["📮 Thư giấy","Gửi qua bưu điện"],["📧 Thư điện tử","Gửi qua Internet"]],"items":[["Đến nơi sau vài ngày",0],["Đến gần như tức thời",1],["Tốn tem và phí gửi",0],["Chi phí thấp",1],["Gửi cùng lúc cho cả lớp",1,"Chỉ cần nhập nhiều địa chỉ người nhận."],["Gửi được khi không có mạng",0],["Đính kèm được ảnh, tệp",1],["Có thể gặp virus, thư rác",1,"Đây là nhược điểm cần đề phòng."]]}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10 -->
+    <section class="slide" data-part="2. Ưu và nhược điểm">
+      <div class="slide-z">
+        <div class="kicker">Quick check · Nhược điểm của email</div>
+        <h2>WHAT IS THE DOWNSIDE?</h2>
+        <div class="bd">
+        <div class="ix" data-ix="quiz"><script type="application/json">{"q":"Thư điện tử có hạn chế nào so với các cách gửi thư khác?","ok":"Phải phòng tránh virus, thư rác","no":["Không gửi được cho nhiều người cùng lúc","Mất nhiều thời gian để chuyển thư","Chi phí gửi rất cao"],"why":"Email nhanh, rẻ, gửi được cho nhiều người; nhưng cần có mạng và phải cảnh giác với virus, thư rác."}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11 -->
+    <section class="slide notes" data-part="Ghi nhớ">
+      <div class="slide-z">
+        <div class="notes-head"><div class="icon">📓</div><div><div class="t-en">CORE NOTES</div><div class="t-vi">Ghi nhớ cốt lõi — Ưu điểm và nhược điểm</div></div><div class="pg">1/1</div></div>
+        <ol class="core"><li><span class="rn">1</span><div class="en"><span class="k">Ưu điểm</span>: chi phí thấp, tiết kiệm thời gian, thuận tiện, gửi cho nhiều người cùng lúc, kèm được tệp.</div></li><li><span class="rn">2</span><div class="en"><span class="k">Nhược điểm</span>: phải có kết nối mạng; có thể gặp thư rác, virus, lừa đảo.</div></li></ol>
+      </div>
+    </section>
+
+    <!-- 12 -->
+    <section class="slide" data-part="3. Thực hành">
+      <div class="slide-z">
+        <div class="kicker">Mission 1 · Tạo tài khoản</div>
+        <h2>SIGN UP IN THE RIGHT ORDER</h2>
+        <div class="bd">
+        <div class="ix" data-ix="order"><script type="application/json">{"items":["Mở trang google.com.vn, chọn Gmail","Nháy Tạo tài khoản (Create an account)","Nhập họ tên, ngày sinh, tên đăng nhập, mật khẩu","Xác minh theo hướng dẫn","Xuất hiện thông báo “Chào mừng bạn!”"]}</script></div>
+        <div class="callout violet step"><div class="ico">👨‍👩‍👧</div><div><div class="en">Tạo tài khoản cùng bố mẹ hoặc thầy cô.</div><span class="vi">Người chưa đủ tuổi cần người lớn quản lí tài khoản và giúp xác minh số điện thoại.</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 13 -->
+    <section class="slide" data-part="3. Thực hành">
+      <div class="slide-z">
+        <div class="kicker">Mission 2 · Đăng nhập, soạn, gửi</div>
+        <h2>WRITE YOUR FIRST EMAIL</h2>
+        <p class="sub" style="font-size:25px">Tập soạn thư an toàn ngay tại đây trước khi làm trên hộp thư thật.</p>
+        <div class="bd">
+        <div class="ix" data-ix="email"><script type="application/json">{"task":"Gửi ảnh khai trường cho một bạn trong lớp."}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 14 -->
+    <section class="slide" data-part="3. Thực hành">
+      <div class="slide-z">
+        <div class="kicker">On the computer · Thực hành trên máy</div>
+        <h2>NOW DO IT FOR REAL</h2>
+        <div class="bd">
+        <div style="display:grid;grid-template-columns:1fr 290px;gap:24px;align-items:center"><ol class="todo"><li><div><div class="en">Đăng nhập hộp thư</div><span class="vi">Gõ tên đăng nhập, rồi mật khẩu; che tay khi gõ.</span></div></li><li><div><div class="en">Đọc một thư trong Hộp thư đến</div><span class="vi">Nháy vào tên người gửi hoặc tiêu đề thư.</span></div></li><li><div><div class="en">Soạn thư có chủ đề và tệp đính kèm</div><span class="vi">Gửi cho bạn bên cạnh và cho thầy.</span></div></li><li><div><div class="en">Đăng xuất</div><span class="vi">Nháy biểu tượng đại diện → Đăng xuất.</span></div></li></ol><div class="timer step" data-min="15"><div class="t" style="font-size:86px">15:00</div><div class="l">Bấm để dừng</div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 15 -->
+    <section class="slide" data-part="4. An toàn">
+      <div class="slide-z">
+        <div class="kicker">Detective · Thư nào có thể là thư rác?</div>
+        <h2>SPAM OR NOT?</h2>
+        <p class="sub" style="font-size:25px">Chỉ nhìn tiêu đề, em nghi ngờ thư nào?</p>
+        <div class="bd">
+        <div class="ix" data-ix="sort"><script type="application/json">{"bins":[["🚮 Có thể là thư rác","Không mở, không nháy liên kết"],["📬 Thư bình thường","Vẫn xem kĩ người gửi"]],"items":[["Cơ hội đầu tư kiếm được nhiều tiền hơn",0],["Danh sách HS thi học sinh giỏi môn Tin học",1],["Quà tặng miễn phí, hãy nháy chuột nhanh",0,"Thúc giục “nhanh lên” là dấu hiệu lừa đảo."],["Bạn đã trúng một chuyến đi miễn phí đến Mỹ",0,"Em có tham gia chương trình nào đâu mà trúng!"],["Ảnh tập thể lớp 6A ngày khai trường",1],["Khuyến mãi, ưu đãi giá rẻ cho bạn",0]]}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 16 -->
+    <section class="slide" data-part="4. An toàn">
+      <div class="slide-z">
+        <div class="kicker">Decide · Em sẽ làm gì?</div>
+        <h2>A STRANGE EMAIL FROM A FRIEND</h2>
+        <div class="bd">
+        <div class="ix" data-ix="quiz"><script type="application/json">{"q":"Bạn thân gửi thư: “Mở tệp này đi, hay lắm!” nhưng cách viết rất lạ. Em nên làm gì?","ok":"Gọi điện hoặc hỏi trực tiếp bạn trước khi mở tệp","no":["Mở ngay vì đó là bạn thân","Chuyển tiếp cho cả lớp cùng xem","Trả lời thư và gửi kèm mật khẩu của em"],"why":"Tài khoản của bạn có thể đã bị chiếm. Hỏi lại bằng cách khác vừa giữ an toàn cho em, vừa giúp bạn phát hiện sự cố."}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 17 -->
+    <section class="slide" data-part="Đấu trường">
+      <div class="slide-z">
+        <div class="kicker">Game · Đấu trường hai đội</div>
+        <h2>OPEN THE DOORS!</h2>
+        <p class="sub" style="font-size:25px">Hai đội lần lượt mở ô. Đúng ngay: 10 điểm · đúng sau khi thử lại: 5 điểm.</p>
+        <div class="bd">
+        <div class="ix" data-ix="arena"><script type="application/json">{"qs":[{"q":"Kí hiệu nào bắt buộc có trong địa chỉ thư điện tử?","ok":"@","no":["&amp;","#","www"],"why":"Dấu @ ngăn cách tên đăng nhập và máy chủ thư."},{"q":"Phần nào của địa chỉ thư do em tự chọn?","ok":"Tên đăng nhập","no":["Địa chỉ máy chủ thư","Dấu @","Tên miền .com"],"why":""},{"q":"Một người có thể có nhiều tài khoản thư không?","ok":"Có, mỗi hộp thư có một địa chỉ riêng","no":["Không, chỉ được một","Có, và dùng chung một địa chỉ"],"why":""},{"q":"Dùng xong thư ở phòng máy, em phải làm gì?","ok":"Đăng xuất","no":["Tắt màn hình","Đổi hình nền","Xoá hết thư"],"why":"Nếu quên, người sau có thể dùng tài khoản của em."},{"q":"Ô “Chủ đề” dùng để làm gì?","ok":"Cho người nhận biết nội dung chính của thư","no":["Ghi mật khẩu","Ghi địa chỉ nhà","Đính kèm ảnh"],"why":""},{"q":"Khi đăng kí tài khoản thư, thông tin nào KHÔNG cần khai báo?","ok":"Địa chỉ nhà","no":["Họ và tên","Ngày sinh","Mật khẩu"],"why":""},{"q":"Để gửi kèm một bức ảnh, em dùng chức năng nào?","ok":"Đính kèm tệp","no":["Chuyển tiếp","Đánh dấu sao","Đăng xuất"],"why":""},{"q":"Ưu điểm lớn nhất của email so với thư giấy là gì?","ok":"Nhanh và chi phí thấp","no":["Không cần thiết bị","Không cần địa chỉ","Không bao giờ có virus"],"why":""}]}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 18 -->
+    <section class="slide" data-part="Tổng kết">
+      <div class="slide-z">
+        <div class="kicker">Wrap-up · Hôm nay em đã học</div>
+        <h2>TODAY I LEARNED…</h2>
+        <div class="bd">
+        <div class="cards g2">
+          <div class="card blue"><div class="num">1</div><div><div class="en">Email address</div><span class="vi">tên đăng nhập @ máy chủ thư</span></div></div>
+          <div class="card blue"><div class="num">2</div><div><div class="en">Fast, cheap, easy</div><span class="vi">Nhanh, rẻ; nhưng cần mạng và cần cảnh giác</span></div></div>
+          <div class="card blue"><div class="num">3</div><div><div class="en">Compose → Send</div><span class="vi">Người nhận, chủ đề, nội dung, tệp đính kèm</span></div></div>
+          <div class="card blue"><div class="num">4</div><div><div class="en">Always log out</div><span class="vi">Giữ bí mật mật khẩu, không mở thư lạ</span></div></div>
+        </div>
+        <div class="frame step" style="margin-top:14px"><div class="en" style="font-size:26px">🗣 Kể lại cho bạn bên cạnh trong 30 giây: điều quan trọng nhất hôm nay là gì?</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 19 -->
+    <section class="slide" data-part="Về nhà">
+      <div class="slide-z">
+        <div class="kicker">Homework · Vận dụng</div>
+        <h2>YOUR TURN</h2>
+        <div class="bd">
+        <div class="cards g2">
+          <div class="card blue"><div class="num">1</div><div><div class="en">Gửi một email cho người thân</div><span class="vi">Có chủ đề, lời chào, nội dung lịch sự và kèm một ảnh hoặc thiệp em làm.</span></div></div>
+          <div class="card amber"><div class="num">2</div><div><div class="en">Phỏng vấn ông bà, bố mẹ</div><span class="vi">“Ngày xưa mọi người gửi thư thế nào?” Ghi lại 3 điều thú vị.</span></div></div>
+        </div>
+        <div class="next-up"><div class="en">Next: Lesson 9 — Stay Safe Online 🛡️</div><span class="vi">Bài 9: An toàn thông tin trên Internet.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HUD -->
+    <div id="hud">
+      <span id="part-label">Bài 8</span>
+      <div id="ticks"></div>
+      <span id="more-hint" hidden>▼ more</span>
+      <span id="reveal-hint" hidden></span>
+      <span id="counter">01 / 19</span>
+    </div>
+    <div id="help">← → chuyển slide · F toàn màn hình<br>+ − 0 zoom · M âm thanh</div>
+
+  </div>
+</div>
+
+<div id="zoombar">
+  <button id="fsBtn" title="Toàn màn hình (F)">⛶</button>
+  <span class="zsep"></span>
+  <button id="zMinus" title="Thu nhỏ (−)">A−</button>
+  <input type="range" id="zRange" min="80" max="170" step="10" value="100" aria-label="Zoom">
+  <button id="zPlus" title="Phóng to (+)">A+</button>
+  <span id="zVal">100%</span>
+  <button id="zReset" title="Về 100% (phím 0)">100%</button>
+  <button id="zPin" title="Ghim thanh zoom (Z)">📌</button>
+</div>
+<div id="ztoast"></div>
+
+<script src="../../assets/lesson/interact.js"></script>
+<script src="../../assets/lesson/sims.js"></script>
+<script src="../../assets/lesson/slides.js"></script>
+<script src="../../assets/js/promo-banner.js" defer></script>
+</body>
+</html>

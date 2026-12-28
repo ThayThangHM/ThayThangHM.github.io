@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sorting Algorithms · Tin học 7 — Bài 16</title>
+<meta name="description" content="Bài giảng tương tác Tin học 7, Bài 16: Thuật toán sắp xếp (Kết nối tri thức với cuộc sống).">
+<link rel="stylesheet" href="../../assets/lesson/styles.css">
+<link rel="stylesheet" href="../../assets/lesson/interact.css">
+</head>
+<body>
+<!--
+  TIN HỌC 7 · BÀI 16 — THUẬT TOÁN SẮP XẾP
+  PPCT (KHDH 2026–2027): 3 tiết · tiết 33, 34, 35 · tuần 33 – 35
+  Nguồn: KHBD Tin học 7 trong KHDH-2026 (SGK Kết nối tri thức với cuộc sống).
+  Trang này là BẢN GỐC, sửa trực tiếp tại đây. Giao diện và bộ tương tác dùng chung: assets/lesson/.
+  Mỗi hoạt động là một khối JSON trong <div class="ix">: sửa câu hỏi, đáp án ngay trong khối đó.
+  Phím: → PageDown Space = tiếp · ← PageUp = lùi · F toàn màn hình · + − 0 zoom · Z ghim zoom · M tắt/bật tiếng.
+-->
+
+<div id="viewport">
+  <div id="stage">
+
+    <!-- 01 -->
+    <section class="slide" data-part="Bài 16">
+      <div class="slide-z split wide-left">
+        <div>
+          <div class="kicker">Tin học 7 · Chủ đề 5 · Giải quyết vấn đề với sự trợ giúp của máy tính</div>
+          <h1 style="font-size:80px">SORTING ALGORITHMS</h1>
+          <p class="sub" style="font-size:36px;font-style:normal;font-weight:800;color:var(--blue-deep)">Bài 16 — Thuật toán sắp xếp</p>
+          <p class="lead-vi vi mt">3 tiết · Nổi bọt, sắp xếp chọn<br>và nghệ thuật chia nhỏ bài toán</p>
+        </div>
+        <div class="viz" style="font-size:150px;line-height:1.15;text-align:center">📶</div>
+      </div>
+    </section>
+
+    <!-- 02 -->
+    <section class="slide" data-part="Mục tiêu">
+      <div class="slide-z">
+        <div class="kicker">Goals · Sau bài học, em có thể</div>
+        <h2>WHAT YOU WILL BE ABLE TO DO</h2>
+        <div class="bd">
+        <div class="cards xl g2">
+          <div class="card blue"><div class="num">1</div><div><div class="en">Explain bubble sort</div><span class="vi">Giải thích được thuật toán sắp xếp nổi bọt.</span></div></div>
+          <div class="card amber"><div class="num">2</div><div><div class="en">Explain selection sort</div><span class="vi">Giải thích được thuật toán sắp xếp chọn.</span></div></div>
+          <div class="card green"><div class="num">3</div><div><div class="en">Simulate both</div><span class="vi">Mô phỏng được hai thuật toán trên dãy có ít phần tử.</span></div></div>
+          <div class="card violet"><div class="num">4</div><div><div class="en">Break problems down</div><span class="vi">Biết ý nghĩa của việc chia bài toán thành bài toán nhỏ hơn.</span></div></div>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 -->
+    <section class="slide" data-part="Khởi động">
+      <div class="slide-z">
+        <div class="kicker">Warm-up · Hoán đổi hai cốc nước</div>
+        <h2>SWAP WITHOUT SPILLING</h2>
+        <p class="sub" style="font-size:25px">Cốc A đựng nước cam, cốc B đựng sữa. Làm sao đổi chỗ hai loại nước? Có thêm cốc C trống.</p>
+        <div class="bd">
+        <div class="ix" data-ix="order"><script type="application/json">{"items":["Đổ cốc A sang cốc C","Đổ cốc B sang cốc A","Đổ cốc C sang cốc B"],"why":"Máy tính cũng cần một “cốc C” (biến trung gian) khi hoán đổi hai giá trị."}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 -->
+    <section class="slide" data-part="Khởi động">
+      <div class="slide-z">
+        <div class="kicker">Why · Vì sao phải sắp xếp?</div>
+        <h2>ORDER MAKES LIFE EASIER</h2>
+        <div class="bd">
+        <div class="cards g3">
+          <div class="card  step"><div class="ico">🏆</div><div><div class="en">Xếp hạng thi đấu</div><span class="vi">Biết ngay ai nhất, nhì, ba</span></div></div>
+          <div class="card  step"><div class="ico">📚</div><div><div class="en">Tủ sách theo ABC</div><span class="vi">Tìm nhị phân được luôn</span></div></div>
+          <div class="card  step"><div class="ico">🛒</div><div><div class="en">Hàng từ rẻ đến đắt</div><span class="vi">Dễ chọn theo túi tiền</span></div></div>
+        </div>
+        <div class="callout amber step"><div class="ico">🙋</div><div><div class="en">6 bạn lên bảng, xếp hàng từ thấp đến cao. Mỗi lần chỉ được so sánh HAI bạn!</div><span class="vi">Cả lớp đếm số lần so sánh.</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 -->
+    <section class="slide" data-part="1. Nổi bọt">
+      <div class="slide-z">
+        <div class="kicker">Lab · Sắp xếp nổi bọt</div>
+        <h2>BUBBLES RISE UP</h2>
+        <p class="sub" style="font-size:25px">Em là máy tính: với mỗi cặp liền kề, quyết định đổi chỗ hay giữ nguyên.</p>
+        <div class="bd">
+        <div class="ix" data-ix="sorter"><script type="application/json">{"mode":"bub","list":[3,2,4,1,5]}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 -->
+    <section class="slide" data-part="1. Nổi bọt">
+      <div class="slide-z">
+        <div class="kicker">Look · Dãy 3, 2, 4, 1, 5 sau từng vòng</div>
+        <h2>WATCH THE SMALL ONES RISE</h2>
+        <p class="sub" style="font-size:25px">Xét từ cuối dãy lên đầu.</p>
+        <div class="bd">
+        <table class="big"><tr><th>Vòng</th><th>Dãy sau khi xong vòng</th><th>Điều xảy ra</th></tr><tr class="step"><td>Ban đầu</td><td>3 · 2 · 4 · 1 · 5</td><td></td></tr><tr class="step"><td>1</td><td><b>1</b> · 3 · 2 · 4 · 5</td><td>Số 1 nổi lên đầu</td></tr><tr class="step"><td>2</td><td><b>1 · 2</b> · 3 · 4 · 5</td><td>Số 2 nổi lên vị trí 2</td></tr><tr class="step"><td>3, 4</td><td>1 · 2 · 3 · 4 · 5</td><td>Không còn phải đổi chỗ</td></tr></table>
+        <div class="callout  step"><div class="ico">🫧</div><div><div class="en">Phần tử nhỏ “nổi” dần lên đầu như bọt nước.</div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 -->
+    <section class="slide notes" data-part="Ghi nhớ">
+      <div class="slide-z">
+        <div class="notes-head"><div class="icon">📓</div><div><div class="t-en">CORE NOTES</div><div class="t-vi">Ghi nhớ cốt lõi — Sắp xếp nổi bọt</div></div><div class="pg">1/3</div></div>
+        <ol class="core"><li><span class="rn">1</span><div class="en"><span class="k">Sắp xếp nổi bọt (bubble sort)</span>: hoán đổi nhiều lần <span class="k">các phần tử liền kề</span> nếu giá trị của chúng không đúng thứ tự.</div></li><li><span class="rn">2</span><div class="en">Sau mỗi vòng, thêm một phần tử về <span class="k">đúng vị trí</span>. Dừng khi không còn cặp nào sai thứ tự.</div></li></ol>
+      </div>
+    </section>
+
+    <!-- 08 -->
+    <section class="slide" data-part="2. Sắp xếp chọn">
+      <div class="slide-z">
+        <div class="kicker">Lab · Sắp xếp chọn</div>
+        <h2>PICK THE RIGHT ONE</h2>
+        <p class="sub" style="font-size:25px">Xét từng vị trí từ đầu đến cuối, so với các phần tử phía sau nó.</p>
+        <div class="bd">
+        <div class="ix" data-ix="sorter"><script type="application/json">{"mode":"sel","list":[3,2,4,1,5]}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 09 -->
+    <section class="slide" data-part="2. Sắp xếp chọn">
+      <div class="slide-z">
+        <div class="kicker">Compare · Nổi bọt hay chọn?</div>
+        <h2>WHO AM I?</h2>
+        <div class="bd">
+        <div class="ix" data-ix="sort"><script type="application/json">{"bins":[["🫧 Nổi bọt",""],["👉 Sắp xếp chọn",""]],"items":[["So sánh hai phần tử cạnh nhau",0],["So phần tử đang xét với mọi phần tử phía sau",1],["Phần tử nhỏ “nổi” dần lên",0],["Lần lượt chốt vị trí 1, vị trí 2, vị trí 3…",1],["Hoán đổi các cặp liền kề sai thứ tự",0]]}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10 -->
+    <section class="slide notes" data-part="Ghi nhớ">
+      <div class="slide-z">
+        <div class="notes-head"><div class="icon">📓</div><div><div class="t-en">CORE NOTES</div><div class="t-vi">Ghi nhớ cốt lõi — Sắp xếp chọn</div></div><div class="pg">2/3</div></div>
+        <ol class="core"><li><span class="rn">1</span><div class="en"><span class="k">Sắp xếp chọn (selection sort)</span>: xét <span class="k">từng vị trí</span> từ đầu đến cuối dãy.</div></li><li><span class="rn">2</span><div class="en">So sánh trực tiếp phần tử ở vị trí được xét với <span class="k">các phần tử phía sau nó</span> và hoán đổi nếu chưa đúng thứ tự.</div></li></ol>
+      </div>
+    </section>
+
+    <!-- 11 -->
+    <section class="slide" data-part="3. Chia bài toán">
+      <div class="slide-z">
+        <div class="kicker">Think · Dọn một tủ sách lộn xộn</div>
+        <h2>DIVIDE THE WORK</h2>
+        <div class="bd">
+        <div class="ix" data-ix="order"><script type="application/json">{"items":["Chia sách theo môn: Toán, Văn, Tin…","Giao mỗi nhóm bạn một môn","Mỗi nhóm sắp xếp sách môn của mình","Xếp lần lượt từng môn vào tủ"],"why":"Bài toán lớn trở thành nhiều bài toán nhỏ, dễ hơn và làm được cùng lúc."}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 12 -->
+    <section class="slide" data-part="3. Chia bài toán">
+      <div class="slide-z">
+        <div class="kicker">Why · Vì sao nên chia nhỏ?</div>
+        <h2>SMALL IS POWERFUL</h2>
+        <div class="bd">
+        <div class="ix" data-ix="tf"><script type="application/json">{"rows":[["Bài toán nhỏ dễ hiểu, dễ giải hơn",true],["Có thể chia việc cho nhiều người cùng làm",true],["Tìm và sửa lỗi dễ hơn",true],["Chia càng nhỏ thì không cần ghép kết quả lại",false,"Vẫn phải ghép kết quả để có lời giải của bài toán ban đầu."]]}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 13 -->
+    <section class="slide notes" data-part="Ghi nhớ">
+      <div class="slide-z">
+        <div class="notes-head"><div class="icon">📓</div><div><div class="t-en">CORE NOTES</div><div class="t-vi">Ghi nhớ cốt lõi — Chia bài toán thành bài toán nhỏ hơn</div></div><div class="pg">3/3</div></div>
+        <ol class="core"><li><span class="rn">1</span><div class="en">Chia bài toán thành <span class="k">những bài toán nhỏ hơn</span> giúp dễ hiểu và dễ giải quyết hơn.</div></li><li><span class="rn">2</span><div class="en">Trong thuật toán sắp xếp, mỗi <span class="k">vòng lặp</span> giải quyết một bài toán nhỏ: đưa <span class="k">một phần tử</span> về đúng vị trí.</div></li></ol>
+      </div>
+    </section>
+
+    <!-- 14 -->
+    <section class="slide" data-part="4. Luyện tập">
+      <div class="slide-z">
+        <div class="kicker">Challenge · Điểm Tin học của tổ em</div>
+        <h2>SORT THE SCORES</h2>
+        <p class="sub" style="font-size:25px">Sắp điểm tăng dần. Muốn giảm dần thì quy tắc đổi chỗ thay đổi thế nào?</p>
+        <div class="bd">
+        <div class="ix" data-ix="sorter"><script type="application/json">{"mode":"sel","list":[8,6,9,7]}</script></div>
+        <div class="callout green step"><div class="ico">🔄</div><div><div class="en">Giảm dần: đổi chỗ khi phần tử đứng trước NHỎ hơn phần tử đứng sau.</div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 15 -->
+    <section class="slide" data-part="4. Luyện tập">
+      <div class="slide-z">
+        <div class="kicker">Relay · Hai đội, hai thuật toán</div>
+        <h2>BUBBLE TEAM VS SELECT TEAM</h2>
+        <div class="bd">
+        <div style="display:grid;grid-template-columns:1fr 290px;gap:24px;align-items:center"><ol class="todo"><li><div><div class="en">Đội 1 dùng nổi bọt, đội 2 dùng sắp xếp chọn</div><span class="vi">Cùng dãy: 5, 1, 4, 2</span></div></li><li><div><div class="en">Mỗi bạn lên bảng ghi một vòng</div><span class="vi">Truyền phấn cho bạn tiếp theo.</span></div></li><li><div><div class="en">So sánh: hai đội cùng ra kết quả nào?</div><span class="vi">Số lần đổi chỗ có giống nhau không?</span></div></li></ol><div class="timer step" data-min="10"><div class="t" style="font-size:86px">10:00</div><div class="l">Bấm để dừng</div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 16 -->
+    <section class="slide" data-part="Đấu trường">
+      <div class="slide-z">
+        <div class="kicker">Game · Đấu trường hai đội</div>
+        <h2>OPEN THE DOORS!</h2>
+        <p class="sub" style="font-size:25px">Hai đội lần lượt mở ô. Đúng ngay: 10 điểm · đúng sau khi thử lại: 5 điểm.</p>
+        <div class="bd">
+        <div class="ix" data-ix="arena"><script type="application/json">{"qs":[{"q":"Nổi bọt so sánh…","ok":"Hai phần tử liền kề","no":["Phần tử đầu và cuối","Hai phần tử bất kì","Ba phần tử một lúc"],"why":""},{"q":"Sắp xếp chọn xét vị trí nào trước?","ok":"Vị trí đầu tiên","no":["Vị trí cuối","Vị trí giữa","Vị trí của số 1"],"why":""},{"q":"Đổi chỗ hai cốc nước cần thêm…","ok":"Một cốc trống","no":["Hai cốc trống","Một cái thìa","Không cần gì"],"why":""},{"q":"Dãy 2, 1, 3 sắp tăng dần cần ít nhất mấy lần đổi chỗ?","ok":"1","no":["0","2","3"],"why":""},{"q":"Dãy 5, 3, 4: xét từ cuối lên, xong vòng nổi bọt đầu tiên thành…","ok":"3, 5, 4","no":["3, 4, 5","5, 4, 3","4, 3, 5"],"why":"So 3 và 4: giữ. So 5 và 3: đổi → 3, 5, 4."},{"q":"Dãy đã sắp xếp giúp thuật toán nào chạy được?","ok":"Tìm kiếm nhị phân","no":["Tìm kiếm tuần tự","Tính tổng","Đếm phần tử"],"why":"Tìm kiếm tuần tự chạy được trên mọi danh sách."},{"q":"Vì sao chia bài toán lớn thành bài toán nhỏ?","ok":"Dễ hiểu, dễ giải quyết hơn","no":["Để làm lâu hơn","Để khỏi phải làm","Vì máy tính yêu cầu"],"why":""},{"q":"Hai thuật toán khác nhau cho cùng một dãy sẽ…","ok":"Cùng cho kết quả đã sắp xếp","no":["Cho kết quả khác nhau","Chỉ một cái đúng","Đều sai"],"why":""}]}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 17 -->
+    <section class="slide" data-part="Tổng kết">
+      <div class="slide-z">
+        <div class="kicker">Wrap-up · Hôm nay em đã học</div>
+        <h2>TODAY I LEARNED…</h2>
+        <div class="bd">
+        <div class="cards g2">
+          <div class="card blue"><div class="num">1</div><div><div class="en">Bubble sort</div><span class="vi">Đổi chỗ các cặp liền kề</span></div></div>
+          <div class="card blue"><div class="num">2</div><div><div class="en">Selection sort</div><span class="vi">Chốt từng vị trí từ đầu dãy</span></div></div>
+          <div class="card blue"><div class="num">3</div><div><div class="en">Swap</div><span class="vi">Cần một chỗ trung gian</span></div></div>
+          <div class="card blue"><div class="num">4</div><div><div class="en">Divide</div><span class="vi">Chia nhỏ để dễ giải</span></div></div>
+        </div>
+        <div class="frame step" style="margin-top:14px"><div class="en" style="font-size:26px">🗣 Kể lại cho bạn bên cạnh trong 30 giây: điều quan trọng nhất hôm nay là gì?</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 18 -->
+    <section class="slide" data-part="Về nhà">
+      <div class="slide-z">
+        <div class="kicker">Homework · Vận dụng</div>
+        <h2>YOUR TURN</h2>
+        <div class="bd">
+        <div class="cards g2">
+          <div class="card blue"><div class="num">1</div><div><div class="en">Điểm môn Tin của tổ em</div><span class="vi">Sắp xếp giảm dần, ghi rõ từng vòng. Hỏi ý các bạn trước khi dùng điểm của bạn nhé!</span></div></div>
+          <div class="card amber"><div class="num">2</div><div><div class="en">Sắp bộ bài</div><span class="vi">Lấy 6 lá bài, quay hoặc chụp lại từng vòng sắp xếp theo một thuật toán.</span></div></div>
+        </div>
+        <div class="next-up"><div class="en">Well done, Grade 7! 🎓</div><span class="vi">Em đã đi hết Tin học 7. Hẹn gặp lại ở Tin học 8!</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HUD -->
+    <div id="hud">
+      <span id="part-label">Bài 16</span>
+      <div id="ticks"></div>
+      <span id="more-hint" hidden>▼ more</span>
+      <span id="reveal-hint" hidden></span>
+      <span id="counter">01 / 18</span>
+    </div>
+    <div id="help">← → chuyển slide · F toàn màn hình<br>+ − 0 zoom · M âm thanh</div>
+
+  </div>
+</div>
+
+<div id="zoombar">
+  <button id="fsBtn" title="Toàn màn hình (F)">⛶</button>
+  <span class="zsep"></span>
+  <button id="zMinus" title="Thu nhỏ (−)">A−</button>
+  <input type="range" id="zRange" min="80" max="170" step="10" value="100" aria-label="Zoom">
+  <button id="zPlus" title="Phóng to (+)">A+</button>
+  <span id="zVal">100%</span>
+  <button id="zReset" title="Về 100% (phím 0)">100%</button>
+  <button id="zPin" title="Ghim thanh zoom (Z)">📌</button>
+</div>
+<div id="ztoast"></div>
+
+<script src="../../assets/lesson/interact.js"></script>
+<script src="../../assets/lesson/sims.js"></script>
+<script src="../../assets/lesson/slides.js"></script>
+<script src="../../assets/js/promo-banner.js" defer></script>
+</body>
+</html>

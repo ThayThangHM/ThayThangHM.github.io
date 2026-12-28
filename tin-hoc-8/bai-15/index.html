@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Debugging · Tin học 8 — Bài 15</title>
+<meta name="description" content="Bài giảng tương tác Tin học 8, Bài 15: Gỡ lỗi (Kết nối tri thức với cuộc sống).">
+<link rel="stylesheet" href="../../assets/lesson/styles.css">
+<link rel="stylesheet" href="../../assets/lesson/interact.css">
+</head>
+<body>
+<!--
+  TIN HỌC 8 · BÀI 15 — GỠ LỖI
+  PPCT (KHDH 2026–2027): 2 tiết (1 LT, 1 TH) · tiết 33, 34 · tuần 33, 34
+  Nguồn: KHBD Tin học 8 trong KHDH-2026 (SGK Kết nối tri thức với cuộc sống).
+  Trang này là BẢN GỐC, sửa trực tiếp tại đây. Giao diện và bộ tương tác dùng chung: assets/lesson/.
+  Mỗi hoạt động là một khối JSON trong <div class="ix">: sửa câu hỏi, đáp án ngay trong khối đó.
+  Phím: → PageDown Space = tiếp · ← PageUp = lùi · F toàn màn hình · + − 0 zoom · Z ghim zoom · M tắt/bật tiếng.
+-->
+
+<div id="viewport">
+  <div id="stage">
+
+    <!-- 01 -->
+    <section class="slide" data-part="Bài 15">
+      <div class="slide-z split wide-left">
+        <div>
+          <div class="kicker">Tin học 8 · Chủ đề 5 · Giải quyết vấn đề với sự trợ giúp của máy tính</div>
+          <h1 style="font-size:80px">DEBUGGING</h1>
+          <p class="sub" style="font-size:36px;font-style:normal;font-weight:800;color:var(--blue-deep)">Bài 15 — Gỡ lỗi</p>
+          <p class="lead-vi vi mt">2 tiết · Kiểm thử, phân loại lỗi<br>và săn lỗi như thám tử</p>
+        </div>
+        <div class="viz" style="font-size:150px;line-height:1.15;text-align:center">🐛</div>
+      </div>
+    </section>
+
+    <!-- 02 -->
+    <section class="slide" data-part="Mục tiêu">
+      <div class="slide-z">
+        <div class="kicker">Goals · Sau bài học, em có thể</div>
+        <h2>WHAT YOU WILL BE ABLE TO DO</h2>
+        <div class="bd">
+        <div class="cards xl g1">
+          <div class="card blue"><div class="num">1</div><div><div class="en">Test programs</div><span class="vi">Hiểu vì sao phải kiểm thử chương trình.</span></div></div>
+          <div class="card amber"><div class="num">2</div><div><div class="en">Classify bugs</div><span class="vi">Phân biệt lỗi cú pháp và lỗi lôgic.</span></div></div>
+          <div class="card green"><div class="num">3</div><div><div class="en">Find and fix</div><span class="vi">Chạy từng bước, theo dõi biến để tìm và sửa lỗi.</span></div></div>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 -->
+    <section class="slide" data-part="Khởi động">
+      <div class="slide-z">
+        <div class="kicker">Warm-up · Trò chơi đếm sai!</div>
+        <h2>SOMETHING IS WRONG</h2>
+        <div class="bd">
+        <div class="chat"><div class="say "><div class="who">An</div><div class="bub">Tớ đoán 3 lần mới trúng, sao máy bảo “Số lần đoán: 2”?</div></div><div class="say b step"><div class="who">Minh</div><div class="bub">Chương trình vẫn chạy bình thường mà, có báo lỗi gì đâu!</div></div><div class="say c step"><div class="who">Khoa</div><div class="bub">Chạy được chưa chắc đã <b>đúng</b>. Có con bọ (bug) nấp ở đâu đó rồi…</div></div></div>
+        <div class="callout amber step"><div class="ico">🕵️</div><div><div class="en">Theo em, lỗi nằm ở phần nào của chương trình?</div><span class="vi">Hôm nay cả lớp là thám tử!</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 -->
+    <section class="slide" data-part="1. Kiểm thử và phân loại lỗi">
+      <div class="slide-z">
+        <div class="kicker">Explore · Lật thẻ</div>
+        <h2>TEST AND BUG</h2>
+        <div class="bd">
+        <div class="ix" data-ix="flip"><script type="application/json">{"cards":[["🧪","Testing\u003cbr>Kiểm thử","Chạy thử để \u003cb>phát hiện và loại bỏ\u003c/b> lỗi."],["🧱","Syntax error\u003cbr>Lỗi cú pháp","Viết sai \u003cb>quy tắc\u003c/b> của ngôn ngữ. Chương trình thường không chạy được."],["🧠","Logic error\u003cbr>Lỗi lôgic","Chạy được nhưng \u003cb>kết quả sai\u003c/b>. Khó tìm hơn!"]]}</script></div>
+        <div class="callout green step"><div class="ico">🧩</div><div><div class="en">Trong Scratch, các khối có hình dạng khớp nhau nên hiếm khi có lỗi cú pháp.</div><span class="vi">Vì vậy, lỗi em gặp phần lớn là lỗi lôgic.</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 -->
+    <section class="slide" data-part="1. Kiểm thử và phân loại lỗi">
+      <div class="slide-z">
+        <div class="kicker">Sort · Lỗi thuộc loại nào?</div>
+        <h2>SYNTAX OR LOGIC?</h2>
+        <div class="bd">
+        <div class="ix" data-ix="sort"><script type="application/json">{"bins":[["🧱 Lỗi cú pháp",""],["🧠 Lỗi lôgic",""]],"items":[["Thiếu dấu ngoặc: print(\"Xin chào\"",0],["Tính trung bình 3 số nhưng chia cho 2",1],["Vẽ hình vuông nhưng quay 60°",1],["Python: quên dấu hai chấm sau if a &gt; b",0],["So sánh &lt; thành &gt; nên gợi ý ngược",1]]}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 -->
+    <section class="slide" data-part="2. Săn lỗi">
+      <div class="slide-z">
+        <div class="kicker">Lab · Chạy từng bước, theo dõi biến</div>
+        <h2>CATCH THE BUG</h2>
+        <p class="sub" style="font-size:25px">So sánh “máy đếm” với “đoán thật”. Tìm ra lỗi thì bấm 🔧 Sửa lỗi và chạy lại.</p>
+        <div class="bd">
+        <div class="ix" data-ix="flow"><script type="application/json">{"prog":"bug","ask":"🎯 Chạy từng bước với phiên bản lỗi, rồi sửa và chạy lại. Lệnh nào bị thiếu?","why":"Lần đoán đầu tiên nằm trước vòng lặp nên không được đếm."}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 -->
+    <section class="slide" data-part="2. Săn lỗi">
+      <div class="slide-z">
+        <div class="kicker">Explain · Nguyên nhân</div>
+        <h2>WHY DOES IT MISS ONE?</h2>
+        <div class="bd">
+        <div class="ix" data-ix="quiz"><script type="application/json">{"q":"Vì sao máy luôn đếm thiếu 1 lần?","ok":"Lần đoán đầu tiên ở trước vòng lặp không được cộng vào biến đếm","no":["Máy tính cộng sai","Số bí mật quá lớn","Người chơi gõ quá nhanh"],"why":"Cách sửa: tăng số lần đoán thêm 1 ngay sau câu hỏi đầu tiên (hoặc cho biến bắt đầu từ 1)."}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 08 -->
+    <section class="slide" data-part="2. Săn lỗi">
+      <div class="slide-z">
+        <div class="kicker">Method · Hai cách tìm lỗi</div>
+        <h2>THINK LIKE A DETECTIVE</h2>
+        <div class="bd">
+        <div class="cards g2">
+          <div class="card blue step"><div class="ico">🎯</div><div><div class="en">Khoanh vùng</div><span class="vi">Tập trung vào các khối lệnh liên quan đến kết quả sai</span></div></div>
+          <div class="card amber step"><div class="ico">👣</div><div><div class="en">Chạy từng bước</div><span class="vi">Theo dõi giá trị của biến, so với kết quả tính tay</span></div></div>
+        </div>
+        <div class="ix" data-ix="order"><script type="application/json">{"items":["Chạy thử với dữ liệu đã biết trước kết quả","So kết quả của máy với kết quả tính tay","Khoanh vùng khối lệnh liên quan","Chạy từng bước, theo dõi biến","Sửa lỗi và kiểm thử lại"]}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 09 -->
+    <section class="slide notes" data-part="Ghi nhớ">
+      <div class="slide-z">
+        <div class="notes-head"><div class="icon">📓</div><div><div class="t-en">CORE NOTES</div><div class="t-vi">Ghi nhớ cốt lõi — Gỡ lỗi</div></div><div class="pg">1/1</div></div>
+        <ol class="core"><li><span class="rn">1</span><div class="en"><span class="k">Kiểm thử</span> là chạy thử chương trình để <span class="k">phát hiện và loại bỏ lỗi</span>.</div></li><li><span class="rn">2</span><div class="en"><span class="k">Lỗi cú pháp</span>: vi phạm quy tắc viết lệnh. <span class="k">Lỗi lôgic</span>: chương trình chạy được nhưng kết quả không đúng.</div></li><li><span class="rn">3</span><div class="en">Tìm lỗi: <span class="k">tập trung vào khối lệnh liên quan</span>; <span class="k">chạy từng bước</span> và theo dõi giá trị các biến, so với kết quả tính tay.</div></li></ol>
+      </div>
+    </section>
+
+    <!-- 10 -->
+    <section class="slide" data-part="3. Luyện tập">
+      <div class="slide-z">
+        <div class="kicker">Bug hunt · Chương trình nào sai?</div>
+        <h2>FIND THE BUG FAST</h2>
+        <p class="sub" style="font-size:25px">Mục tiêu ghi ở mỗi dòng. Chương trình có làm đúng không?</p>
+        <div class="bd">
+        <div class="ix" data-ix="tf"><script type="application/json">{"rows":[["Hình vuông: lặp 4 lần (đi 100, quay 90°)",true],["Tam giác đều: lặp 3 lần (đi 100, quay 60°)",false,"Phải quay 120°."],["Trung bình a, b: đặt TB là a + b / 2",false,"Thiếu ngoặc: phải là (a + b) / 2."],["Giới hạn 7 lần đoán: lặp đến khi đúng HOẶC số lần đoán = 7",true]],"labels":["✅ Đúng","🐛 Có lỗi"]}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11 -->
+    <section class="slide" data-part="3. Luyện tập">
+      <div class="slide-z">
+        <div class="kicker">Test data · Chọn bộ dữ liệu thử</div>
+        <h2>GOOD TESTERS TRY EDGE CASES</h2>
+        <div class="bd">
+        <div class="ix" data-ix="quiz"><script type="application/json">{"q":"Kiểm thử chương trình “ĐTB ≥ 8 thì thưởng sao”. Bộ điểm trung bình nào thử tốt nhất?","ok":"7,9 – 8 – 9,5","no":["9 – 9,5 – 10","8,5","5 – 6 – 7"],"why":"Cần thử cả dưới ngưỡng, đúng ngưỡng và trên ngưỡng. Lỗi hay nấp ở đúng ngưỡng!"}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 12 -->
+    <section class="slide" data-part="3. Luyện tập">
+      <div class="slide-z">
+        <div class="kicker">EQ · Mắc lỗi có sao không?</div>
+        <h2>MISTAKES HELP US GROW</h2>
+        <div class="bd">
+        <div class="callout green"><div class="ico">💪</div><div><div class="en">Lập trình viên giỏi nhất cũng mắc lỗi mỗi ngày. Điều quan trọng là bình tĩnh tìm ra nó.</div></div></div>
+        <div class="ix" data-ix="quiz"><script type="application/json">{"q":"Bạn em bực bội vì chương trình mãi không đúng. Em nói gì?","ok":"“Mình cùng chạy từng bước xem biến thay đổi thế nào nhé!”","no":["“Bỏ đi, khó lắm.”","“Đưa đây tớ làm cho.”","“Có thế mà cũng sai!”"],"why":"Mẹo nghề nghiệp: giải thích từng dòng lệnh cho một con vịt cao su. Rất nhiều lỗi lộ ra khi em nói thành lời."}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 13 -->
+    <section class="slide" data-part="3. Luyện tập">
+      <div class="slide-z">
+        <div class="kicker">On the computer · Đoán số phiên bản 2.0</div>
+        <h2>FIX & UPGRADE</h2>
+        <div class="bd">
+        <div style="display:grid;grid-template-columns:1fr 290px;gap:24px;align-items:center"><ol class="todo"><li><div><div class="en">Sửa lỗi đếm số lần đoán</div></div></li><li><div><div class="en">Giới hạn 7 lần đoán</div><span class="vi">Dùng phép toán “hoặc”</span></div></li><li><div><div class="en">Hết lượt: thông báo thua và cho biết đáp án</div></div></li><li><div><div class="en">Đổi máy: thử làm hỏng trò chơi của bạn!</div><span class="vi">Gõ 0, 101, chữ cái… xem điều gì xảy ra</span></div></li></ol><div class="timer step" data-min="22"><div class="t" style="font-size:86px">22:00</div><div class="l">Bấm để dừng</div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 14 -->
+    <section class="slide" data-part="Đấu trường">
+      <div class="slide-z">
+        <div class="kicker">Game · Đấu trường hai đội</div>
+        <h2>OPEN THE DOORS!</h2>
+        <p class="sub" style="font-size:25px">Hai đội lần lượt mở ô. Đúng ngay: 10 điểm · đúng sau khi thử lại: 5 điểm.</p>
+        <div class="bd">
+        <div class="ix" data-ix="arena"><script type="application/json">{"qs":[{"q":"Chương trình chạy nhưng cho kết quả sai là…","ok":"Lỗi lôgic","no":["Lỗi cú pháp","Lỗi màn hình","Không có lỗi"],"why":""},{"q":"Mục đích của kiểm thử là…","ok":"Phát hiện và loại bỏ lỗi","no":["Làm chương trình đẹp hơn","Tăng số lệnh","Đổi tên biến"],"why":""},{"q":"Theo dõi giá trị biến ở từng bước giúp…","ok":"Biết sai từ lệnh nào","no":["Máy chạy nhanh hơn","Vẽ đẹp hơn","Lưu tệp"],"why":""},{"q":"Quên dấu ngoặc trong Python là…","ok":"Lỗi cú pháp","no":["Lỗi lôgic","Không phải lỗi","Lỗi phần cứng"],"why":""},{"q":"Bug trong lập trình nghĩa là…","ok":"Lỗi của chương trình","no":["Con bọ thật","Tên một biến","Loại vòng lặp"],"why":""},{"q":"a + b / 2 với a = 4, b = 6 cho kết quả…","ok":"7","no":["5","10","2"],"why":"Chia trước: 4 + 3 = 7, không phải trung bình cộng."},{"q":"Sửa xong lỗi, em cần…","ok":"Kiểm thử lại","no":["Nộp bài luôn","Xoá chương trình","Đổi nhân vật"],"why":""},{"q":"Vì sao Scratch ít lỗi cú pháp?","ok":"Các khối chỉ khớp được đúng chỗ","no":["Máy tự viết lệnh","Scratch không có lệnh","Vì chạy trên mạng"],"why":""}]}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 15 -->
+    <section class="slide" data-part="Tổng kết">
+      <div class="slide-z">
+        <div class="kicker">Wrap-up · Hôm nay em đã học</div>
+        <h2>TODAY I LEARNED…</h2>
+        <div class="bd">
+        <div class="cards g2">
+          <div class="card blue"><div class="num">1</div><div><div class="en">Test</div><span class="vi">Chạy thử với dữ liệu biết trước kết quả</span></div></div>
+          <div class="card blue"><div class="num">2</div><div><div class="en">Two kinds of bugs</div><span class="vi">Cú pháp và lôgic</span></div></div>
+          <div class="card blue"><div class="num">3</div><div><div class="en">Step by step</div><span class="vi">Theo dõi biến</span></div></div>
+          <div class="card blue"><div class="num">4</div><div><div class="en">Stay calm</div><span class="vi">Lỗi là cơ hội để hiểu sâu hơn</span></div></div>
+        </div>
+        <div class="frame step" style="margin-top:14px"><div class="en" style="font-size:26px">🗣 Kể lại cho bạn bên cạnh trong 30 giây: điều quan trọng nhất hôm nay là gì?</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 16 -->
+    <section class="slide" data-part="Về nhà">
+      <div class="slide-z">
+        <div class="kicker">Homework · Vận dụng</div>
+        <h2>YOUR TURN</h2>
+        <div class="bd">
+        <div class="cards g2">
+          <div class="card blue"><div class="num">1</div><div><div class="en">Đảo vai: máy đoán số của em</div><span class="vi">Em nghĩ một số từ 1 đến 120, máy đoán bằng cách chia đôi, em trả lời cao hoặc thấp.</span></div></div>
+          <div class="card amber"><div class="num">2</div><div><div class="en">Nhật kí săn lỗi</div><span class="vi">Ghi một lỗi em đã gặp: dấu hiệu, nguyên nhân, cách sửa.</span></div></div>
+        </div>
+        <div class="next-up"><div class="en">Next: Lesson 16 — IT and Careers 👩‍💻</div><span class="vi">Bài 16: Tin học với nghề nghiệp.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HUD -->
+    <div id="hud">
+      <span id="part-label">Bài 15</span>
+      <div id="ticks"></div>
+      <span id="more-hint" hidden>▼ more</span>
+      <span id="reveal-hint" hidden></span>
+      <span id="counter">01 / 16</span>
+    </div>
+    <div id="help">← → chuyển slide · F toàn màn hình<br>+ − 0 zoom · M âm thanh</div>
+
+  </div>
+</div>
+
+<div id="zoombar">
+  <button id="fsBtn" title="Toàn màn hình (F)">⛶</button>
+  <span class="zsep"></span>
+  <button id="zMinus" title="Thu nhỏ (−)">A−</button>
+  <input type="range" id="zRange" min="80" max="170" step="10" value="100" aria-label="Zoom">
+  <button id="zPlus" title="Phóng to (+)">A+</button>
+  <span id="zVal">100%</span>
+  <button id="zReset" title="Về 100% (phím 0)">100%</button>
+  <button id="zPin" title="Ghim thanh zoom (Z)">📌</button>
+</div>
+<div id="ztoast"></div>
+
+<script src="../../assets/lesson/interact.js"></script>
+<script src="../../assets/lesson/sims.js"></script>
+<script src="../../assets/lesson/slides.js"></script>
+<script src="../../assets/js/promo-banner.js" defer></script>
+</body>
+</html>

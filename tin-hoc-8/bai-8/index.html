@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lists & Pictures · Tin học 8 — Bài 8a</title>
+<meta name="description" content="Bài giảng tương tác Tin học 8, Bài 8a: Làm việc với danh sách dạng liệt kê và hình ảnh trong văn bản (Kết nối tri thức với cuộc sống).">
+<link rel="stylesheet" href="../../assets/lesson/styles.css">
+<link rel="stylesheet" href="../../assets/lesson/interact.css">
+</head>
+<body>
+<!--
+  TIN HỌC 8 · BÀI 8A — LÀM VIỆC VỚI DANH SÁCH DẠNG LIỆT KÊ VÀ HÌNH ẢNH TRONG VĂN BẢN
+  PPCT (KHDH 2026–2027): 2 tiết · tiết 17, 18 · tuần 17, 18
+  Nguồn: KHBD Tin học 8 trong KHDH-2026 (SGK Kết nối tri thức với cuộc sống).
+  Trang này là BẢN GỐC, sửa trực tiếp tại đây. Giao diện và bộ tương tác dùng chung: assets/lesson/.
+  Mỗi hoạt động là một khối JSON trong <div class="ix">: sửa câu hỏi, đáp án ngay trong khối đó.
+  Phím: → PageDown Space = tiếp · ← PageUp = lùi · F toàn màn hình · + − 0 zoom · Z ghim zoom · M tắt/bật tiếng.
+-->
+
+<div id="viewport">
+  <div id="stage">
+
+    <!-- 01 -->
+    <section class="slide" data-part="Bài 8a">
+      <div class="slide-z split wide-left">
+        <div>
+          <div class="kicker">Tin học 8 · Chủ đề 4 · Ứng dụng tin học</div>
+          <h1 style="font-size:80px">LISTS & PICTURES</h1>
+          <p class="sub" style="font-size:36px;font-style:normal;font-weight:800;color:var(--blue-deep)">Bài 8a — Làm việc với danh sách dạng liệt kê và hình ảnh trong văn bản</p>
+          <p class="lead-vi vi mt">2 tiết · Danh sách tự động, hình đồ hoạ, hình ảnh:<br>làm tờ rơi câu lạc bộ</p>
+        </div>
+        <div class="viz" style="font-size:150px;line-height:1.15;text-align:center">📋</div>
+      </div>
+    </section>
+
+    <!-- 02 -->
+    <section class="slide" data-part="Mục tiêu">
+      <div class="slide-z">
+        <div class="kicker">Goals · Sau bài học, em có thể</div>
+        <h2>WHAT YOU WILL BE ABLE TO DO</h2>
+        <div class="bd">
+        <div class="cards xl g1">
+          <div class="card blue"><div class="num">1</div><div><div class="en">Make automatic lists</div><span class="vi">Tạo được danh sách dạng liệt kê có dấu đầu dòng, có thứ tự.</span></div></div>
+          <div class="card amber"><div class="num">2</div><div><div class="en">Work with pictures and shapes</div><span class="vi">Chèn, định dạng, sắp lớp hình ảnh và hình đồ hoạ.</span></div></div>
+          <div class="card green"><div class="num">3</div><div><div class="en">Design a real flyer</div><span class="vi">Tạo được tờ rơi quảng cáo cho câu lạc bộ.</span></div></div>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 -->
+    <section class="slide" data-part="Khởi động">
+      <div class="slide-z">
+        <div class="kicker">Warm-up · Tờ rơi nào khiến em muốn tham gia?</div>
+        <h2>WHICH FLYER WINS?</h2>
+        <div class="bd">
+        <div class="ba"><figure class="bad" style="font:18px/1.35 'Times New Roman',serif;text-align:left"><p>Câu lạc bộ Tin học thông báo tuyển thành viên. Thời gian sinh hoạt chiều thứ Năm. Nội dung gồm lập trình Scratch, thiết kế đồ hoạ, làm phim hoạt hình. Bạn nào thích thì đăng kí với lớp trưởng nhé.</p><figcaption>A</figcaption></figure><figure class="good" style="text-align:left;background:linear-gradient(135deg,#dff0f2,#fff3b0)"><div style="font-size:30px;font-weight:900;color:var(--blue-deep)">🚀 CLB TIN HỌC</div><ul style="font-size:22px;font-weight:700;padding-left:26px"><li>Lập trình Scratch</li><li>Thiết kế đồ hoạ</li><li>Làm phim hoạt hình</li></ul><div style="font-size:21px">🕒 Chiều thứ Năm · 📍 Phòng máy 1</div><figcaption>B</figcaption></figure></div>
+        <div class="callout amber step"><div class="ico">🔍</div><div><div class="en">Tờ rơi B dùng những “vũ khí” nào mà A không có?</div><span class="vi">Danh sách · hình ảnh · màu sắc · tiêu đề nổi bật</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 -->
+    <section class="slide" data-part="1. Danh sách">
+      <div class="slide-z">
+        <div class="kicker">Explore · Hai kiểu danh sách</div>
+        <h2>BULLETS OR NUMBERS?</h2>
+        <div class="bd">
+        <div class="cards g2">
+          <div class="card blue"><div class="ico">•</div><div><div class="en">Dấu đầu dòng (Bullets)</div><span class="vi">Các mục ngang hàng, đổi thứ tự không sao: đồ cần mang, sở thích</span></div></div>
+          <div class="card amber"><div class="ico">1.</div><div><div class="en">Có thứ tự (Numbering)</div><span class="vi">Các mục có trình tự hoặc cần đếm: các bước, xếp hạng</span></div></div>
+        </div>
+        <div class="ix" data-ix="sort"><script type="application/json">{"bins":[["• Dấu đầu dòng",""],["1. Có thứ tự",""]],"items":[["Các bước làm bánh",1],["Đồ dùng cần mang đi cắm trại",0],["Thứ hạng cuộc thi",1],["Các câu hỏi trong phiếu khảo sát",1],["Sở thích của em",0]]}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 -->
+    <section class="slide" data-part="1. Danh sách">
+      <div class="slide-z">
+        <div class="kicker">Lab · Danh sách tự động</div>
+        <h2>LET WORD DO THE COUNTING</h2>
+        <p class="sub" style="font-size:25px">Thử chèn thêm và xoá bớt: điều gì xảy ra với số thứ tự?</p>
+        <div class="bd">
+        <div class="ix" data-ix="autolist"><script type="application/json">{"title":"Phiếu khảo sát CLB Tin học","items":["Bạn học lớp nào?","Bạn thích nội dung nào nhất?","Bạn rảnh vào buổi nào?","Bạn có góp ý gì cho CLB?"]}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 -->
+    <section class="slide" data-part="1. Danh sách">
+      <div class="slide-z">
+        <div class="kicker">Think · Gõ tay hay dùng lệnh?</div>
+        <h2>WHY NOT TYPE “1. 2. 3.”?</h2>
+        <div class="bd">
+        <div class="ix" data-ix="quiz"><script type="application/json">{"q":"Vì sao nên dùng lệnh Numbering thay vì tự gõ số thứ tự?","ok":"Khi thêm hoặc bớt mục, số thứ tự tự động cập nhật","no":["Chữ sẽ to hơn","Tệp sẽ nhẹ hơn hẳn","Máy tự viết nội dung giúp em"],"why":"Các lệnh nằm trong thẻ Home, nhóm Paragraph."}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 -->
+    <section class="slide notes" data-part="Ghi nhớ">
+      <div class="slide-z">
+        <div class="notes-head"><div class="icon">📓</div><div><div class="t-en">CORE NOTES</div><div class="t-vi">Ghi nhớ cốt lõi — Danh sách dạng liệt kê</div></div><div class="pg">1/2</div></div>
+        <ol class="core"><li><span class="rn">1</span><div class="en">Có hai kiểu danh sách: <span class="k">dấu đầu dòng (Bullets)</span> và <span class="k">có thứ tự (Numbering)</span>. Thẻ <span class="k">Home</span>, nhóm <span class="k">Paragraph</span>.</div></li><li><span class="rn">2</span><div class="en">Danh sách có thứ tự <span class="k">tự động cập nhật</span> khi thêm hoặc bớt mục.</div></li></ol>
+      </div>
+    </section>
+
+    <!-- 08 -->
+    <section class="slide" data-part="2. Hình ảnh và hình đồ hoạ">
+      <div class="slide-z">
+        <div class="kicker">Tools · Tìm đúng lệnh</div>
+        <h2>WHICH COMMAND?</h2>
+        <div class="bd">
+        <div class="ix" data-ix="match"><script type="application/json">{"pairs":[["Vẽ ngôi sao, mũi tên có sẵn mẫu","Insert → Shapes"],["Viết chữ vào trong hình vẽ","Nháy phải → Add Text"],["Tô màu bên trong hình","Shape Fill"],["Đưa ảnh làm nền dưới chữ","Wrap Text → Behind Text"],["Đưa đối tượng lên trên cùng","Bring to Front"]]}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 09 -->
+    <section class="slide" data-part="2. Hình ảnh và hình đồ hoạ">
+      <div class="slide-z">
+        <div class="kicker">Lab · Tờ rơi câu lạc bộ</div>
+        <h2>DESIGN THE FLYER</h2>
+        <p class="sub" style="font-size:25px">Thử cả bốn cách đặt ảnh và quan sát chữ chạy như thế nào.</p>
+        <div class="bd">
+        <div class="ix" data-ix="panel"><script type="application/json">{"kind":"doc","ctl":["talign","list","pic","orient","margin"],"init":{"talign":"left","margin":"n"},"title":"CLB TIN HỌC TUYỂN THÀNH VIÊN","pic":"🚀","paras":["Lập trình Scratch","Thiết kế đồ hoạ","Làm phim hoạt hình","Sinh hoạt: chiều thứ Năm, phòng máy 1"],"goals":[["talign","center","Tiêu đề nổi bật ở giữa"],["list","bullet","Các mục ngang hàng dùng dấu đầu dòng"],["pic","behind","Ảnh nằm dưới chữ (Behind Text)"],["margin",["m","w"],"Lề trang thoáng"]],"why":"Ảnh nền phải nhạt để không lấn chữ."}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10 -->
+    <section class="slide" data-part="2. Hình ảnh và hình đồ hoạ">
+      <div class="slide-z">
+        <div class="kicker">Layers · Lớp nào ở trên?</div>
+        <h2>THINK IN LAYERS</h2>
+        <div class="bd">
+        <div class="ix" data-ix="order"><script type="application/json">{"items":["Ảnh nền (dưới cùng)","Hình chữ nhật tô màu nhạt","Hình ngôi sao trang trí","Chữ tiêu đề (trên cùng)"],"why":"Xếp từ dưới lên trên. Bring Forward: lên một lớp; Send to Back: xuống dưới cùng."}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11 -->
+    <section class="slide notes" data-part="Ghi nhớ">
+      <div class="slide-z">
+        <div class="notes-head"><div class="icon">📓</div><div><div class="t-en">CORE NOTES</div><div class="t-vi">Ghi nhớ cốt lõi — Hình ảnh và hình đồ hoạ</div></div><div class="pg">2/2</div></div>
+        <ol class="core"><li><span class="rn">1</span><div class="en"><span class="k">Insert → Shapes</span>: vẽ hình đồ hoạ; <span class="k">Insert → Pictures</span>: chèn ảnh.</div></li><li><span class="rn">2</span><div class="en">Có thể thay đổi <span class="k">kích thước, màu, kiểu bao quanh (Wrap Text)</span>, thêm chữ (<span class="k">Add Text</span>) và <span class="k">thứ tự lớp</span> của đối tượng.</div></li></ol>
+      </div>
+    </section>
+
+    <!-- 12 -->
+    <section class="slide" data-part="3. Thực hành">
+      <div class="slide-z">
+        <div class="kicker">On the computer · Tờ rơi CLB của em</div>
+        <h2>MAKE IT REAL</h2>
+        <div class="bd">
+        <div style="display:grid;grid-template-columns:1fr 290px;gap:24px;align-items:center"><ol class="todo"><li><div><div class="en">Phiếu khảo sát: danh sách có thứ tự 5 câu hỏi</div><span class="vi">Lưu Phieukhaosat.docx</span></div></li><li><div><div class="en">Tờ rơi: tiêu đề trong hình đồ hoạ</div><span class="vi">Insert → Shapes → Add Text</span></div></li><li><div><div class="en">Danh sách dấu đầu dòng giới thiệu nội dung</div></div></li><li><div><div class="en">Chèn ảnh nền, chỉnh Behind Text, sắp lớp</div></div></li><li><div><div class="en">Nhờ bạn góp ý: 3 giây đầu bạn nhìn thấy gì?</div></div></li></ol><div class="timer step" data-min="25"><div class="t" style="font-size:86px">25:00</div><div class="l">Bấm để dừng</div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 13 -->
+    <section class="slide" data-part="Đấu trường">
+      <div class="slide-z">
+        <div class="kicker">Game · Đấu trường hai đội</div>
+        <h2>OPEN THE DOORS!</h2>
+        <p class="sub" style="font-size:25px">Hai đội lần lượt mở ô. Đúng ngay: 10 điểm · đúng sau khi thử lại: 5 điểm.</p>
+        <div class="bd">
+        <div class="ix" data-ix="arena"><script type="application/json">{"qs":[{"q":"Vẽ hình bằng mẫu có sẵn, em chọn…","ok":"Insert → Shapes","no":["Home → Shapes","Design → Shapes","Layout → Shapes"],"why":""},{"q":"Thêm chữ vào hình vẽ: nháy phải, chọn…","ok":"Add Text","no":["Wrap Text","Text Box","Delete"],"why":""},{"q":"Đưa đối tượng lên lớp trên cùng dùng lệnh…","ok":"Bring to Front","no":["Bring Forward","Send to Back","Group"],"why":"Bring Forward chỉ lên một lớp."},{"q":"Chèn ảnh vào văn bản ở thẻ nào?","ok":"Insert","no":["Design","Home","Layout"],"why":""},{"q":"Danh sách nào nên có thứ tự?","ok":"Các bước cài đặt phần mềm","no":["Đồ ăn em thích","Tên các con vật","Màu sắc yêu thích"],"why":""},{"q":"Xoá mục 2 trong danh sách tự động 5 mục thì…","ok":"Các mục sau tự đánh số lại","no":["Bị thiếu số 2","Mất cả danh sách","Phải gõ lại số"],"why":""},{"q":"Ảnh che mất chữ, em chọn kiểu…","ok":"Behind Text","no":["In Front of Text","Rotate","Crop"],"why":""},{"q":"Tờ rơi hiệu quả nhất khi…","ok":"Ít chữ, ý chính nổi bật","no":["Kín chữ","Có 6 phông chữ","Không có tiêu đề"],"why":""}]}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 14 -->
+    <section class="slide" data-part="Tổng kết">
+      <div class="slide-z">
+        <div class="kicker">Wrap-up · Hôm nay em đã học</div>
+        <h2>TODAY I LEARNED…</h2>
+        <div class="bd">
+        <div class="cards g2">
+          <div class="card blue"><div class="num">1</div><div><div class="en">Bullets & Numbering</div><span class="vi">Tự động, dễ sửa</span></div></div>
+          <div class="card blue"><div class="num">2</div><div><div class="en">Shapes</div><span class="vi">Insert → Shapes → Add Text</span></div></div>
+          <div class="card blue"><div class="num">3</div><div><div class="en">Wrap Text</div><span class="vi">Chữ và ảnh cùng tồn tại</span></div></div>
+          <div class="card blue"><div class="num">4</div><div><div class="en">Layers</div><span class="vi">Trên – dưới có chủ đích</span></div></div>
+        </div>
+        <div class="frame step" style="margin-top:14px"><div class="en" style="font-size:26px">🗣 Kể lại cho bạn bên cạnh trong 30 giây: điều quan trọng nhất hôm nay là gì?</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 15 -->
+    <section class="slide" data-part="Về nhà">
+      <div class="slide-z">
+        <div class="kicker">Homework · Vận dụng</div>
+        <h2>YOUR TURN</h2>
+        <div class="bd">
+        <div class="cards g2">
+          <div class="card blue"><div class="num">1</div><div><div class="en">Tờ rơi cho một CLB khác</div><span class="vi">CLB tiếng Anh, Rubik, bóng rổ… có danh sách, ảnh và hình đồ hoạ.</span></div></div>
+          <div class="card amber"><div class="num">2</div><div><div class="en">Săn tờ rơi</div><span class="vi">Chụp một tờ rơi ngoài đời, nêu 2 điểm tốt và 1 điểm em sẽ sửa.</span></div></div>
+        </div>
+        <div class="next-up"><div class="en">Next: Lesson 9a — Headers & Footers 📑</div><span class="vi">Bài 9a: Tạo đầu trang, chân trang cho văn bản.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HUD -->
+    <div id="hud">
+      <span id="part-label">Bài 8a</span>
+      <div id="ticks"></div>
+      <span id="more-hint" hidden>▼ more</span>
+      <span id="reveal-hint" hidden></span>
+      <span id="counter">01 / 15</span>
+    </div>
+    <div id="help">← → chuyển slide · F toàn màn hình<br>+ − 0 zoom · M âm thanh</div>
+
+  </div>
+</div>
+
+<div id="zoombar">
+  <button id="fsBtn" title="Toàn màn hình (F)">⛶</button>
+  <span class="zsep"></span>
+  <button id="zMinus" title="Thu nhỏ (−)">A−</button>
+  <input type="range" id="zRange" min="80" max="170" step="10" value="100" aria-label="Zoom">
+  <button id="zPlus" title="Phóng to (+)">A+</button>
+  <span id="zVal">100%</span>
+  <button id="zReset" title="Về 100% (phím 0)">100%</button>
+  <button id="zPin" title="Ghim thanh zoom (Z)">📌</button>
+</div>
+<div id="ztoast"></div>
+
+<script src="../../assets/lesson/interact.js"></script>
+<script src="../../assets/lesson/sims.js"></script>
+<script src="../../assets/lesson/slides.js"></script>
+<script src="../../assets/js/promo-banner.js" defer></script>
+</body>
+</html>

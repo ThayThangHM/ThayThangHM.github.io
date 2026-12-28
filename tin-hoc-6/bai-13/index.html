@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Find & Replace · Tin học 6 — Bài 13</title>
+<meta name="description" content="Bài giảng tương tác Tin học 6, Bài 13: Thực hành: Tìm kiếm và thay thế (Kết nối tri thức với cuộc sống).">
+<link rel="stylesheet" href="../../assets/lesson/styles.css">
+<link rel="stylesheet" href="../../assets/lesson/interact.css">
+</head>
+<body>
+<!--
+  TIN HỌC 6 · BÀI 13 — THỰC HÀNH: TÌM KIẾM VÀ THAY THẾ
+  PPCT (KHDH 2026–2027): 1 tiết (1 TH) · tiết 27 · tuần 27
+  Nguồn: KHBD Tin học 6 trong KHDH-2026 (SGK Kết nối tri thức với cuộc sống).
+  Trang này là BẢN GỐC, sửa trực tiếp tại đây. Giao diện và bộ tương tác dùng chung: assets/lesson/.
+  Mỗi hoạt động là một khối JSON trong <div class="ix">: sửa câu hỏi, đáp án ngay trong khối đó.
+  Phím: → PageDown Space = tiếp · ← PageUp = lùi · F toàn màn hình · + − 0 zoom · Z ghim zoom · M tắt/bật tiếng.
+-->
+
+<div id="viewport">
+  <div id="stage">
+
+    <!-- 01 -->
+    <section class="slide" data-part="Bài 13">
+      <div class="slide-z split wide-left">
+        <div>
+          <div class="kicker">Tin học 6 · Chủ đề 5 · Ứng dụng tin học</div>
+          <h1 style="font-size:80px">FIND & REPLACE</h1>
+          <p class="sub" style="font-size:36px;font-style:normal;font-weight:800;color:var(--blue-deep)">Bài 13 — Thực hành: Tìm kiếm và thay thế</p>
+          <p class="lead-vi vi mt">1 tiết thực hành · Sửa hàng loạt từ chỉ trong vài giây</p>
+        </div>
+        <div class="viz" style="font-size:150px;line-height:1.15;text-align:center">🔎</div>
+      </div>
+    </section>
+
+    <!-- 02 -->
+    <section class="slide" data-part="Mục tiêu">
+      <div class="slide-z">
+        <div class="kicker">Goals · Sau bài học, em có thể</div>
+        <h2>WHAT YOU WILL BE ABLE TO DO</h2>
+        <div class="bd">
+        <div class="cards xl g1">
+          <div class="card blue"><div class="num">1</div><div><div class="en">Know why it helps</div><span class="vi">Nêu được tác dụng của công cụ tìm kiếm và thay thế.</span></div></div>
+          <div class="card amber"><div class="num">2</div><div><div class="en">Use Find</div><span class="vi">Tìm nhanh một từ, cụm từ trong văn bản.</span></div></div>
+          <div class="card green"><div class="num">3</div><div><div class="en">Use Replace wisely</div><span class="vi">Thay thế từng chỗ hoặc tất cả, biết kiểm tra lại kết quả.</span></div></div>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 -->
+    <section class="slide" data-part="Khởi động">
+      <div class="slide-z">
+        <div class="kicker">Warm-up · Công thức làm kem</div>
+        <h2>WATERMELON → MANGO</h2>
+        <p class="sub" style="font-size:25px">An có công thức kem sữa chua dưa hấu. Bạn muốn đổi thành kem sữa chua xoài.</p>
+        <div class="bd">
+        <div class="callout amber" style="font-size:23px;line-height:1.45"><div><b>Kem sữa chua dưa hấu</b><br>Nguyên liệu: Dưa hấu 250 g, sữa chua 100 g, mật ong 1 thìa cà phê.<br>① Cho dưa hấu vào tô. ② Nghiền nát dưa hấu. ③ Cho sữa chua và mật ong vào tô. ④ Trộn đều hỗn hợp. ⑤ Cho hỗn hợp vào khuôn. ⑥ Để ngăn đá ít nhất 4 tiếng. ⑦ Lấy kem dưa hấu ra thưởng thức.</div></div>
+        <div class="callout  step"><div class="ico">🔢</div><div><div class="en">Đếm nhanh: phải sửa bao nhiêu chỗ? Nếu văn bản dài 50 trang thì sao?</div><span class="vi">Có 5 chỗ “dưa hấu”. Sửa bằng tay rất dễ bỏ sót!</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 -->
+    <section class="slide" data-part="1. Vì sao cần?">
+      <div class="slide-z">
+        <div class="kicker">Think · Khi nào nên dùng?</div>
+        <h2>GOOD JOB FOR FIND & REPLACE?</h2>
+        <div class="bd">
+        <div class="ix" data-ix="sort"><script type="application/json">{"bins":[["🔎 Nên dùng Find / Replace",""],["✋ Không phù hợp",""]],"items":[["Đổi tên nhân vật “Lan” thành “Mai” trong cả truyện",0],["Tìm chỗ nói về “Hạ Long” trong bài 20 trang",0],["Sửa một lỗi chính tả lặp lại nhiều lần",0],["Căn giữa tiêu đề",1],["Viết thêm một đoạn kết",1]]}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 -->
+    <section class="slide notes" data-part="Ghi nhớ">
+      <div class="slide-z">
+        <div class="notes-head"><div class="icon">📓</div><div><div class="t-en">CORE NOTES</div><div class="t-vi">Ghi nhớ cốt lõi — Tìm kiếm và thay thế</div></div><div class="pg">1/1</div></div>
+        <ol class="core"><li><span class="rn">1</span><div class="en">Lệnh <span class="k">Find</span> giúp <span class="k">tìm kiếm</span> nhanh một từ hoặc cụm từ trong văn bản.</div></li><li><span class="rn">2</span><div class="en">Lệnh <span class="k">Replace</span> giúp <span class="k">thay thế</span> từ, cụm từ tìm được bằng từ, cụm từ khác nhanh chóng và chính xác.</div></li></ol>
+      </div>
+    </section>
+
+    <!-- 06 -->
+    <section class="slide" data-part="2. Cách làm">
+      <div class="slide-z">
+        <div class="kicker">Steps · Tìm kiếm (Ctrl + F)</div>
+        <h2>FIND IN THREE STEPS</h2>
+        <div class="bd">
+        <div class="ix" data-ix="order"><script type="application/json">{"items":["Nháy chuột chọn thẻ Home","Trong nhóm lệnh Editing, chọn Find","Gõ từ cần tìm rồi nhấn Enter"],"why":"Các kết quả được tô sáng ngay trong văn bản."}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 -->
+    <section class="slide" data-part="2. Cách làm">
+      <div class="slide-z">
+        <div class="kicker">Buttons · Hộp thoại Find and Replace (Ctrl + H)</div>
+        <h2>WHAT DOES EACH BUTTON DO?</h2>
+        <div class="bd">
+        <div class="ix" data-ix="match"><script type="application/json">{"pairs":[["Find what","Ô gõ từ cần tìm"],["Replace with","Ô gõ từ thay thế"],["Replace","Thay thế từng chỗ một"],["Replace All","Thay thế tất cả cùng lúc"],["Find Next","Chuyển đến kết quả tiếp theo"]]}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 08 -->
+    <section class="slide" data-part="2. Cách làm">
+      <div class="slide-z">
+        <div class="kicker">Lab · Đổi công thức làm kem</div>
+        <h2>FIX THE RECIPE</h2>
+        <p class="sub" style="font-size:25px">Tìm “dưa hấu” và thay bằng “xoài”. Để ý chữ hoa, chữ thường!</p>
+        <div class="bd">
+        <div class="ix" data-ix="replace"><script type="application/json">{"text":"KEM SỮA CHUA DƯA HẤU\nNguyên liệu: Dưa hấu 250 g, sữa chua 100 g, mật ong 1 thìa cà phê.\n1. Cho dưa hấu vào tô.\n2. Nghiền nát dưa hấu.\n3. Cho sữa chua và mật ong vào tô.\n4. Trộn đều hỗn hợp, cho vào khuôn.\n5. Để ngăn đá ít nhất 4 tiếng.\n6. Lấy kem dưa hấu ra thưởng thức.","goals":[["dưa hấu","xoài","Thay hết “dưa hấu” thành “xoài”"],["Dưa hấu","Xoài","Đầu dòng nguyên liệu: “Dưa hấu” → “Xoài”"],["DƯA HẤU","XOÀI","Tiêu đề: “DƯA HẤU” → “XOÀI”"]],"why":"Bật Match case để phân biệt chữ hoa và chữ thường."}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 09 -->
+    <section class="slide" data-part="2. Cách làm">
+      <div class="slide-z">
+        <div class="kicker">Trap · Cẩn thận với Replace All!</div>
+        <h2>THE “TRONG” MYSTERY</h2>
+        <p class="sub" style="font-size:25px">Bạn Lan gõ nhầm “trông” thành “trong” trong bài ca dao.</p>
+        <div class="bd">
+        <div class="callout" style="font-size:24px;line-height:1.5"><div>Người ta đi cấy lấy công, Tôi nay đi cấy còn <b>trong</b> nhiều bề.<br><b>Trong</b> trời, <b>trong</b> đất, <b>trong</b> mây, <b>Trong</b> mưa, <b>trong</b> nắng, <b>trong</b> ngày, <b>trong</b> đêm…</div></div>
+        <div class="ix" data-ix="quiz"><script type="application/json">{"q":"Lan chọn Replace All “trong” → “trông”. Khi nào cách này gây lỗi?","ok":"Khi văn bản còn từ “trong” viết đúng, ví dụ “trong veo”","no":["Khi văn bản quá ngắn","Khi có hình ảnh","Không bao giờ gây lỗi"],"why":"Nếu chưa chắc, dùng Replace để duyệt từng chỗ. Lỡ sai thì Ctrl + Z."}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10 -->
+    <section class="slide notes" data-part="Ghi nhớ">
+      <div class="slide-z">
+        <div class="notes-head"><div class="icon">📓</div><div><div class="t-en">CORE NOTES</div><div class="t-vi">Ghi nhớ cốt lõi — Các bước thực hiện</div></div><div class="pg">1/1</div></div>
+        <ol class="core"><li><span class="rn">1</span><div class="en"><span class="k">Tìm kiếm</span>: Home → Editing → Find → gõ từ cần tìm → Enter.</div></li><li><span class="rn">2</span><div class="en"><span class="k">Thay thế</span>: Home → Editing → Replace → nhập Find what, Replace with → <span class="k">Replace</span> (từng chỗ) hoặc <span class="k">Replace All</span> (tất cả).</div></li><li><span class="rn">3</span><div class="en">Cẩn thận với Replace All: <span class="k">đọc lại</span> văn bản sau khi thay thế.</div></li></ol>
+      </div>
+    </section>
+
+    <!-- 11 -->
+    <section class="slide" data-part="3. Thực hành">
+      <div class="slide-z">
+        <div class="kicker">On the computer · Thực hành trên máy</div>
+        <h2>EDITOR FOR A DAY</h2>
+        <div class="bd">
+        <div style="display:grid;grid-template-columns:1fr 290px;gap:24px;align-items:center"><ol class="todo"><li><div><div class="en">Gõ công thức kem sữa chua dưa hấu</div><span class="vi">Lưu tệp KemDuaHau.docx</span></div></li><li><div><div class="en">Tìm: có bao nhiêu chỗ “dưa hấu”?</div><span class="vi">Ctrl + F</span></div></li><li><div><div class="en">Thay thế thành loại quả em thích</div><span class="vi">Ctrl + H</span></div></li><li><div><div class="en">Đọc lại, sửa số gam cho hợp lí, lưu tên mới</div><span class="vi">Đổi quả thì có thể phải đổi cả lượng!</span></div></li></ol><div class="timer step" data-min="15"><div class="t" style="font-size:86px">15:00</div><div class="l">Bấm để dừng</div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 12 -->
+    <section class="slide" data-part="Đấu trường">
+      <div class="slide-z">
+        <div class="kicker">Game · Đấu trường hai đội</div>
+        <h2>OPEN THE DOORS!</h2>
+        <p class="sub" style="font-size:25px">Hai đội lần lượt mở ô. Đúng ngay: 10 điểm · đúng sau khi thử lại: 5 điểm.</p>
+        <div class="bd">
+        <div class="ix" data-ix="arena"><script type="application/json">{"qs":[{"q":"Lệnh Find được dùng khi nào?","ok":"Khi muốn tìm một từ, cụm từ trong văn bản","no":["Khi muốn in nghiêng chữ","Khi muốn đổi phông chữ","Khi muốn in văn bản"],"why":""},{"q":"Để thay tất cả cùng lúc, em chọn…","ok":"Replace All","no":["Find Next","Close","Replace"],"why":""},{"q":"Phím tắt mở hộp thoại Replace là…","ok":"Ctrl + H","no":["Ctrl + P","Ctrl + S","Ctrl + B"],"why":""},{"q":"Phím tắt để tìm kiếm là…","ok":"Ctrl + F","no":["Ctrl + X","Ctrl + V","Ctrl + E"],"why":""},{"q":"Lệnh Find nằm ở thẻ nào?","ok":"Home","no":["Insert","Page Layout","View"],"why":""},{"q":"Lỡ Replace All sai, em làm gì trước tiên?","ok":"Nhấn Ctrl + Z","no":["Tắt máy","Gõ lại từ đầu","Xoá tệp"],"why":""},{"q":"Muốn duyệt từng chỗ trước khi thay, em dùng…","ok":"Find Next và Replace","no":["Replace All","Print","Save As"],"why":""},{"q":"Find what để trống thì sao?","ok":"Không có gì để tìm","no":["Tìm mọi từ","Xoá văn bản","Tự đoán từ cần tìm"],"why":""}]}</script></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 13 -->
+    <section class="slide" data-part="Tổng kết">
+      <div class="slide-z">
+        <div class="kicker">Wrap-up · Hôm nay em đã học</div>
+        <h2>TODAY I LEARNED…</h2>
+        <div class="bd">
+        <div class="cards g2">
+          <div class="card blue"><div class="num">1</div><div><div class="en">Find</div><span class="vi">Tìm nhanh từ, cụm từ (Ctrl + F)</span></div></div>
+          <div class="card blue"><div class="num">2</div><div><div class="en">Replace</div><span class="vi">Thay từng chỗ, kiểm soát được</span></div></div>
+          <div class="card blue"><div class="num">3</div><div><div class="en">Replace All</div><span class="vi">Nhanh, nhưng phải đọc lại</span></div></div>
+          <div class="card blue"><div class="num">4</div><div><div class="en">Undo</div><span class="vi">Ctrl + Z khi lỡ tay</span></div></div>
+        </div>
+        <div class="frame step" style="margin-top:14px"><div class="en" style="font-size:26px">🗣 Kể lại cho bạn bên cạnh trong 30 giây: điều quan trọng nhất hôm nay là gì?</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 14 -->
+    <section class="slide" data-part="Về nhà">
+      <div class="slide-z">
+        <div class="kicker">Homework · Vận dụng</div>
+        <h2>YOUR TURN</h2>
+        <div class="bd">
+        <div class="cards g2">
+          <div class="card blue"><div class="num">1</div><div><div class="en">Truyện của em, nhân vật là bạn em</div><span class="vi">Chọn một truyện ngắn, dùng Replace đổi tên nhân vật. Đọc lại xem có câu nào kì lạ không?</span></div></div>
+          <div class="card amber"><div class="num">2</div><div><div class="en">Kiểm tra lỗi của chính mình</div><span class="vi">Mở một bài đã gõ, tìm một lỗi em hay mắc và thay thế hết.</span></div></div>
+        </div>
+        <div class="next-up"><div class="en">Next: Lesson 14 — Finish the Yearbook 📒</div><span class="vi">Bài 14: Thực hành tổng hợp: Hoàn thiện sổ lưu niệm.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HUD -->
+    <div id="hud">
+      <span id="part-label">Bài 13</span>
+      <div id="ticks"></div>
+      <span id="more-hint" hidden>▼ more</span>
+      <span id="reveal-hint" hidden></span>
+      <span id="counter">01 / 14</span>
+    </div>
+    <div id="help">← → chuyển slide · F toàn màn hình<br>+ − 0 zoom · M âm thanh</div>
+
+  </div>
+</div>
+
+<div id="zoombar">
+  <button id="fsBtn" title="Toàn màn hình (F)">⛶</button>
+  <span class="zsep"></span>
+  <button id="zMinus" title="Thu nhỏ (−)">A−</button>
+  <input type="range" id="zRange" min="80" max="170" step="10" value="100" aria-label="Zoom">
+  <button id="zPlus" title="Phóng to (+)">A+</button>
+  <span id="zVal">100%</span>
+  <button id="zReset" title="Về 100% (phím 0)">100%</button>
+  <button id="zPin" title="Ghim thanh zoom (Z)">📌</button>
+</div>
+<div id="ztoast"></div>
+
+<script src="../../assets/lesson/interact.js"></script>
+<script src="../../assets/lesson/sims.js"></script>
+<script src="../../assets/lesson/slides.js"></script>
+<script src="../../assets/js/promo-banner.js" defer></script>
+</body>
+</html>

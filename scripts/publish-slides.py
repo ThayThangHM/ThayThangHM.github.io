@@ -12,6 +12,7 @@ Trước khi copy, script kiểm tra mọi đường dẫn trong HTML/CSS/JS:
   - không có URL Internet (http://, https://, //cdn...);
   - mọi file được tham chiếu đều tồn tại và nằm trong thư mục bài.
 Bài không đạt sẽ bị bỏ qua (không copy).
+Bài soạn trực tiếp trong repo (từ Bài 8, dùng assets/lesson/) không bao giờ bị ghi đè.
 
 Sau đó danh sách bài trong tin-hoc-X/index.html (giữa hai dòng đánh dấu
 <!-- LESSONS:BEGIN --> và <!-- LESSONS:END -->) được tạo lại.
@@ -44,6 +45,8 @@ EXCLUDE = {0}
 BEGIN, END = "<!-- LESSONS:BEGIN -->", "<!-- LESSONS:END -->"
 # Banner đăng ký dùng chung cho mọi trang (nội dung, link, giao diện nằm trong file này)
 BANNER_JS = "assets/js/promo-banner.js"
+# Giao diện + bộ tương tác dùng chung của các bài soạn trực tiếp trong repo (từ Bài 8)
+SHARED = "assets/lesson/"
 
 REF = re.compile(
     r"""(?:src|href|poster|data-src)\s*=\s*["']([^"']+)["']"""
@@ -78,18 +81,26 @@ def lesson_info(index_html, num):
     cover = re.search(r"<section[^>]*\bslide\b[^>]*>(.*?)</section>", s, re.S)
     cover = cover.group(1) if cover else ""
 
-    vi = ""
+    vi, no = "", str(num)
     if title and has_vietnamese(title):
         vi = title
     else:
         # Dòng "Bài N — Tên bài" nằm gọn trong một thẻ trên slide bìa
-        m = re.search(r">\s*Bài (?:mở đầu|\d+)\s*[—–-]\s*([^<]+?)\s*<", cover)
+        m = re.search(r">\s*Bài (mở đầu|\d+[ab]?)\s*[—–-]\s*([^<]+?)\s*<", cover)
         # dòng bìa ghi rõ "Bài N — …" nên tin được cả khi tên không dấu (vd "Internet")
         if m:
-            vi = text(m.group(1))
+            vi = text(m.group(2))
+            if re.fullmatch(rf"{num}[ab]", m.group(1)):  # bài lựa chọn của Tin học 8: 8a, 9a…
+                no = m.group(1)
     en = h1 if h1 and not has_vietnamese(h1) else ""
-    label = "Bài mở đầu" if num == 0 and "Bài mở đầu" in cover else f"Bài {num}"
+    label = "Bài mở đầu" if num == 0 and "Bài mở đầu" in cover else f"Bài {no}"
     return {"label": label, "vi": vi, "en": en}
+
+
+def authored_here(dst):
+    """Bài soạn trực tiếp trong repo (dùng bộ tương tác chung assets/lesson/), không có bản nguồn."""
+    page = dst / "index.html"
+    return page.exists() and f"../../{SHARED}" in page.read_text(encoding="utf-8")
 
 
 def check_refs(lesson_dir):
@@ -170,7 +181,8 @@ def update_index(grade, lessons, dry):
     _, tail = rest.split(END, 1)
     new = f"{head}{BEGIN}\n{render_cards(grade, lessons)}\n            {END}{tail}"
     if new != s and not dry:
-        page.write_text(new, encoding="utf-8", newline="\n")
+        with open(page, "w", encoding="utf-8", newline="\n") as f:
+            f.write(new)
     print(f"  danh sách bài trong {page.relative_to(REPO)}: {'giữ nguyên' if new == s else 'cập nhật'}")
 
 
@@ -246,6 +258,11 @@ def main():
             keep, skipped = files_to_publish(d)
             info = lesson_info((d / "index.html").read_text(encoding="utf-8"), num)
             dst = dst_root / f"bai-{num}"
+            if authored_here(dst):
+                problems += 1
+                print(f"  ! {d.name}: website đã có bài soạn trực tiếp ({SHARED}) — không ghi đè. "
+                      f"Muốn dùng bản nguồn thì tự xoá {dst.relative_to(REPO).as_posix()}/ trước")
+                continue
             print(f"  ✓ {d.name} → {dst.relative_to(REPO).as_posix()}/  ({len(keep)} file)  "
                   f"{info['label']}: {info['vi'] or '(không xác định được tên — chỉ ghi số bài)'}")
             for rel in skipped:
@@ -265,7 +282,10 @@ def main():
                 if extra.is_dir() and n.isdigit() and int(n) in EXCLUDE:
                     print(f"  ! {extra.relative_to(REPO).as_posix()}/ nằm trong EXCLUDE nhưng vẫn còn trên website — hãy tự xoá")
                 elif extra.is_dir() and n.isdigit() and int(n) not in published:
-                    print(f"  ! {extra.relative_to(REPO).as_posix()}/ không còn trong nguồn — giữ nguyên, hãy tự xoá nếu muốn")
+                    print(f"  · {extra.relative_to(REPO).as_posix()}/ không có trong nguồn — giữ nguyên bài và card trong mục lục (muốn gỡ thì tự xoá thư mục)")
+                    page = extra / "index.html"
+                    if page.exists():
+                        lessons.append((int(n), lesson_info(page.read_text(encoding="utf-8"), int(n))))
         update_index(grade, sorted(lessons), args.dry_run)
         print()
 
